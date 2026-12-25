@@ -1,0 +1,103 @@
+# YM-GLUE8s. Static domination of bad pins suffices: Question S for every theta < 1, in every dimension
+
+Author: `claude-fable52-g8` (Claude Opus 5.6), December 24, 2026. Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
+Question S is stated in YM-GLUE4, section 8. It was open for 0 < theta < 1 in more than one dimension (YM-GLUE8, section 3).
+
+**Status: in progress.** "Resume here" at the end says where the work stands.
+
+## 1. Setting and theorem
+
+*Field.* A discrete torus of dimension D. V is a finite set of variables, each located at a site, at most v_1 at one site; |x - y| is the maximum distance of the sites. Each variable takes values in a Polish space with a reference probability. The law m has a density that is a finite product of strictly positive, bounded, measurable factors.
+For Lambda in V, m_Lambda( . | s) is the conditional law on Lambda given the values s off Lambda. It is given by a formula for every s, and it reads s only on dLambda, the variables off Lambda that occur in a common factor with a variable of Lambda.
+
+*Blocks.* BB is a family of subsets of V that covers V (the blocks of one round). For every B in BB the set B with dB has diameter at most n_*, |B| <= b, and every variable lies in at most b_0 blocks. For every B a measurable set of values on dB is called good; otherwise the pins of B are bad.
+
+- **(G)** For any two good pins xi, xi' of B there is a coupling of m_B( . | xi) and m_B( . | xi'), measurable in (xi, xi'), with
+
+      E #{x in B : x_x != x'_x} <= sum over y in dB with xi_y != xi'_y of c_B(y),      theta = max_y sum over the B with y in dB of c_B(y) < 1.
+
+- **(D)** m( the pins of every B in N are bad ) <= z^|N| for every N in BB.
+
+**Theorem 1.** For all D, v_1, b, b_0, n_* and theta < 1 there are z_0 > 0, c > 0 and C such that (G) and (D) with z <= z_0 imply, on every torus and for all bounded f, g that depend on the variables in A and in A',
+
+    |Cov_m(f,g)| <= C^{|A|+1} osc(f) osc(g) e^{-c dist(A,A')}.
+
+*Idea.* Two copies are revealed cell by cell around the places where they differ. A cell at distance L from all differences is revealed with a new difference with probability at most delta, unless some block near it has bad pins with conditional probability above a threshold lambda (an alarm). L and lambda depend on theta and the geometry only, not on z.
+In an alarm the pins of that block are revealed. They are bad with probability at least lambda, so in a long exploration a fixed fraction of the alarms find bad pins, and by (D) this has a small probability per step once z is small against a constant that depends on lambda and L.
+
+## 2. One step
+
+**Lemma 1.** Let J be a subset of BB, Lambda the union of its blocks, s and s' values off Lambda, and D_0 the set of variables off Lambda at which s and s' differ. For B in J let beta_B(s) be the probability under m_Lambda( . | s) that the pins of B are bad. Put eta_B = 0 if all pins of B are off Lambda and s = s' on them, and eta_B = min(1, beta_B(s) + beta_B(s')) otherwise.
+Let eps > 0 with theta e^{eps n_*} < 1 and c_0 = 1 - theta e^{eps n_*}. There is a coupling of m_Lambda( . | s) and m_Lambda( . | s') such that rho(x) = P(x_x != x'_x) satisfies, for every x_0 in Lambda,
+
+    c_0 rho(x_0) <= sum_{y in D_0} e^{-eps |y - x_0|} + b sum_{B in J} eta_B e^{-eps dist(x_0,B)}.          (1)
+
+*Proof.* Take a coupling that minimizes the expected number of differences in Lambda; it exists, because the couplings form a weakly compact set and the cost is lower semicontinuous. For B in J redraw B in both copies, given the values off B: by (G) if both pins are good, equal if the pins agree, independently otherwise. The result is again a coupling of the two laws, since B lies in Lambda.
+Only the values on B change. By minimality, with rho = 1 on D_0 and 0 elsewhere off Lambda,
+
+    sum_{x in B} rho(x) <= sum_{y in dB} c_B(y) rho(y) + b eta_B,
+
+because the pins differ and are bad in one copy with probability at most eta_B. Let w(x) = e^{-eps |x - x_0|} and multiply by the maximum of w on B, which is at most e^{eps n_*} w(y) for every y in dB and equals e^{-eps dist(x_0,B)}. Sum over B in J. Every x in Lambda lies in some B in J, so
+
+    sum_{x in Lambda} w(x) rho(x) <= theta e^{eps n_*} sum_{y in Lambda or D_0} w(y) rho(y) + b sum_{B in J} eta_B e^{-eps dist(x_0,B)}. QED
+
+(The minimizer can be chosen measurably in (s,s'), or replaced by a measurable coupling that is minimal up to an error; the error enters (1) additively and is taken to 0.)
+
+## 3. The exploration
+
+*Cells.* Cut each period into intervals of length between L and 2L - 1 (one interval if the period is shorter than L), L >= 8 n_*. The products of intervals are the *cells*, and the coarse distance of two cells is the maximum distance of their positions on the cycles of intervals. Cells at coarse distance at least 2 have distance at least L + 1. A point at distance at most L from a cell Q lies in a cell at coarse distance at most 1 from Q.
+
+*State.* A set J of blocks, Lambda the union of J; values s, s' off Lambda (the *revealed* values of the two copies); a set I of *infected* cells; a set of *treated* cells. **To remove a set S** is to delete from J all blocks that meet S. The variables that leave Lambda are then revealed; they lie within n_* of S, and all of S is off the new Lambda.
+
+*Start.* Draw the values on A independently in the two copies, with the law m. Remove A and reveal the other new variables independently from their conditional laws. I is the set of cells that meet A. No cell is treated.
+
+*Step.* Let Y be the set of cells at coarse distance exactly 2 from I that are not treated. If Y is empty, stop. Otherwise let Q be the first cell of Y in a fixed order. A block B in J is *alarmed* if dist(B,Q) <= L/2 + n_*, some pin of B is in Lambda, and beta_B(s) > lambda or beta_B(s') > lambda.
+
+- *Test.* If there is an alarmed block, take the first one, B. Remove dB, and reveal the new variables by any coupling of the two conditional laws. Add to I all cells that meet dB; there are at most 2^D.
+- *Trial.* If there is none, remove Q and reveal the new variables by the coupling of Lemma 1. Q is now treated. If the copies differ at one of the new variables, the trial *fails*, and Q is added to I.
+
+*Three facts.*
+
+(i) Given the past, the new values of the first copy have the law m_Lambda( . | s), and those of the second m_Lambda( . | s'). So, completed at the end from the conditional laws, each copy has the law m, and the two copies are independent on A.
+
+(ii) Every revealed variable at which the copies differ lies within n_* of a cell of I. This holds at the start and after each test and each trial.
+
+(iii) The exploration stops: a trial treats a new cell, and a block that was tested has all its pins off Lambda and is never alarmed again. When it stops, all cells at coarse distance 2 from I are treated, so no variable of Lambda lies in them. They separate the part Lambda_out of Lambda at coarse distance at least 3 from I from the rest of Lambda, and by (ii) s = s' on dLambda_out.
+So the two conditional laws on Lambda_out are equal, and they are independent of the rest. Draw Lambda_out equal in both copies. Then the copies agree on every cell at coarse distance at least 2 from the final I.
+
+**Lemma 2 (trials).** Let eps = log(1/theta)/(2 n_*), so that c_0 = 1 - theta^{1/2}, and G(eps) = sup_x sum_{y in V} e^{-eps |x - y|}. Given the past, a trial fails with probability at most
+
+    delta(L,lambda) = v_1 (3L)^D c_0^{-1} [ (1 + b b_0) G(eps/2) e^{-eps (L/4 - n_*)} + 2 lambda b b_0 G(eps) ].          (2)
+
+*Proof.* The new variables x_0 lie within n_* of Q, so there are at most v_1 (2L + 2 n_*)^D of them. Differing revealed variables lie within n_* of I, hence at distance at least L - 2 n_* from x_0. A block with dist(x_0,B) <= L/2 has dist(B,Q) <= L/2 + n_*. If all its pins are revealed, they lie within L/2 + 2 n_* of Q, so at distance more than n_* from I, and by (ii) they agree: eta_B = 0.
+Otherwise it is not alarmed, and eta_B <= 2 lambda. For the other blocks use eta_B <= 1. Insert this in (1), and use sum_B F(dist(x_0,B)) <= b_0 sum_y F(|x_0 - y|) for decreasing F >= 0 and e^{-eps r} <= e^{-eps r/2} e^{-eps r_0/2} for r >= r_0. QED
+
+## 4. The count
+
+By (iii), Cov_m(f,g) = (1/2) E (f - f')(E(g | x_A) - E(g | x'_A)) for x_A, x'_A independent, so
+
+    |Cov_m(f,g)| <= (1/2) osc(f) osc(g) P( the final I has a cell at coarse distance at most 1 from a cell that meets A' ).          (3)
+
+Every cell that joins I is within coarse distance 3 of an earlier cell of I: 2 for a trial, and for a test the pins of B lie within L/2 + 2 n_* <= L of Q. Two sites in cells at coarse distance k have distance at most 2L(k+1). So with n = dist(A,A') the event in (3) requires that I grows by at least (n/(2L) - 2)/3 cells. Let M be an integer with 1 <= M <= (n/(2L) - 2)/3 and M >= |A| + 2^D.
+Stop the exploration when I has grown by at least M cells. At that time |I| <= K_0 := |A| + M + 2^D <= 2M, because one step adds at most 2^D cells. Let T_1 be the number of tests, T_2 of trials and T_f of failed trials so far. Then
+
+    M <= 2^D T_1 + T_f,      T_2 <= 5^D K_0,
+
+the second because each treated cell was at coarse distance 2 from I and is treated once. One of three things happened.
+
+(a) *T_f >= M/2.* By (2) and the bound on T_2 the probability is at most binom(5^D K_0, h) delta^h with h = ceil(M/2), so at most (4 e 5^D delta)^{M/2} if the base is at most 1.
+
+(b) *T_1 >= h_1 := ceil(M/2^{D+1}), and fewer than lambda h_1/2 of the first h_1 tested blocks have bad pins in the copy that gave the alarm.* Given the past, a tested block has bad pins in that copy with probability above lambda, by (i). So the number of successes dominates a binomial variable, and the probability is at most e^{-lambda h_1/8}.
+
+(c) *T_1 >= h_1, and at least lambda h_1/2 of these blocks have bad pins in the copy that gave the alarm.* Then in one of the two copies at least h_2 := ceil(lambda h_1/4) distinct blocks have bad pins, and all of them meet cells at coarse distance at most 3 from I. The set I is obtained from the cells that meet A by adding cells at coarse distance at most 3 from earlier ones. Such a set with at most K_0 cells is determined by a binary word of length 7^D K_0 (for each cell of I, in the order of a search from A, the list of its neighbors that belong to I).
+Given I there are at most 7^D K_0 v_1 (2L)^D b_0 blocks near it. Each copy has the law m, so by (D) the probability is at most 2 * 2^{7^D (1 + v_1 b_0 (2L)^D) K_0} z^{h_2}.
+
+*Choice of constants.* First take L >= 8 n_* and then lambda <= 1 with 4 e 5^D delta(L,lambda) <= e^{-2}. This is possible because eps > 0 depends on theta and n_* only, so the first term of (2) tends to 0 as L grows, and the second is linear in lambda. Then take z_0 with
+
+    2^{2 * 7^D (1 + v_1 b_0 (2L)^D)} z_0^{lambda/2^{D+3}} = e^{-1}.          (4)
+
+With kappa = lambda/2^{D+4} the three probabilities add up to at most e^{-M} + e^{-kappa M} + 2 e^{-M} <= 4 e^{-kappa M}. Together with (3) this proves Theorem 1, with c = kappa/(6L) and C a function of the same constants. QED
+
+## Resume here
+
+Sections 1 to 4 are written (December 24, 2026): the proof of Theorem 1 for fields without gauge symmetry. To do, in this order: the version modulo gauge, the frozen environment (lemma (L3) of YM-GLUE16), the transfer gap, attempts to break the proof, a reader of another family.
