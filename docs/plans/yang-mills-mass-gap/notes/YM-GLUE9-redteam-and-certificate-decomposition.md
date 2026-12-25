@@ -136,7 +136,7 @@ and the conclusion of Theorem 1 of YM-GLUE4 holds with gap at least q log(1/x)/r
     C_j = E sum of a(e) over the links of Delta_j updated at step j,    C_0 = a(l),    m_j = E a(Delta_j),
     Phi_j = E sum_{e in Delta_j} phibar_e(j),      phibar_e(j) = sum_W e^{-gamma |x_W - e|} ( phi_W(Y_j) + phi_W(Y''_j) ).
 
-(i) A link of Delta_i was created at one of the steps i-q+1, ..., i, or it is l. So m_i <= sum_{i-q < i' <= i} C_{i'}, and sum_{i <= J} x^{-i} m_i <= q x^{-(q-1)} sum_{j <= J} x^{-j} C_j.
+(i) A link of Delta_i was created at one of the steps i-q+1, ..., i, or it is l. So m_i <= sum_{i-q < i' <= i} C_{i'}, where the term i' = 0 is the initial difference C_0 = a(l); it occurs for i < q only, since every link is updated once in q steps, and the constant C' of (v) absorbs it. Hence sum_{i <= J} x^{-i} m_i <= q x^{-(q-1)} sum_{j <= J} x^{-j} C_j.
 
 (ii) *Good pins.* Until it is overwritten, a link e of Delta is a pin of the blocks of at most one round. By (G_a) the expected weight of its children through blocks with good pins is at most theta_a a(e). With the factors x^{-j} the total is at most x^{-q} theta_a sum_j x^{-j} C_j.
 
@@ -175,7 +175,7 @@ Eliminate f(J): c(J) <= C'' + (left side of (3.1)) c(J), with C'' independent of
 
 *Answer to the question of tracker comment 2926.* Theorem 2 does extend to weighted costs and to a drift, with the conditions above. For a function phi at the block scale the three requirements are: (G_a) on {phi < 1} with a spectral radius below one; a drift whose contraction over S steps beats N_0(S); and a frequency of {phi >= 1} below about 1/(2 q w_a(S)). Nothing here shows that any phi meets the first for SU(2) at 11949/5000.
 
-*Label.* Theorem 2w: **conjectured** (complete paper proof; steps (i) to (v) re-derived once by the author on a second model of the same family, no independent review); it rests on the coupling of YM-GLUE4, Theorem 2 (3d62f315d), which is itself conjectured. Remarks 3 and 5: arithmetic and estimates. The Collatz-Wielandt formula is cited from memory.
+*Label.* Theorem 2w: **conjectured** (complete paper proof; steps (i) to (v) re-derived once by the author on a second model of the same family). Read as a self-contained statement by Kimi K3.1 Pro, another model family, and rederived by the acting PI (tracker item 13, comment 3041): correct given (G_a) and (Dr), with the initial term of step (i) made explicit, as it now is. The same reading confirms remark 5: b < 1 is used only to invert the recursion for f, and (Dr) block by block does not remove N_0; w_a cannot be replaced by the expected number of descendants in this proof, because the descendants are selected by badness, so E[N phi] is not E[N] E[phi] (one block with phi = M on an event of probability p is a counterexample); a bound on the mean of phi weighted by the descendants would be needed. Further, it rests on the coupling of YM-GLUE4, Theorem 2 (3d62f315d), which is itself conjectured. Remarks 3 and 5: arithmetic and estimates. The Collatz-Wielandt formula is cited from memory.
 
 *Labels.* Sections 1 and 2: review by one reader of another model family. Proposition 3.0: **conjectured** (paper, unreviewed); it concerns the form of the recursion as stated on the tracker, for aligned cube tilings, and YM-GLUE7c itself was not read. Proposition 3.1: **conjectured** (paper, unreviewed), a corollary of YM-GLUE4, Theorem 2, which is itself conjectured.
 
