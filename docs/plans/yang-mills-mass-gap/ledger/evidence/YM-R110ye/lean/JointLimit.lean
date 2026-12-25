@@ -14,10 +14,10 @@ noncomputable section
 namespace OnePage
 open Filter Topology
 
-theorem joint_limit {c : ℕ} {a b : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (hl : ∀ N, l N ≠ 0) (hβ : ∀ N, 0 ≤ β N) (h : OnLattices c a b l β) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ InTheLimit c a b (fun n => l (φ n)) (fun n => β (φ n)) := by
-  obtain ⟨hbox, hmass, s, hs, hT⟩ := h
-  choose σ s1 s2 hTB using hT
+theorem joint_limit {c : ℕ} {a b u₀ S₀ : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (hl : ∀ N, l N ≠ 0) (hβ : ∀ N, 0 ≤ β N)
+    (h : OnLattices c a b u₀ S₀ l β) : ∃ φ : ℕ → ℕ, StrictMono φ ∧ InTheLimit c a b u₀ S₀ (fun n => l (φ n)) (fun n => β (φ n)) := by
+  obtain ⟨hbox, hmass, ⟨s, hs, hT⟩, m, hm⟩ := h
+  choose σ μ s1 s2 hTB _ using hT
   have l1 : ∀ N, (0:ℝ) < l N := fun N => by exact_mod_cast Nat.pos_of_ne_zero (hl N)
   have hj : ∀ n i : ℕ, 6 * l n ≤ (i + 6) * l n := fun n i => Nat.mul_le_mul_right _ (by omega)
   have R0 := fun n i : ℕ => (hTB n ((i + 6) * l n) (hj n i)).1 1 (Or.inl rfl)
@@ -44,15 +44,18 @@ theorem joint_limit {c : ℕ} {a b : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (
     have e3 : L * (11 / 8 * Real.exp (-u) / (u * L)) = 11 / 8 * Real.exp (-u) / u := by field_simp
     rw [e2, e3] at h2
     exact h2
-  have Sb : ∀ n, S n ∈ Set.Icc s (1 / 2000) := by
+  have Sb : ∀ n, S n ∈ Set.Icc s u₀ := by
     intro n
     have L2 : 0 < (l n : ℝ) ^ 2 := pow_pos (l1 _) 2
     rw [hS]
     constructor
     · exact (div_le_iff₀ L2).1 (s1 n)
-    · have h1 := (le_div_iff₀ (by positivity)).1 (s2 n)
-      linarith
-  have Eb : ∀ n i : ℕ, E n i ∈ Set.Icc (-2 : ℝ) (((i + 6 : ℕ) : ℝ) + 2) := by
+    · exact (le_div_iff₀ L2).1 (s2 n)
+  have Slow : ∀ n, m ≤ n → S₀ ≤ S n := by
+    intro n hn
+    rw [hS]
+    exact (div_le_iff₀ (pow_pos (l1 _) 2)).1 (hm n hn _ (hTB n))
+  have Eb : ∀ n i : ℕ, E n i ∈ Set.Icc (-2 : ℝ) (u₀ * ((i + 6 : ℕ) : ℝ) + 2) := by
     intro n i
     have u1 : (1:ℝ) ≤ ((i + 6 : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ i + 6)
     have h1 := near n i
@@ -62,10 +65,10 @@ theorem joint_limit {c : ℕ} {a b : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (
       linarith
     have h4 := abs_le.1 (h1.trans h2)
     have h5 : 0 ≤ S n * ((i + 6 : ℕ) : ℝ) := mul_nonneg (hs.le.trans (Sb n).1) (by linarith)
-    have h6 : S n * ((i + 6 : ℕ) : ℝ) ≤ 1 * ((i + 6 : ℕ) : ℝ) := mul_le_mul_of_nonneg_right ((Sb n).2.trans (by norm_num)) (by linarith)
+    have h6 : S n * ((i + 6 : ℕ) : ℝ) ≤ u₀ * ((i + 6 : ℕ) : ℝ) := mul_le_mul_of_nonneg_right (Sb n).2 (by linarith)
     exact ⟨by linarith [h4.1], by linarith [h4.2]⟩
   -- one subsequence for the string tension and for the energies on all circles
-  have hK : IsCompact (Set.Icc s (1 / 2000) ×ˢ Set.pi Set.univ fun i : ℕ => Set.Icc (-2 : ℝ) (((i + 6 : ℕ) : ℝ) + 2)) :=
+  have hK : IsCompact (Set.Icc s u₀ ×ˢ Set.pi Set.univ fun i : ℕ => Set.Icc (-2 : ℝ) (u₀ * ((i + 6 : ℕ) : ℝ) + 2)) :=
     isCompact_Icc.prod (isCompact_univ_pi fun _ => isCompact_Icc)
   obtain ⟨⟨s', e'⟩, hmem, ψ, hψ, hlim⟩ := hK.tendsto_subseq (x := fun n => (S n, E n)) fun n => ⟨Sb n, fun i _ => Eb n i⟩
   have lS : Tendsto (fun n => S (ψ n)) atTop (𝓝 s') := (continuous_fst.tendsto (s', e')).comp hlim
@@ -75,7 +78,8 @@ theorem joint_limit {c : ℕ} {a b : ℝ} {l : ℕ → ℕ} {β : ℕ → ℝ} (
   obtain ⟨χ, hχ, hspec⟩ := limit_of_boxes (l := fun n => l (ψ n)) (β := fun n => β (ψ n)) sortedExists (fun n => hl _) (fun n => hβ _)
     fun n => hbox _
   refine ⟨fun n => ψ (χ n), fun x y h => hψ (hχ h), hspec, ?_, s', fun j => e' (j - 6),
-    lt_of_lt_of_le hs hmem.1.1, hmem.1.2, fun j hj6 => ?_⟩
+    lt_of_lt_of_le hs hmem.1.1, ge_of_tendsto lS ((hψ.tendsto_atTop.eventually_ge_atTop m).mono fun n hn => Slow (ψ n) hn), hmem.1.2,
+    fun j hj6 => ?_⟩
   · intro ε hε j hcj r hr
     have hex := fun n => (hmass (ψ (χ n)) (j * l (ψ (χ n))) (Nat.mul_le_mul_right _ hcj) ε hε).1
     choose ι lam top hread using hex
