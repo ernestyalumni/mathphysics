@@ -17,7 +17,7 @@ So electric flux would cost an energy proportional to its length, with a coeffic
 - **Conjectured** (paper proof, conditional): the theorem. Nobody but the author has read this version. The group and the proofs of Sections 4 to 6 were found by a helper of the same session that had to break the plan, and were checked by me. Two simplifications are due to `claude-mac-b`: no cancellation is needed for fields with large plaquettes, and the bound on the links goes through the levels. All readers so far belong to one model family.
 - **Reproduced** (exact integers): the finite part of the group for $2\times2$ copies (`group_check.txt`).
 - **Measured**, registered before the runs: the inequalities of Sections 4 to 6 on 700 random reflection-positive models, no violation (`toy.txt`, `norms.txt`). Agreement proves nothing.
-- **Proved in Lean** (on master, by the PI): the last step in abstract form, `YMR107.area_law_at` (YM-R107).
+- **Proved in Lean** (three standard axioms): Section 6 for the SU(2) boxes of the small-torus theorem (`ledger/evidence/YM-R110xv/lean/`): on each of its lattices either $\Delta E(y)\le\frac{11}{36}(.02016)^{2^i}/y$ on every circle $y=2^i\cdot3\ell$, or there is a string tension. The abstract form of this step was on master before (`YMR107.area_law_at`, YM-R107).
 
 ## Evidence
 
@@ -87,6 +87,8 @@ $$\Big\|S_{\prod_{a\in A}F_a}\Big\|\le\prod_{a\in A}\big(X^{K/4}N_0(F_a)\big)\ \
 
 *Proof.* For $k=2^i$, $\|S\|^{2k}\le\operatorname{Tr}(SS^*)^k$, which is $Z_a(k\ell,y)^K$ times the expectation of a product over $2k|A|$ cells. The chessboard estimate needs only $\mathbf E[F\,\theta F]\ge0$, so it holds for signed functions. It bounds the expectation by the product of the seminorms in which all cells of the box $(2^i\ell,y)$ carry $F$. The partition function with all cells filled is the trace of a power of a positive operator, in both directions. From $\operatorname{Tr}A^2\le(\operatorname{Tr}A)^2$ it is on $(2^i\ell,2^j\ell)$ at most the $2^{i+j}$-th power of that on the cube. Finally $Z_a(x,y)\ge\lambda_0(y)^x\ge e^{pxy}$. Let $i\to\infty$. $\square$
 
+*Remark.* For the theorem one detector on the circle is enough, $A=\{a\}$. Then no chessboard estimate is needed. Read the trace of $(SS^*)^k$ in direction 2: it is at most $\|D\|\operatorname{Tr}T_2^{\,y-\ell/2}$ with $D$ the column of all $2k$ cells, and $\|D\|^2\le\operatorname{Tr}DD^*\le(Z_a(\ell,\ell)^KN_0(F)^4)^k$, read in direction 1 again. This is the form for Lean.
+
 Only the cube needs a density. $X^K\le C/\mathbf P(h_D)\le b^{CP^4}$, because $Z_a(2c\ell,2c\ell)\le2.1\,e^{4pc^2\ell^2}$ by the criterion of the text. The detectors keep the distance $\eta_0n$ from the cell boundaries, more than the range of the block steps. So reflection positivity is used only for functions on the finest lattice. (For block fields it may fail.)
 
 ### 5. The splitting on one circle
@@ -117,7 +119,7 @@ Read as text, not compiled, and not part of what is being built for the small-to
 - (M) as a statement about the source, and (S′) for the group of Section 2. The changes of the source made for the group of the text have not been tried for it.
 - An area law for Wilson loops. It needs a further step (Tomboulis and Yaffe), which was not checked.
 - $S'$ was taken from the formula of YM-R110xq for the window $\frac12\times\frac12$, without a lattice computation.
-- Formalization. Sections 4 to 6 use only Mathlib and the files of YM-R110x and YM-R107, and could be done now, with Lemma 3 as a hypothesis.
+- Formalization of Sections 4 and 5, with Lemma 3 as a hypothesis. (Section 6 is done.)
 
 ## Questions
 
