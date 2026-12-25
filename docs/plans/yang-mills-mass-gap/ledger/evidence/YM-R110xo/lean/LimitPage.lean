@@ -10,7 +10,7 @@ number `j ≥ 6` of units, the spectrum of the transfer matrix has a limit.  The
 `[0, exp (-1.3)]`.  With `E k = -log (r k)`, a number in `[1.3, ∞]`, it says: for every real time `t > 3` the partition function of
 the box with the time `t` and the circle `j`, divided by the contribution of the largest eigenvalue, tends to
 `1 + ∑ k, exp (-t E k)`.  So the limit has a simple lowest level, and no other level below `1.3`.  (`Reads` says that the numbers
-`lam` are the eigenvalues; the first clause of `SpectrumLimit` says that such numbers exist on every lattice.)
+`lam` are the eigenvalues.)
 
 **What the statement does not say.**
 * It is a statement about a subsequence.  That the limit is the same for all subsequences is not proved.
@@ -23,17 +23,22 @@ noncomputable section
 namespace OnePage
 open Filter Topology
 
-/-- **The spectrum has a limit when the lattice spacing goes to zero**, along a subsequence `φ` and at the lattice sides
-`l n = P * d (φ n)`.  `x n` is any sequence of lattice times with `x n / l n → t`. -/
+/-- **`r` is the limit of the spectra** of the lattices with the small sides `l n` and the couplings `β n`, in the sector `ε` and on the
+circle of `j` units.  `x n` is any sequence of lattice times with `x n / l n → t`. -/
+def LimitAt (l : ℕ → ℕ) (β : ℕ → ℝ) (ε : ℝ) (j : ℕ) (r : ℕ → ℝ) : Prop :=
+  Antitone r ∧ (∀ k, 0 ≤ r k) ∧ (∀ k, r k ≤ Real.exp (-(13/10))) ∧
+    ∀ t : ℝ, 3 < t → (Summable fun k => r k ^ t) ∧
+      ∀ x : ℕ → ℕ, Tendsto (fun n => (x n : ℝ) / (l n : ℝ)) atTop (𝓝 t) →
+        ∀ (ι : ℕ → Type) (lam : ∀ n, ι n → ℝ) (top : ∀ n, ι n),
+          (∀ n, Reads (Abox (l n) ε (β n)) (j * l n) (lam n) (top n)) →
+            Tendsto (fun n => Abox (l n) ε (β n) (x n) (j * l n) / lam n (top n) ^ x n) atTop (𝓝 (1 + ∑' k, r k ^ t))
+
+/-- **The spectrum has a limit when the lattice spacing goes to zero**: for both sectors and every circle of `j ≥ 6` units the
+eigenvalues exist on every lattice, and there is a sequence `r` that is their limit. -/
 def SpectrumLimit (l : ℕ → ℕ) (β : ℕ → ℝ) : Prop :=
   ∀ ε : ℝ, (ε = 1 ∨ ε = -1) → ∀ j : ℕ, 6 ≤ j →
     (∃ (ι : ℕ → Type) (lam : ∀ n, ι n → ℝ) (top : ∀ n, ι n), ∀ n, Reads (Abox (l n) ε (β n)) (j * l n) (lam n) (top n)) ∧
-    ∃ r : ℕ → ℝ, Antitone r ∧ (∀ k, 0 ≤ r k) ∧ (∀ k, r k ≤ Real.exp (-(13/10))) ∧
-      ∀ t : ℝ, 3 < t → (Summable fun k => r k ^ t) ∧
-        ∀ x : ℕ → ℕ, Tendsto (fun n => (x n : ℝ) / (l n : ℝ)) atTop (𝓝 t) →
-          ∀ (ι : ℕ → Type) (lam : ∀ n, ι n → ℝ) (top : ∀ n, ι n),
-            (∀ n, Reads (Abox (l n) ε (β n)) (j * l n) (lam n) (top n)) →
-              Tendsto (fun n => Abox (l n) ε (β n) (x n) (j * l n) / lam n (top n) ^ x n) atTop (𝓝 (1 + ∑' k, r k ^ t))
+    ∃ r : ℕ → ℝ, LimitAt l β ε j r
 
 /-- **The small-torus theorem in the limit of zero lattice spacing**, with the data of `Theorem1`. -/
 def Theorem4 : Prop :=

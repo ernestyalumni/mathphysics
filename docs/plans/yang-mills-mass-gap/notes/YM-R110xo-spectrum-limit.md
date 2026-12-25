@@ -37,7 +37,7 @@ Step 1 is where the gauge theory enters. Steps 2 to 4 are compactness.
 
 ## Not done, not checked
 
-- **The limit may be empty.** The theorem allows $E_k=\infty$ for all $k$, that is no level at a finite energy above the lowest one. This is excluded by a bound for the mass from above. YM-R110xu has the plan, with covers of $72q$ copies: $|E_1-\pi|\le1/q$ on the circle 6, if the coupling is weak enough for $q$.
+- **The limit of this theorem may be empty.** It allows $E_k=\infty$ for all $k$, that is no level at a finite energy above the lowest one. A bound for the mass from above excludes this. `first_level` (`FirstLevel.lean`) says: if the lowest mass on the circle $j$ is between $a$ and $b$ on every lattice, then $a\le E_1\le b$. YM-R110xu is about such bounds, with $a,b=\pi\mp\eta$, for a group with more copies and a coupling that is weak enough for $\eta$. `piLimit_of` (`PiLimit.lean`) joins the two: from the theorem of YM-R110xu on every lattice follows the same with $|E_1-\pi|\le\eta$ in the limit.
 - That all subsequences have the same limit is not proved (YM-R110tu).
 - Times $t\le3$ and circles shorter than 6 are not covered.
 - Each sector is measured from its own largest eigenvalue. Nothing is said about the difference between the two sectors.

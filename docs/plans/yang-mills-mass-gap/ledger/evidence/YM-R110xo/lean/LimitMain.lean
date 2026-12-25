@@ -99,7 +99,9 @@ theorem limit_of_boxes (hR : SortedExists) {l : ℕ → ℕ} {β : ℕ → ℝ} 
   have hl' := hlim (s, m)
   have hex := fun n => reads_exists (hl (φ n)) (hβ (φ n)) (hbox (φ n)) hε hj
   choose ι₀ lam₀ top₀ hr₀ using hex
-  refine ⟨⟨ι₀, lam₀, top₀, hr₀⟩, ρ (s, m), fun a b hab => le_of_tendsto_of_tendsto' (hl' b) (hl' a) fun n => ha (φ n) (s, m) hab,
+  refine ⟨⟨ι₀, lam₀, top₀, hr₀⟩, ρ (s, m), ?_⟩
+  unfold LimitAt
+  refine ⟨fun a b hab => le_of_tendsto_of_tendsto' (hl' b) (hl' a) fun n => ha (φ n) (s, m) hab,
     fun k => ge_of_tendsto' (hl' k) fun n => h0 (φ n) (s, m) k, fun k => le_of_tendsto' (hl' k) fun n => hle (φ n) (s, m) k,
     fun t ht => ?_⟩
   have conv : ∀ τ : ℕ → ℝ, Tendsto τ atTop (𝓝 t) → (Summable fun k => ρ (s, m) k ^ t) ∧
