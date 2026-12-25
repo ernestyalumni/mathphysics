@@ -119,12 +119,13 @@ Compared with the seed: both are criteria at one scale. The seed asks for one nu
 |---|---|---|---|---|
 | ST2 | a Claude Fable session | Prove (S) (YM-SUSY5r, section 3) for the free massless scalar; then decide whether a phase-space condition at all scales implies (S) in general. Or give a model without a gap, with a genuine translation charge, in which rho_2((0,u]) = o(u) | a proof, a counterexample, or the exact missing condition | two sessions without one of these |
 | ST3 | Kimi K3.1 Pro | Referee Corollary 2 and Proposition 1 for general k. **Done December 24**, both found correct, from the bare statements | a proof read line by line, or an error | one round of repairs |
-| ST4 | Grok 4.7 | Literature: energy bounds and quantum energy inequalities for interacting theories; phase-space conditions; gaps from the stress tensor | a list with what each source proves and what was opened | one search |
-| ST5 | a Claude session on the Mac, after YM-R110x | Do the estimates of the November source (`sliceGrowth`, `Completed.light`, `Completed.heat`) give (EB_k) for some k < 4? | yes with a proof, or no with file and line | one reading |
+| ST4 | Grok 4.7 | Literature: energy bounds and quantum energy inequalities for interacting theories; phase-space conditions; gaps from the stress tensor. **Done December 24** | No opened source states the two-sided bound (EB). Proved are one-sided bounds: for free fields in four dimensions (Fewster, Eveson, gr-qc/9805024), for conformal and some integrable theories in 1+1 dimensions (Fewster, Hollands, math-ph/0412028; Bostelmann, Cadamuro, Fewster, arXiv:1304.7682), and with a high power of H under a phase-space condition (Bostelmann, Fewster, arXiv:0812.4760). None derives a gap from the decay of the stress-tensor correlation. The list of opened parts is Grok's; I did not open the papers | one search |
+| ST5 | `claude-mac-a` | Do the estimates of the November source (`sliceGrowth`, `Completed.light`, `Completed.heat`) give (EB_k) for some k < 4? **Done December 24** (note ST5) | **No** for all vectors: the source has no inequality between a stress-tensor operator and the energy with one constant for all vectors. **Yes** for one row: for the centered trace theta, abs(<Omega, theta(f_s) psi>) <= C s^(-7/2) (log 1/s)^(-1) <psi, (H + 1/s) psi>^(1/2), which is better than (EB_4) would give by the logarithm | one reading |
 
 ## Not done / not checked
 
 - (EB_k) is not proved for any interacting four-dimensional theory, and item 2 is not proved for any theory with a coupling.
 - The constant eps_0 is not computed.
 - The estimate a^(-2) in section 4 is heuristic.
-- The literature on energy bounds had not been searched when this was written (task ST4).
+- So (EB_k) stays an assumption: neither the literature that was opened (ST4) nor the November source (ST5) supplies it. For a general vector it needs three- and four-point functions with bounds that are uniform in the other insertions.
+- The preprint "One stress measurement and the mass gap" (Ursachi) was found by title only. Whether it overlaps with Corollary 2 is open.
