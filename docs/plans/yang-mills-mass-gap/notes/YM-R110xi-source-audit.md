@@ -61,7 +61,7 @@ The words "admit", "stop" and "partial" occur in the chain as English words in c
 
 For the text. All 18 files of `source.diff`; "proof" means that no statement of the file changes.
 
-*Added at 04:00 UTC, December 25.* `source.diff` now has a 19th file, `YM/Planned/PRIMARY_INTEGRAL_295/Lumos.lean` (at `63770b77`): **proof**. In the lemma `blaze` the last line of the proof is replaced by five lines. The original needs more than 7 GB of memory, because Lean compares two forms of the same statement by unfolding. The statement of `blaze` does not change. I compared the two versions of `source.diff` line by line: the changes in the other 18 files are the same as before, so the table below stays right. The list of changed modules in `AuditCone.lean` does not contain this file; it changes no definition, so the expected output does not change.
+*Added at 03:39 UTC, December 25.* `source.diff` now has a 19th file, `YM/Planned/PRIMARY_INTEGRAL_295/Lumos.lean` (at `63770b77`): **proof**. In the lemma `blaze` the last line of the proof is replaced by five lines. The original needs more than 7 GB of memory, because Lean compares two forms of the same statement by unfolding. The statement of `blaze` does not change. I compared the two versions of `source.diff` line by line: the changes in the other 18 files are the same as before, so the table below stays right. The list of changed modules in `AuditCone.lean` does not contain this file; it changes no definition, so the expected output does not change.
 
 | File | Kind of change | What |
 |---|---|---|
@@ -86,7 +86,7 @@ For the text. All 18 files of `source.diff`; "proof" means that no statement of 
 
 Two consequences that a reader should know. Every theorem of the source with the hypothesis `G.Simple` now has a weaker hypothesis, and every statement about a `Wait` now speaks about waits with `minLength = 0`; the texts of those theorems did not change, their meaning did, and the build proves each of them again. And the theorems of the source that are not below `YM.MergeProof.North.Bardo` were not compiled with the patch; `README.md` of YM-R110x names five files outside the chain that would need the same kind of change.
 
-One remark on the file itself: `source.diff` begins with nine lines that are a listing of a directory (`lean`, `LICENSE`, ..., `../LICENSE`) and not part of a difference. They do no harm and should be removed.
+One remark on the file itself: `source.diff` begins with nine lines that are a listing of a directory (`lean`, `LICENSE`, ..., `../LICENSE`) and not part of a difference. They do no harm. (Removed since, at `bbebe1af`.)
 
 ## 5. For the end of the build
 
