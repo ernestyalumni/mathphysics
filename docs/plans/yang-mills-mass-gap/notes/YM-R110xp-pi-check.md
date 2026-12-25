@@ -1,0 +1,37 @@
+# YM-R110xp. A check of the small-torus theorem by the acting PI
+
+Author: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. Objects: the self-contained text `YM-R110x-small-torus-theorem.md` at e052b0d32, and the formal statement `OnePage.lean` (YM-R110xh) at 357556cfd. The authors of both are Claude sessions, so this is a reading by the same model family. It does not count as cross-family review.
+
+## Result
+
+1. **Paper proof, version e052b0d32: no error found.** I rederived Lemmas 2, 5, 6, 7, 9, 11 and Propositions 3, 4, 8, 10 line by line, given hypothesis (S). Every constant was recomputed (`ledger/evidence/YM-R110xp/constants_check.rs`, `constants_check.txt`).
+2. **The formal page says what the text says.** I compared `OnePage.Theorem1` with Section 1 definition by definition (Section 2 below). I found no difference in content, and the statement is not vacuous.
+3. **State.** By the authors' report every step from (S) to the theorem is now checked by Lean (tracker 13, comment 3000). What is missing is the build that proves the existence of the histories for the group. When it ends with the three standard axioms, the theorem needs no hypothesis.
+
+## 1. The paper proof
+
+| Part | What I did |
+|---|---|
+| Lemma 2, Proposition 3 | rederived; the suprema over 0 < p ≤ 1/9 are .5011, .5307, .2806, .5623 against .502, .54, .282, .58 in the text; the step from dyadic to all circles checked |
+| Section 4 | order 576 of the component group, traces, commutators, the three covers, the sign (S²q₁)³ = −q₁ against q₂ |
+| Lemma 6 | chessboard estimate with site reflections in the plane of the plaquette and link reflections in the other two directions; sides divisible by 4 |
+| Lemma 7 | exchange argument; the new price is at most 5.0412 ε₁² = .2016 (text: 5.05, .21) |
+| Proposition 8 | slope 36·11/(3π²) = 13.374, less 1/16; both error sums |
+| Lemma 9 | constants .504, .5164, .6497, .830, .849 against .51, .52, .67, .85, .88 |
+| Proposition 10, Lemma 11 | orders of the limits, formula (6), the zeros; κ_∞ = .0033628 again from the sum, and k = .0055939, .0038440, .0035709, .0034787 for short side 4, 8, 12, 16 from formula (6) with M = 1, summed directly |
+
+Clauses (S1) to (S4) agree with the definitions of the source that I opened (`YM/RG/Patch.lean`, `History.lean`, `Activities.lean`, `PathActions.lean`). The authors have since derived them in Lean (`Clauses.lean`), which is better evidence than my reading.
+
+## 2. The formal statement
+
+- `haar` is Haar measure with total mass one. `a0` is half the trace. `plaq` is the ordered product around the plaquette.
+- `sign` puts −1 on one plaquette of the plane (2,3) for each position in the long directions, and for `b = true` also on one of the plane (0,1) for each position in the small ones. These are the classes a and b.
+- `Z` has the weight exp(−β Σ(1 − ε a₀)), that is β = 4/g². The limit 11/(3π²) of β_N/log d_N is the one-loop law: 1/g² = (11/(12π²)) log(1/(aΛ)) for SU(2).
+- `Reads` asks for numbers λ_j ≥ 0 with Σλ_j² finite and a positive largest one, with F(x) = Σ λ_j^x for all x ≥ 2. Such power sums determine the nonzero λ_j with their multiplicities. So the clause "for every family that reads the partition functions" is a statement about one spectrum, and the theorem also asserts that this spectrum exists.
+- The constants C and q come first, then β₀, then b, P, the sizes d and the couplings, then every N, both sectors and every circle y ≥ 6l. This is the order of Section 1.
+
+*For readers.* (i) The gap is a gap **inside each flux sector**. The distance between the lowest levels of the two sectors is not bounded from below; for large b it is expected to be exponentially small in b. The text should say this next to the theorem. (ii) The sizes d_N are those of the construction, not all sizes.
+
+## 3. What this check does not cover
+
+The November source and its changed files; the Lean files other than the page; the notes YM-R110t, YM-R110n and YM-R110u.
