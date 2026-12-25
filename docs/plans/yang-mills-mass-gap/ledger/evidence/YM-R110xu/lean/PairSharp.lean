@@ -119,7 +119,7 @@ theorem near_weight {W X E U η κ : ℝ} {c : ℕ} (hη : 0 ≤ η) (hκ : 0 �
     exact h1.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (by linarith)) hW)
 
 /-- `2 r` short boxes against `r` long boxes: the common factors drop out and the r-th root is taken. -/
-theorem root_two {d y u E Us Ul S zs zl : ℝ} {r : ℕ} (hr : r ≠ 0) (hy : 0 < y) (hd : 0 ≤ d) (hs : 0 ≤ zs) (hl : 0 ≤ zl)
+theorem root_two {d y u E Us Ul S zs zl : ℝ} {r : ℕ} (hr : r ≠ 0) (hy : 0 < y) (hd : 0 ≤ d) (hl : 0 ≤ zl)
     (hU : Us = Real.exp S ^ r * Ul)
     (n1 : Near d (y * zs ^ (2 * r)) (u * (2 ^ (2 * r) * (E * Us)))) (n2 : Near d (y * zl ^ r) (u * (2 ^ r * (E * Ul)))) :
     Near (2 * d) (zs ^ 2) (2 * Real.exp S * zl) := by
@@ -295,8 +295,10 @@ theorem sharp_error {C : Type} [AddCommGroup C] [Fintype C] [DecidableEq C] {J :
   have hZ1 := (part_le hA W.weak).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2
     (by linarith : (A.rep N p 0).v * ((A.S.side 0 p).val : ℝ) ^ 4 + 2 * η ≤
       (A.rep N p 0).v * ((A.S.side 0 p).val : ℝ) ^ 4 + 2 * (1 / 1000000))) (by norm_num : (0 : ℝ) ≤ 3))
+  have hm : 23 + (1 + lab4 C) * ((A.S.side 0 p).val : ℝ) ^ 4 +
+      (bigK (Fintype.card C) c0 c A.levels.clock.bar (A.S.side 0 p).val + κ) ≤ A.levels.clock.bar / 2 := by linarith
   rw [← A.side_zero p, prob_zero hA N p h1]
-  have h := num_err hZ hK.le hZ1 (KK_low C (A.S.side 0 p)) hr' (by linarith)
+  have h := num_err hZ hK.le hZ1 (KK_low C (A.S.side 0 p)) hr' hm
   refine h.trans ?_
   have hW : 0 ≤ WW δ tr B (A.rep N p 0).eval := (Real.exp_pos _).le.trans (pair_rough W.weak h1 h3 hB)
   have e : KK C (A.S.side 0 p) * (Real.exp (-κ) * WW δ tr B (A.rep N p 0).eval) /
@@ -471,7 +473,7 @@ theorem pair_sharp {m₀ m₁ a b' c' r s p q : ℕ} [NeZero m₀] [NeZero m₁]
   have hy : 0 < KK (ZMod m₀ × ZMod m₁) (A.S.side N i) /
       partition (pairGroup (ZMod m₀ × ZMod m₁)) (A.S.side N i) (A.β N i N) := div_pos KK_pos (partition_pos _)
   have x0 := Real.exp_pos (-κ)
-  have h := root_two (mul_ne_zero (NeZero.ne r) (NeZero.ne s)) hy (by linarith) (Z_pos _ _).le (Z_pos _ _).le hU n1 n2
+  have h := root_two (mul_ne_zero (NeZero.ne r) (NeZero.ne s)) hy (by linarith) (Z_pos _ _).le hU n1 n2
   rw [hκ] at h b1 b2
   refine ⟨S, s1, s2, h.mono (by positivity) (mul_nonneg (by positivity) (Z_pos _ _).le) (by linarith), ?_, ?_⟩
   · exact b1.trans (mul_le_mul_of_nonneg_right (by linarith) (Z_pos _ _).le)

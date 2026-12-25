@@ -98,9 +98,9 @@ theorem mass_core {F : ℕ → ℕ → ℝ} {l p q y : ℕ} {ι : Type} {lam : �
     intro i hi
     have b1 := (ratio_le_exc hr.1 h2x hi).trans t2
     have b2 : exp (-(π - (4 + log p) / (6 * q)) / l) ^ (2*x) = exp 4 * p * (E * E) := by
-      rw [← exp_nat_mul, hE, ← exp_add]
-      nth_rewrite 3 [← elog]
-      rw [← exp_add, ← exp_add]
+      have e1 : exp 4 * p * (E * E) = exp (4 + log p + (-(3 * π * q) + -(3 * π * q))) := by
+        rw [exp_add, exp_add, elog, exp_add, hE]
+      rw [e1, ← exp_nat_mul]
       congr 1
       push_cast
       rw [xr]
