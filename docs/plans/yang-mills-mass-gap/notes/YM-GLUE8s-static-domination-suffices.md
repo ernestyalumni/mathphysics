@@ -209,6 +209,52 @@ So Theorem 1 settles the principle, and it is of no use with a measured z. Theor
 Theorem 4: **conjectured**, unreviewed. Lemma 3: three readers of one family. The numbers of this section: arithmetic. The remarks on known cases: checks by hand.
 *Literature.* A web search by another agent (reported in comment 3045, not verified by me) found no earlier version; closest are Dobrushin and Pechersky (1983), who need a conditional moment bound at every boundary value, and the multiscale work on outer disorder named above. No priority is claimed.
 
+## 9. The domination from reflection positivity: a criterion on one finite torus
+
+Proposed by the acting PI (tracker item 13, comments 3043 and 3045). I checked the argument and wrote it out. An outside reader doubted that one torus can control all others; the step in question is Proposition 5 (a), and the registered check A of `ledger/evidence/YM-GLUE8s/REGISTRATION.md` tests it.
+
+*Setting.* The field of section 6 on a torus T whose sides are multiples of 10L, with cells that are cubes of side L. Assume
+
+- **(NL)** in every coordinate direction each factor of the density depends on the variables of at most two adjacent lattice hyperplanes, and m is invariant under the reflections in the hyperplanes x_i = c, c a multiple of L.
+
+Nearest-neighbor pair factors satisfy (NL), and so does the Wilson action with the usual action of reflections on links. Under (NL) there is a symmetric transfer operator between adjacent hyperplanes in every direction, and m is reflection positive with respect to these hyperplanes.
+
+A *tile* is a closed cube of 5 cells per side; variables on a common face belong to both tiles. For an event E of the variables of one tile, Z_T(E) is the integral of the density over the configurations in which every tile of the tiling carries its multiply reflected copy of E, and Z_T is the integral over all configurations. T_0 is the torus of two tiles per side, and p = lim (1/|T|) log Z_T is the pressure per site.
+
+**Proposition 5.** Assume (NL). For every such torus T:
+
+    (a)  Z_T(E)^{1/#tiles(T)} <= Z_{T_0}(E)^{1/2^D} for every event E of a tile;
+    (b)  (1/|T|) log Z_T >= p;
+    (c)  for a set N of cells with mutual coarse distances at least 5 and events E_Q of the tiles K_2(Q), Q in N,
+
+         P_T( E_Q for all Q in N ) <= prod_{Q in N} zstar(E_Q)^{1/5^D},      zstar(E) = Z_{T_0}(E)^{1/2^D} e^{-p (5L)^D}.
+
+So (D_E) holds on every such torus with z = max_Q zstar(E_Q)^{1/5^D}.
+
+*Proof.* (a) Fix the numbers of tiles in the directions 2, ..., D, and let direction 1 have 2k tiles. Let A be the operator from the functions on the hyperplane x_1 = 0 to those on x_1 = 5L whose kernel is the integral of the density of the slab between them over the configurations in which the tiles of the slab carry their copies of E; factors inside a hyperplane are shared in halves by the two slabs that it bounds.
+The next slab carries the reflected pattern, so its kernel is the transpose. Hence Z_T(E) = Tr (A A^T)^k. The operator B = A A^T is nonnegative, and it is of trace class because the kernels are bounded and the reference measures are probabilities. For such B the number (Tr B^k)^{1/k} is the l^k norm of the eigenvalues, and it does not increase with k.
+So Z_T(E)^{1/(2k)} <= Z_{T'}(E)^{1/2}, where T' has two tiles in direction 1 and the same sides otherwise. Repeat in the directions 2, ..., D.
+(b) With n layers in direction 1, Z_T = Tr S^n with a symmetric S. For even n this is Tr (S^2)^{n/2}, so (1/|T|) log Z_T does not increase when an even side grows. A limit of non-increasing functions of the other sides is non-increasing. Let the sides tend to infinity one after the other.
+(c) Split N into the 5^D classes of Q modulo 5 in each coordinate. For one class the tiles K_2(Q) belong to one tiling of T, and the chessboard estimate gives P_T( E_Q for all Q of the class ) <= prod_Q ( Z_T(E_Q)/Z_T )^{1/#tiles}, where Z_T(E_Q) refers to the tiling of this class and to the pattern reflected from the tile of Q. By (a) and (b) each factor is at most zstar(E_Q). Holder's inequality for the 5^D classes gives the claim. QED
+
+The chessboard estimate is that of Frohlich, Simon and Spencer (1976) and of Frohlich, Israel, Lieb and Simon (1978), for reflections in hyperplanes through sites and functions of closed boxes; cited from memory.
+
+**Corollary 6 (a criterion on one finite torus).** Assume (NL) and (F), and let p_low <= p. If
+
+    max_Q Z_{T_0}(E_Q)^{1/2^D} e^{-p_low (5L)^D} <= z_0^{5^D},          (5)
+
+with z_0 = z_0(D, delta) of Theorem 3, then on every torus with sides in 10L N covariances decay as in Theorem 3, and the transfer matrix has a gap at least c/L. The left side of (5) is
+
+    P_{T_0}( all 2^D tiles carry their copy of E_Q )^{1/2^D} * exp( (5L)^D ( (1/|T_0|) log Z_{T_0} - p_low ) ).
+
+So the hypotheses refer to finite objects: one box of three cells per side with its sets S, for (F); the torus of side 10L; and one number p_low.
+
+**Remarks.**
+1. *The pressure.* By (b) periodic tori bound p from above. (5) needs a bound from below, by another argument (free boundary conditions, or an expansion), and it must be sharp to within |log z_0| 5^D / (5L)^D per site.
+2. *Is the criterion close to necessary?* Not proved. With the canonical good set of section 6, (F) holds by definition, and (5) holds for large L if (i) the probability of E_Q, the event that the shell at distance L influences the cell by more than delta/2 given some set of neighbor cells, tends to 0 faster than z_0^{10^D}, and (ii) log Z_{T_0} - p |T_0| stays bounded.
+   Both are expected in a phase with exponential mixing, where (i) is exponentially small in L. Neither follows from a gap alone as far as I can see: (i) is a statement of mixing in total variation in mean, conditional on neighbor cells, and (ii) concerns the finite-size correction of the pressure.
+3. *Size.* With z_0 as in section 8 the cell size needed is of the order of |log z_0| 5^D correlation lengths. This is a criterion in principle. Its use would need much better constants.
+
 ## Resume here
 
 1. A reader of another model family for Theorems 1 to 3. The steps to attack: Lemma 1 with a set J of blocks; fact (i); Lemma 2 for blocks near revealed cells; the second copy in section 5.
