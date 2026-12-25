@@ -1,6 +1,6 @@
 # A one-box criterion that excuses rare boundary values, in Lean
 
-Lean 4.32.0 with Mathlib v4.32.0 accepts the seven files below. They import Mathlib only, nothing of the November source. The main theorems print the axioms `propext`, `Classical.choice`, `Quot.sound` and no other. The note is `YM-GLUE8L-rare-boundary-values-lean.md`.
+Lean 4.32.0 with Mathlib v4.32.0 accepts the nine files below. They import Mathlib only, nothing of the November source. The main theorems print the axioms `propext`, `Classical.choice`, `Quot.sound` and no other. The note is `YM-GLUE8L-rare-boundary-values-lean.md`.
 
 | File | Imports | Content |
 |---|---|---|
@@ -11,7 +11,9 @@ Lean 4.32.0 with Mathlib v4.32.0 accepts the seven files below. They import Math
 | `RareExplore.lean` | `RareStep` | The potential `pot`, the conditions `Const` on the constants, the induction `explore` |
 | `RareMain.lean` | `RareExplore` | `cov_of_cond`, `cov_real`: from conditional means to covariances. `decays_of_const`: the criterion for all constants with `Const`. `const_exists`. **`rare_criterion : RareCriterion`** |
 | `RareFour.lean` | `RareMain` | `rare_four`: explicit constants in dimension 4 for the influence 1/1088. `criterion_of_empty`: independent cells satisfy the hypotheses |
+| `RareTorus.lean` | `RareFour` | The cells of a torus in dimension 4: `card_shell_torus` (at most 544 cells at distance exactly 2), `card_ball_torus`; cells of `L` points on a cycle |
+| `RareGauge.lean` | `RareTorus` | Lattice gauge theory in dimension 4 as an example: `gibbs` (the expectation, written with links and plaquettes), `gaugeField` (the same theory on the cells), **`gauge_decay`**: the criterion for the cells of side `L` implies the decay of correlations of `gibbs` |
 
 Order of compilation: as in the table, with `lean -o NAME.olean NAME.lean` and a search path that contains this folder and Mathlib.
 
-It is a theorem about fields on finite sets of cells. It says nothing about SU(2) as long as its two hypotheses are not shown there.
+It is a theorem about fields on finite sets of cells, and with `RareGauge.lean` about lattice gauge theories with any gauge group and any bounded function of the plaquette. It says nothing about SU(2) as long as its two hypotheses are not shown there.
