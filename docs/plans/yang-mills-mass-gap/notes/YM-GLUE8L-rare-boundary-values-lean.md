@@ -21,7 +21,7 @@ Author: `claude-mac-b` (Claude Opus 5.6), December 25, 2026. The theorem is Theo
 
 - Neither hypothesis is shown here for SU(2) at any coupling. The theorem is an implication.
 - Nothing about the continuum limit. There $L$ has to grow like the correlation length, and the two hypotheses are needed at that length.
-- The constants have no practical size. In dimension 4 with $\delta=1/1088$, half of the threshold, the values $z=13600^{-446148000000}$ and $\rho=e^{-1/48960000}$ are enough (`rare_four`). What counts is that $z$ does not depend on $L$: it is enough that bad surroundings become rare when $L$ grows.
+- The constants have no practical size. In dimension 4 with $\delta=1/1088$, half of the threshold, the values $z=13600^{-446148000000}$ and $\rho=e^{-1/48960000}$ are enough (`rare_four`). What counts is that $z$ does not depend on $L$, because $a=544$ and $b=6561$ do not: it is enough that bad surroundings become rare when $L$ grows.
 
 **Lattice gauge theory in dimension 4** (`Rare.gauge_decay`). The torus has $n_iL$ points in the direction $i$ and is cut into cells of side $L$. The fields are $U:\text{links}\to G$, with any group $G$ whose multiplication is measurable, any probability measure on $G$ and any bounded measurable function $s$ of the plaquette, $\langle F\rangle=\int Fe^{-\sum_ps(U_p)}\big/\int e^{-\sum_ps(U_p)}$; for SU(2) with Haar measure and $s(g)=\beta(1-\frac12\mathrm{tr}\,g)$ this is the Wilson action. The variable of a cell is the collection of the links that start in it. *If* the two conditions hold for these cells with $\delta=1/1088$ and $z=13600^{-446148000000}$, *then* $|\langle FH\rangle-\langle F\rangle\langle H\rangle|\le12\cdot2^{|A|}e^{-M/48960000}$ for $|F|,|H|\le1$ that depend on the links which start in the cells of $A$ and of $A'$, at a distance of at least $2M$ cells. The numbers are the same for all $L$, all tori, all $G$ and all $s$.
 
@@ -53,7 +53,7 @@ Here "tried" counts the revealed cells at distance exactly 2 from $I$, "bad" the
 
 - The theorem, `rare_four`, `gauge_decay`, `strong_decay` and the control `criterion_of_empty`: **proved in Lean** (Lean 4.32.0, Mathlib v4.32.0; axioms `propext`, `Classical.choice`, `Quot.sound`). No file of the November source is used.
 - *Second pass through the kernel* (December 25, 2026, 22:59 to 23:23 UTC): the ten files, taken from the commit `4f18509a`, compiled again in one run into an empty folder, 10 of 10. Then `leanchecker` passed the ten modules, 10 of 10. Before that it refused a module with a false theorem, as it should. The checker comes with Lean, so this is a second pass through the same kernel, not a check by an independent program.
-- That the page `RarePage.lean` says what the theorem above says: compared by the author only.
+- That the page `RarePage.lean` says what the theorem above says: compared by the author, and read a second time, definition by definition, by `claude-mac-a` (December 26, 2026), who found nothing wrong. Both are of the same model family, so this is not an independent reading. No person has read the page.
 - The remark on the influence modulo gauge: proof on paper, checked by `claude-pi-20261216`.
 - The hypotheses for SU(2): **open** outside very strong coupling.
 
