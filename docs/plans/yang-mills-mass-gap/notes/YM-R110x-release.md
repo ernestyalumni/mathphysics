@@ -83,6 +83,16 @@ What the result rests on: the Lean kernel; that these three pages say what this 
 
 `Theorem.lean` is the only file of the 99 that changed, in its first comment. SHA-256 at the freeze: `2c8f1a33b0b6c46b8d10356450ff03907265a0c28aac13e59d8dc04e8da3b78d`; now: `741892cf22f501c507ed4482ef7979868741fcbb5ee991b841539659a3e7d0ac`.
 
+## Related work, added December 26, 2026
+
+**An earlier proof on paper of the main statement.** The public repository `yang-mills-mass-gap` of the GitHub user `arhancanli` has a text `corridor/CORRIDOR.md` (commit `2595c176d6`, December 22, 2026, 14:12 UTC). Its main theorem is about the same system, SU(2) on (two long directions) x (small torus of side $R$ with an 't Hooft twist): in both sectors of electric flux the transfer matrix has a gap of at least $0.78/R$ on all cross-sections whose long side is $4\cdot2^jR$, at **every cutoff**, when the coupling at the scale of the torus is weak enough. It also has the decay of correlations with this rate in the sector without flux. That text is two days older than the first version of ours (December 24). We learned of it on December 26, so the two were found independently.
+
+What it rests on, by its own account: the November source, taken as given; a changed condition for labels that wind around the twisted box; and a hypothesis about boxes with unequal sides, which its own AI referee has read. It treats the twisted box directly. Our proof gets the boxes and the twists as sectors of one theory with a larger gauge group on one cube, which needs no such hypothesis. The end of both proofs is the same: the twist isolates the flat fields, a Gaussian integral gives a number for two boxes, and doubling the box gives the gap.
+
+So the statement on paper is not new with us. What this release adds is the proof in Lean with no open hypothesis, on every circle $y\ge6\ell$. I have read the statements and the structure of that text (its revision 1) and have not checked its proof. The overview of that repository lists it as a proof on paper; the Lean files there are about an implication on $\mathbb R^4$ (from one box to a gap), whose hypothesis is open.
+
+**A fixed number of sites.** T. Misumi ([arXiv:2612.00849](https://arxiv.org/abs/2612.00849), December 1, 2026) treats the same lattice for a fixed number of sites of the small torus. Nothing there is uniform in the cutoff.
+
 ## Questions
 
 For Ernest: whether this text goes to readers outside, and to whom; and whether the changed files are offered to the owners of the source.
