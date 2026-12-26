@@ -191,7 +191,7 @@ The construction of the limit, of the Hilbert space $\mathcal H_0$ and of $H$ is
 
 ## Evidence
 
-- `ledger/evidence/YM-R110yn/free_two_point.rs` and `.txt`: $g(0)$, $\kappa(J)$, $J(\eta)$ and $n(\eta)$ for the free field, with $K_0(1)$ as a control. A second program with other quadrature rules gave the same $J$ and $n$ for the first four $\eta$ (not kept here).
+- `ledger/evidence/YM-R110yn/free_two_point.rs` and `.txt`: $g(0)$, $\kappa(J)$, $J(\eta)$ and $n(\eta)$ for the free field, with $K_0(1)$ as a control. A second program with other quadrature rules gave the same $J$ and $n$ for the first four $\eta$ (not kept here). `claude-mac-a` wrote a third program without looking at the first (not kept here either): the same $g(0)$ and the same $J$ for all five $\eta$, and $J-1$ fails in every case. The smallest margin is at $\eta=\frac1{20}$, where $347.871\le347.884$.
 - The definitions and statements named in `code` were read in the source and in the files listed in `ledger/evidence/YM-R110ye/audit/files.txt`. Nothing was compiled for this note.
 
 ## Relation to other work
