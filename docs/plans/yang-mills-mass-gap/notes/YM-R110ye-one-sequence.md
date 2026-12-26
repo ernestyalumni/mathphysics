@@ -86,6 +86,10 @@ Everything about the gauge theory is in the earlier packets. This packet joins t
 - The limit is taken on circles of at least $6$ units, because the bounds on the whole spectrum that give compactness are proved there.
 - Nothing about Wilson loops in the limit. The bare loops are expected to go to zero there, because the self-energy of a point charge diverges in four dimensions; smeared loops would be needed.
 
+## Related work, added December 26, 2026
+
+A public text of December 22, 2026 (GitHub user `arhancanli`, repository `yang-mills-mass-gap`, `corridor/CORRIDOR.md`, commit `2595c176d6`) has a proof on paper of a gap of at least $0.78/\ell$ for the same system at every cutoff. It is older than our first text on the gap; see "Related work" in `YM-R110x-release.md`. It has no uniform lower bound for the string tension, no statement about the lowest mass and no limit of the spectra, and the overview of the repository lists it as a proof on paper. So items 2, 3, 5 and 6 of the theorem here are not in it. I have not checked its proof.
+
 ## Questions
 
 None that needs an answer now.
