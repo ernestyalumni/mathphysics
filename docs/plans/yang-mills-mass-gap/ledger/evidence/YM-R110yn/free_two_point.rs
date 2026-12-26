@@ -5,6 +5,7 @@
 // g(t) = covariance of two such means at time distance t = 32 * int_0^{1/4} (1/4 - u) K0(pi sqrt(t^2 + u^2)) / (2 pi) du.
 // kappa(J) = E[sin(X_0) sin(X_J)] for X = phi / sqrt(g(0)) = exp(-1) sinh(g(J) / g(0)).
 // J(eta) = the smallest J with -ln(kappa(J) / 3) <= (pi + eta) J.
+// n(eta) = the smallest number 6 * 2^j with n >= 4 J + 4 and 3 exp(-13 n / 40) <= kappa(J) / 3 (side of the long box).
 use std::f64::consts::PI;
 
 // K0(z) = int_0^inf exp(-z cosh s) ds, trapezoidal rule (converges faster than any power)
@@ -46,6 +47,10 @@ fn main() {
     for eta in [1.0, 0.5, 0.2, 0.1, 0.05, 0.01] {
         let mut j = 1;
         while -(kappa(j as f64) / 3.0).ln() > (PI + eta) * j as f64 { j += 1; if j > 230 { break; } }
-        println!("eta = {:5}: J = {}", eta, if j > 230 { "more than 230 (underflow)".to_string() } else { j.to_string() });
+        if j > 230 { println!("eta = {:5}: J = more than 230 (underflow)", eta); continue; }
+        let need = 40.0 / 13.0 * (9.0 / kappa(j as f64)).ln();
+        let mut n = 6;
+        while (n as f64) < need || n < 4 * j + 4 { n *= 2; }
+        println!("eta = {:5}: J = {}, n >= {:.1}, n = {}", eta, j, need, n);
     }
 }

@@ -7,9 +7,9 @@ J =   5: kappa = 9.086e-9, -ln(kappa/3)/J - pi = 0.7814
 J =  10: kappa = 9.736e-16, -ln(kappa/3)/J - pi = 0.4248
 J =  20: kappa = 1.568e-29, -ln(kappa/3)/J - pi = 0.2296
 J =  40: kappa = 5.726e-57, -ln(kappa/3)/J - pi = 0.1234
-eta =     1: J = 4
-eta =   0.5: J = 9
-eta =   0.2: J = 24
-eta =   0.1: J = 51
-eta =  0.05: J = 109
+eta =     1: J = 4, n >= 53.7, n = 96
+eta =   0.5: J = 9, n >= 103.3, n = 192
+eta =   0.2: J = 24, n >= 249.8, n = 384
+eta =   0.1: J = 51, n >= 511.9, n = 768
+eta =  0.05: J = 109, n >= 1073.8, n = 1536
 eta =  0.01: J = more than 230 (underflow)
