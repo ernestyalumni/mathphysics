@@ -1,0 +1,15 @@
+variance g(0) = 0.303711 (with half the step: 0.303711)
+control K0(1) = 0.42102443824071
+J =   1: kappa = 5.585e-3, -ln(kappa/3)/J - pi = 3.1447
+J =   2: kappa = 1.752e-4, -ln(kappa/3)/J - pi = 1.7326
+J =   3: kappa = 6.236e-6, -ln(kappa/3)/J - pi = 1.2197
+J =   5: kappa = 9.086e-9, -ln(kappa/3)/J - pi = 0.7814
+J =  10: kappa = 9.736e-16, -ln(kappa/3)/J - pi = 0.4248
+J =  20: kappa = 1.568e-29, -ln(kappa/3)/J - pi = 0.2296
+J =  40: kappa = 5.726e-57, -ln(kappa/3)/J - pi = 0.1234
+eta =     1: J = 4
+eta =   0.5: J = 9
+eta =   0.2: J = 24
+eta =   0.1: J = 51
+eta =  0.05: J = 109
+eta =  0.01: J = more than 230 (underflow)
