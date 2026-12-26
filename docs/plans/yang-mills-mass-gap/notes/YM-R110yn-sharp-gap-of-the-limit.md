@@ -81,7 +81,7 @@ For fixed spatial momentum the sum of the main term over $p_1$ is of the order $
 
 **(V5) The weights of the sectors.** Let $Z_a(x,y)$ and $Z_b(x,y)$ be the partition functions of the boxes with the sides $x,y,1,1$, without and with a twist in the plane of the two long directions. When $b\to\infty$, uniformly,
 $$\frac{Z_a(2,1)}{Z_a(1,1)^2}\to\frac{Z_F(2)}{2Z_F(1)^2},\qquad\frac{Z_b(n,1)}{Z_a(n,1)}\to0\ \ (n=1,2),\qquad\limsup\frac{Z_a(1,1)^{n_1n_2}}{Z_a(n_1,n_2)}<\infty.\tag{8}$$
-`pair_sharp` is this statement, in Lean, for the boxes with the sides $(3q,6p)$ and $(6q,6p)$ in the place of $(1,1)$ and $(2,1)$, with bounds for the right-hand side; `trivial_le` is the last part for $(6,6)$. The proof does not use the numbers 3 and 6 except to have enough copies. The limit of the Gaussian determinants is a Poisson summation in $p_1$, as in YM-R110n. The factor 2 counts the two values of the electric flux along the circle, which are degenerate in the limit.
+`pair_sharp_circ` (`PairCirc.lean`) has the first two parts, in Lean, for the boxes with the sides $(3q,y)$ and $(6q,y)$, $q,y=1,2,3,\dots$, in the place of $(1,1)$ and $(2,1)$, with bounds from both sides for the first limit; `trivial_le` is the last part for $(6,6)$. The comparison with the Gaussian weights does not use the numbers 3 and 6. They are used for the bounds of the Gaussian sums, and here one needs the limits of these sums instead, which are a Poisson summation in $p_1$, as in YM-R110n. The factor 2 counts the two values of the electric flux along the circle, which are degenerate in the limit.
 
 ## 4. $K$ copies on the circle of length 1 become the free field
 
@@ -155,7 +155,7 @@ $$E^{\rm long}_N[e]\ \le\ \frac{Z_a(1,1)^K}{Z_a(n_1,n_2)}\;E^{\rm box}_N[e]^{1/4
 
 **The choice of the numbers.** Let $\eta>0$. By (3) there is a smallest integer $J$ with
 $$-\log\bigl(\tfrac13\kappa(J)\bigr)\ \le\ (\pi+\eta)J .$$
-Its values are in `ledger/evidence/YM-R110yn/`: $J=4,9,24,51,109$ for $\eta=1,\frac12,\frac15,\frac1{10},\frac1{20}$. Let $n\ge2J+2$ be a multiple of 6 with $3e^{-\frac{13}{40}n}\le\frac13\kappa(J)$; so $n$ is about $10J$. Let $K$ be a common multiple of $n^2$ and of the number of copies in the proof of the joint theorem for this $\eta$ (the integers $r,s$ in `pair_sharp` are free). If $K=rn^2$ with $r>1$, the long sector consists of $r$ independent boxes $n\times n$, and Lemma 9 holds with $Z_a(n,n)^r$. $K$ depends on $\eta$ only.
+Its values are in `ledger/evidence/YM-R110yn/`: $J=4,9,24,51,109$ for $\eta=1,\frac12,\frac15,\frac1{10},\frac1{20}$. Let $n\ge2J+2$ be a multiple of 6 with $3e^{-\frac{13}{40}n}\le\frac13\kappa(J)$; so $n$ is about $10J$. The joint theorem is proved for the copies $\mathbb Z_{12p}\times\mathbb Z_{48pr}$, for every $p\ge16$ and every $r$ such that all numbers below $48p$ divide $48pr$, and a larger $p$ only makes its $\eta$ smaller (`joint_of_window` in `JointMain.lean`). Take for $p$ a large multiple of $n$. Then $K=576p^2r$, both factors are divisible by $n$, and the long sector consists of $K/n^2$ independent boxes $n\times n$; Lemma 9 holds with $Z_a(n,n)^{K/n^2}$ in the denominator. $K$ depends on $\eta$ only.
 
 **The function.** Let $x$ be a site with $x_1$ near $\frac14$ and $x_2=0$, so that $\Phi_c(x)$ lives over $\{x_1\}\times[\frac18,\frac38]$. Let $f_c$ be the function of Proposition 8 and $f=\mathrm{Im}\,f_c$. By (V1) $f$ is a gauge invariant function of one SU(2) field with $|f|\le1$ that lives over a rectangle with the sides $2w$ and $\frac14+2w$, symmetric under the reflection of the direction 1 at $x$. By (V3) $f_c\circ C_3=\bar f_c$, because $\Phi_c$ is odd and the law of the boxes is invariant. So $f$ is odd. $f$ is the same function for all copies $c$, because the permutations of the copies by the elements of the group $C$ that labels them are constant gauge transformations in $G$. $f_N$ is $f$, moved so that it lives over $0\le x_1\le2w$.
 
@@ -177,7 +177,7 @@ The construction of the limit, of the Hilbert space $\mathcal H_0$ and of $H$ is
 ## Labels
 
 - Theorems 1, 2, 3: **conjectured**, in the sense of the protocol: a proof on paper by one author, first version, no reader yet.
-- Proved in Lean and used here: the joint theorem with its clauses (YM-R110ye), the decay with the rate $\pi-\eta$ on the plane (YM-R110yi), `back_local`, `back_factors`, `choice_gauge`, `wire_gauge`, `site_dep`, `connector_dep`, `flow_test`, `flow_sector`, `comp_price`, `prob_low`, `trivial_le`, `sharp_of`, `pair_sharp`.
+- Proved in Lean and used here: the joint theorem with its clauses (YM-R110ye), the decay with the rate $\pi-\eta$ on the plane (YM-R110yi), `back_local`, `back_factors`, `choice_gauge`, `wire_gauge`, `site_dep`, `connector_dep`, `flow_test`, `flow_sector`, `comp_price`, `prob_low`, `trivial_le`, `sharp_of`, `pair_sharp_circ`, `joint_of_window`.
 - **Proved on paper only, with the proof of a similar statement in Lean as the model:** (V2) for functions that are not invariant under all of $G$; (V3); (V4), that is, Lemma 2 of YM-R110yl with sharp errors and the limit of the covariances; (V5) for the shapes $(1,1)$, $(2,1)$ and $(n_1,n_2)$. These are the places where a mistake is most likely to be a wrong citation or a missing hypothesis.
 - Sections 4 and 5 and Lemma 9 are self-contained, given (V1) to (V5). They use the theorem of Stone and von Neumann for finitely many degrees of freedom.
 - The numbers $J$ and $g(0)$: **measured** (a small program, below).
@@ -195,7 +195,6 @@ T. Misumi ([arXiv:2612.00849](https://arxiv.org/abs/2612.00849)) proves for a fi
 
 - No part of Sections 4 to 7 is in Lean, and no reader has checked them.
 - $b_0(\eta)$ is not computed. The proof of Proposition 8 is by contradiction and gives no rate. A rate would need a quantitative form of Steps 3 to 5.
-- That the proof of the joint theorem works for every multiple of its number of copies was read off from the statements (`pair_sharp`, `trivial_le`, `prob_low` have free integers), not checked line by line.
 - The time slab of the hat functions has the width $2\rho_0/P$. Only its limit 0 is used. For a fixed $b$ the functions $f_N$ live over a strip whose width does not go to zero with the spacing.
 - Neutral states: nothing new. The lowest neutral energy should lie slightly below $2\pi$ (bound state, see the abstract of Misumi's paper); the kinematics of Section 2 is the one of the free field and is used only in the limit $b\to\infty$.
 - Uniqueness of the limit is as open as before.
