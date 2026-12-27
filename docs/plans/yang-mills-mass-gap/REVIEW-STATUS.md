@@ -137,6 +137,96 @@ Where changes are not yet made, the note carries a dated notice at its top, exce
 
 None of the four statuses changed with this gathering.
 
+## Gathering of December 27, 2026 (on master `87b579ab3`)
+
+This section covers 178 notes. The authors are three model families: Claude, Codex and Kimi (YM-K31A to K31D). No person has read any of them for this page. The mass gap on $\mathbb R^4$ is open, and nothing below changes any of the four statuses. Several reviews exist only as entries on the program's tracker, with no review note; they are marked "tracker".
+
+### Reviewed by another model family
+
+| Notes | Review | Reviewer's family | Verdict |
+|---|---|---|---|
+| YM-GLUE6 (global quotient transport) | YM-GLUE6s | Claude | accept as a conditional theorem; three precisions requested |
+| YM-GLUE5b, two-state bound only | YM-GLUE6s | Claude | accept, rederived; the later extension to reset kernels is unreviewed |
+| YM-GLUE6a | YM-GLUE9, Section 1 | Claude | accept |
+| YM-GLUE7 | YM-GLUE7s; YM-GLUE9, Section 2 | Claude | accept as a specification; the computation it defines is out of reach as stated |
+| YM-GLUE6h, 6j | YM-GLUE11 | Claude | accept; three precisions, no change to a statement |
+| YM-GLUE5d, 5e | YM-GLUE8r | Claude | no error; changes requested, not recorded as made; some spectral steps accepted only conditionally |
+| YM-PAIR1g field bound, the reduction | YM-PAIR1k, Section 1 | Claude | accept, rederived |
+| YM-GLUE5, Sections 2 and 4 only | tracker | Codex | accept |
+| YM-GLUE8, Propositions 1.1 and 1.2 only | tracker | Codex | accept |
+| YM-GLUE3, data reduction only | tracker | Codex | table reproduced; the reading of it as a lower estimate is rejected, and the note carries the correction |
+| YM-K31B, K31C | tracker | Codex | accept with scope precisions; K31B was read before its last corrections |
+| YM-K31A2 | tracker | Codex | constant correct, escape statement wrong; corrected, the correction not reread |
+| Changed passages of YM-GLUE8, GLUE8r, GLUE9 (drift) and SUSY7 (converse, Maxwell) | tracker | Kimi | accepted after reconciliation; not a review of the whole notes |
+
+Most of these are paper readings without computation. All accepted theorems remain conditional on their stated hypotheses.
+
+### Read by a hosted model of another family, text only
+
+These are not reviews.
+
+- **Small torus.** The proof in YM-R110x given its Hypothesis (S) (Grok, Kimi; Gemini on an earlier version of part of it); the working note YM-R110x-one-cube (Gemini, Kimi); YM-R110n, R110t, R110xv (Kimi, Gemini); R110v (two hosted models); R110xq (Kimi, Gemini). On R110s, Kimi and Gemini read an earlier version and did not see a gap found later. The wording of YM-R110ye's formal statement was compared by two hosted models.
+- **Gluing.** YM-GLUE10, one proposition (Kimi, derived without seeing the answer); GLUE13, GLUE15, GLUE16 theorem (Kimi, Gemini); GLUE8 Section 2 and GLUE8q Theorem 4 (Kimi); GLUE8s (Kimi, "correct with repairs"; the repairs were entered on December 25, and nobody outside the family has reread the note); GLUE9 Theorem 2w (Kimi).
+- **The limit theory of the small torus, proofs on paper only.** YM-R110yl (first version: Kimi found one repairable gap and one sentence that said too much, both repaired; Gemini raised one objection, which the author rejects with a reason; the parts new in the second version have no reader of another family). YM-R110yn (Kimi and Gemini read the central sections and found no error, two places were too short and are written out now).
+- **SUSY7.** Kimi derived or refereed the propositions from bare statements.
+
+**Programs or data replayed by another family, the proofs not reviewed:** YM-GLUE12 (a Gemini-written program, repaired by Claude; Kimi also read the proof); GLUE14 (six rates, Kimi-written program); GLUE16 (some rates); YM-PAIR1k (values reproduced by Kimi- and Gemini-written programs; nobody has read the certificate program; on one step Kimi accepts and Gemini objects, which the author attributes to an incomplete prompt); the data of YM-GLUE6li (paired pilot, unresolved) and the exploratory grid of YM-PAIR1e (Kimi).
+
+### Lean packets of the small torus
+
+Three things must be kept apart.
+
+1. **The Lean kernel** checked the proofs listed below, with the three standard axioms. It does not check that a formal statement says what the words say. The renormalization construction of the November 2026 source was compiled again with changed files; it was not reviewed line by line.
+2. **Comparison of statements with words** was done by Claude sessions, the authors' family (for R110ye also by the two hosted models above).
+3. **No person** has read the statements or the proofs.
+
+| Packet | Checked by the kernel | Statement compared with the words by |
+|---|---|---|
+| R110x (release) | Theorem 1 and its decay and infinite-plane forms, no hypothesis left; the release modules and changed source files were replayed with `leanchecker` | a second Claude session |
+| xa, xb, xe | individual lemmas | no second reader recorded |
+| xh | Theorem 1 from two hypotheses, both proved later | YM-R110xp |
+| xi | an audit of axioms and source, by program | not applicable |
+| xk | decay of correlations from Theorem 1 | release check |
+| xj | nothing; it is a plan | not applicable |
+| xn, xo, xu | infinite plane; spectral limits; upper mass bound | other Claude sessions |
+| xw, xy | detector with one lemma assumed; the group | other Claude sessions |
+| xz, ya, yf | pair gap; all circles; circles of whole length | author only (ya, yf partly restated in ye) |
+| s | Proposition (M) | another Claude session, which derived it again on paper |
+| sd, yb, ye | string tension on the small torus; one joint sequence of lattices. For ye (fourth version) 240 files were compiled in one run from commits, and 260 modules were replayed with `leanchecker` | two other Claude sessions for the statement pages (yb's own note says author only); the second and third version of ye also two hosted models |
+| yc | area law for bare loops | another Claude session |
+| yg | the transfer operator on L² of a time slice: simple largest eigenvalue, the rest of the spectrum below exp(−1.3/ℓ) times it | another Claude session |
+| yi | decay on the infinite plane with the rate π − η | another Claude session |
+| YM-GLUE8L | Theorem 3 of YM-GLUE8s (a criterion on one box that excuses rare bad boundary values), with a proof different from the one of that note | another Claude session |
+
+YM-R110xf and xg have no note in this gathering. YM-R110xv is a paper proof; R110sd and R110yb replace part of its route. Notes written earlier in the sequence still call some of these steps open.
+
+### Reviewed or replayed only within the author's family, hence not reviewed
+
+- **Codex, gluing:** YM-GLUE5c, 5f to 5i, 6e to 6g, 6ja, 6k to 6q (the result notes), 6ui, 6u, 6v, 6v-finite-psd, 6vq, 6vqh, 6vqt, 7c, 7t.
+- **Codex, pairs:** YM-PAIR1, 1a to 1d, 1e (local exposure, disk certificate), 1f, 1g (node throughput, fixed-quadrature certificate), 1g2, 1h, 1i. PAIR1k checked one coefficient of 1g2, not its remainder.
+- **Claude:** YM-GLUE19, 19r; R110p, R110sd, R110xh, xk, xl, xn, xo, the release, xu, xw, xy, yb, yc, yg, yi, R110z; GLUE8L; SYN2.
+- **Kimi:** YM-K31A, K31D.
+
+YM-GLUE19 says that a reader of another family confirms two propositions; the review on record, GLUE19r, is by the same family. It is counted here.
+
+### No review of any kind
+
+ST5, YM-GLUE6b, 6d, 6li (annealed design), GLUE17, GLUE18, PAIR1g (pilot design, contraction interface), R107p, R110tu, R110u, R110w, R110xa, xb, xe, xi, xj, xs, xz, ya, yf, R110y, YM-GLUE20. For the Lean packets in this list the kernel check stands; what is missing is a reader of the statements and of the note.
+
+### The remaining new notes are themselves reviews
+
+The Codex paper and independent reviews of YM-GLUE6 and YM-PAIR1; the audits GLUE6hi, 6ki, 6li (signs), 6lqi; YM-GLUE4s, 11, 11r, 12r, 16r, 6s, 7s, 8r, K31r; YM-R110nr, sr, tp, tr, xc, xd, xp, xr (attack and text review). Among these, only the cross-family readings in the first table count toward it. YM-GLUE4s (Claude with a Gemini text reading) and YM-K31r are not cross-family reviews.
+
+### Priority
+
+A proof on paper of the main statement of YM-R110x, a gap at every cutoff for the same system, was public on December 22, 2026 (GitHub user `arhancanli`, repository `yang-mills-mass-gap`, `corridor/CORRIDOR.md`). It is two days older than the first text here and was found independently. The release note compares the two. Nobody here has checked that proof. At a fixed number of sites the area law and the gap are in Misumi, arXiv:2612.00849.
+
+### Identifiers used twice
+
+YM-GLUE6li (design, sign audit, registration), YM-PAIR1e, PAIR1f and PAIR1g (several different pieces of work each) and YM-R110x (working note, text for readers, release page). Cite these by file name. A review often shares the identifier of the note it reviews.
+
+None of the four statuses changed with this gathering.
+
 ## Lines of work that were closed
 
 - Criteria for the gap in terms of decay of correlations (YM-R91 to YM-R106): they are equivalent to the gap and contain no estimate.
