@@ -1,0 +1,33 @@
+part 1: least probability that phi_l > t after an update, all staples aligned (|A| = 6)
+  t = 0.250  p(t) = 7.489431e-1
+  t = 0.500  p(t) = 4.872660e-1
+  t = 1.000  p(t) = 1.815030e-1
+  t = 1.500  p(t) = 6.265883e-2
+  t = 2.000  p(t) = 2.080771e-2
+  t = 2.236  p(t) = 1.225648e-2
+  t = 3.000  p(t) = 2.149722e-3
+  t = 4.000  p(t) = 2.106892e-4
+  t = 4.500  p(t) = 6.504952e-5
+  t = 5.000  p(t) = 1.992818e-5
+  least t with p(t) <= 1/8640: 4.2553
+part 2: alpha = 0.585686 rad, sin = 0.552771, 16000 sweeps per chain, 8 chains
+  T = E(U_f)_0 = 0.65646 +- 0.00105   s = E(U_f)_3 = 0.20527 +- 0.00200
+  identity: T sin - s cos = 0.19182 +- 0.00176;  other links, first end 0.18891 +- 0.00853, second end (sign reversed) 0.16891 +- 0.00410
+  right side of (*) = 0.58890 +- 0.00176
+  links in the faces: 3040; above 4 standard errors: 32; S = 1.5285 +- 0.0198
+    |E sgn| = 0.4115  link from (5,2,2,2) in direction 1
+    |E sgn| = 0.0868  link from (5,2,2,1) in direction 3
+    |E sgn| = 0.0863  link from (5,2,2,2) in direction 3
+    |E sgn| = 0.0843  link from (5,2,2,2) in direction 2
+    |E sgn| = 0.0797  link from (5,2,1,2) in direction 2
+    |E sgn| = 0.0790  link from (5,3,2,2) in direction 3
+    |E sgn| = 0.0755  link from (5,3,1,2) in direction 2
+    |E sgn| = 0.0750  link from (5,3,2,2) in direction 2
+    |E sgn| = 0.0727  link from (5,3,2,1) in direction 3
+    |E sgn| = 0.0572  link from (5,2,1,2) in direction 1
+    |E sgn| = 0.0543  link from (5,1,2,2) in direction 1
+    |E sgn| = 0.0528  link from (5,2,2,1) in direction 1
+
+real	0m55.158s
+user	1m48.717s
+sys	0m0.094s

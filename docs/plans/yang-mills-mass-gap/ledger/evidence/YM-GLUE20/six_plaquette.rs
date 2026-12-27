@@ -83,6 +83,7 @@ fn staple(u: &[Q], s: usize, i: usize) -> Q {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map_or(false, |x| x == "check") { check(args[2].parse().unwrap(), args[3].parse().unwrap(), args.get(4).map_or(0, |x| x.parse().unwrap())); return; }
     let sweeps: usize = args.get(1).map_or(2000, |x| x.parse().unwrap());
     let threads: usize = args.get(2).map_or(2, |x| x.parse().unwrap());
     // Part 1
@@ -154,4 +155,76 @@ fn main() {
     top.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
     println!("  links in the faces: {}; above 4 standard errors: {}; S = {:.4} +- {:.4}", faces, count, total, err2.sqrt());
     for (v, n) in top.iter().take(12) { let (s, i) = ch.dynamic[*n]; println!("    |E sgn| = {:.4}  link from ({},{},{},{}) in direction {}", v, s % N - 1, (s / N) % N - 1, (s / (N * N)) % N - 1, s / (N * N * N) - 1, i); }
+}
+
+// Diagnostic, added after the registered run (see the note). 16 chains: 8 with the seeds of the registered run, 8 with new ones.
+// (a) At each site x of the face {x0 = 5} whose other coordinates lie in {1..4} the vector sum over forward links minus backward links
+//     of E U_j(x)_k is exactly 0, except for the third component at the two ends of f, where it is the torque of the plaquette with l.
+//     This gives 3 * 62 numbers with mean 0: a test of the program and of the quoted errors.
+// (b) S with links and signs chosen on the first 8 chains and evaluated on the other 8 (no selection effect).
+fn check(sweeps: usize, threads: usize, offset: u64) { // offset != 0: 16 chains with seeds not used before
+    let alpha = (5.0f64 / 6.0).acos();
+    let mut res: Vec<Vec<[f64; 5]>> = Vec::new(); // q0 q1 q2 q3 sgn q3
+    let jobs: Vec<u64> = (0..16).collect();
+    for group in jobs.chunks(threads) {
+        let hs: Vec<_> = group.iter().map(|&g| std::thread::spawn(move || {
+            let mut ch = setup(alpha);
+            let mut r = Rng::new(20261225 + offset + 1000 * g + if g >= 8 { 7_000_003 } else { 0 });
+            let links = ch.dynamic.clone();
+            let mut acc = vec![[0.0f64; 5]; links.len()];
+            for sw in 0..(400 + sweeps) {
+                for (n, &(s, i)) in links.iter().enumerate() {
+                    let t = staple(&ch.u, s, i);
+                    let k = (t[0] * t[0] + t[1] * t[1] + t[2] * t[2] + t[3] * t[3]).sqrt().max(1e-12);
+                    let v = [t[0] / k, t[1] / k, t[2] / k, t[3] / k];
+                    let q = mul(&draw(BETA * k, &mut r), &inv(&v));
+                    ch.u[4 * s + i] = q;
+                    if sw >= 400 { for c in 0..4 { acc[n][c] += q[c]; } acc[n][4] += q[3].signum(); }
+                }
+            }
+            for x in acc.iter_mut() { for y in x.iter_mut() { *y /= sweeps as f64; } }
+            acc
+        })).collect();
+        for h in hs { res.push(h.join().unwrap()); }
+    }
+    let ch = setup(alpha);
+    let mut index = vec![usize::MAX; 4 * V];
+    for (n, &(s, i)) in ch.dynamic.iter().enumerate() { index[4 * s + i] = n; }
+    let ms = |x: &[f64]| { let n = x.len() as f64; let m = x.iter().sum::<f64>() / n; let v = x.iter().map(|y| (y - m) * (y - m)).sum::<f64>() / (n - 1.0); (m, (v / n).sqrt()) };
+    let f = index[4 * site([6, 3, 3, 3]) + 1];
+    let (sa, ca) = (alpha.sin(), alpha.cos());
+    let div = |r: &Vec<[f64; 5]>, x: [usize; 4], k: usize| { let s = site(x); (1..4).map(|j| r[index[4 * s + j]][k] - r[index[4 * (s - ST[j]) + j]][k]).sum::<f64>() };
+    let (mut chi2, mut count, mut worst) = (0.0, 0, 0.0f64);
+    let mut hist = [0usize; 5];
+    for a in 2..6 { for b in 2..6 { for c in 2..6 {
+        if (a == 3 || a == 4) && b == 3 && c == 3 { continue; }
+        for k in 1..4 {
+            let v: Vec<f64> = res.iter().map(|r| div(r, [6, a, b, c], k)).collect();
+            let (m, e) = ms(&v);
+            let t = m / e; chi2 += t * t; count += 1; if t.abs() > worst.abs() { worst = t; }
+            hist[(t.abs() as usize).min(4)] += 1;
+        }
+    }}}
+    println!("check (a): {} zero tests, mean of t^2 = {:.3} (expected 15/13 = 1.154), largest t = {:.2}, counts of |t| in [0,1),[1,2),[2,3),[3,4),[4,..): {:?}", count, chi2 / count as f64, worst, hist);
+    // at the ends of f the link f itself enters the sum: forward at the first end, backward at the second
+    for (name, range) in [("old seeds", 0..8), ("new seeds", 8..16), ("all", 0..16)] {
+        let rr = &res[range.clone()];
+        let tq = |r: &Vec<[f64; 5]>| r[f][0] * sa - r[f][3] * ca;
+        let d1: Vec<f64> = rr.iter().map(|r| tq(r) - (div(r, [6, 3, 3, 3], 3) - r[f][3])).collect();
+        let d2: Vec<f64> = rr.iter().map(|r| tq(r) + (div(r, [6, 4, 3, 3], 3) + r[f][3])).collect();
+        let st: Vec<f64> = rr.iter().map(|r| r[f][3].abs() + 2.0 * tq(r).abs()).collect();
+        let (a, b, c) = (ms(&d1), ms(&d2), ms(&st));
+        println!("  {:9}: identity at the first end {:.5} +- {:.5}, at the second end {:.5} +- {:.5} (both exactly 0); right side of (*) {:.5} +- {:.5}", name, a.0, a.1, b.0, b.1, c.0, c.1);
+    }
+    let mut chosen = Vec::new();
+    for (n, &(s, i)) in ch.dynamic.iter().enumerate() {
+        let c = [s % N, (s / N) % N, (s / (N * N)) % N, s / (N * N * N)];
+        if !(0..4).any(|k| k != i && (c[k] == 1 || c[k] == 6)) { continue; }
+        let v: Vec<f64> = res[0..8].iter().map(|r| r[n][4]).collect();
+        let (m, e) = ms(&v);
+        if m.abs() > 4.0 * e { chosen.push((n, m.signum())); }
+    }
+    let v: Vec<f64> = res[8..16].iter().map(|r| chosen.iter().map(|&(n, g)| g * r[n][4]).sum()).collect();
+    let (m, e) = ms(&v);
+    println!("check (b): {} links chosen on the old seeds; S on the new seeds = {:.4} +- {:.4}", chosen.len(), m, e);
 }

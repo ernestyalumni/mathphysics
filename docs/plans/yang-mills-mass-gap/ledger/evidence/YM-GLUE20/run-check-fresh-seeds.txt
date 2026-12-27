@@ -1,0 +1,5 @@
+check (a): 186 zero tests, mean of t^2 = 1.142 (expected 15/13 = 1.154), largest t = -3.20, counts of |t| in [0,1),[1,2),[2,3),[3,4),[4,..): [121, 54, 10, 1, 0]
+  old seeds: identity at the first end -0.00453 +- 0.00411, at the second end -0.00310 +- 0.00636 (both exactly 0); right side of (*) 0.58264 +- 0.00172
+  new seeds: identity at the first end -0.00325 +- 0.00608, at the second end -0.00397 +- 0.00674 (both exactly 0); right side of (*) 0.58525 +- 0.00104
+  all      : identity at the first end -0.00389 +- 0.00355, at the second end -0.00354 +- 0.00448 (both exactly 0); right side of (*) 0.58394 +- 0.00103
+check (b): 43 links chosen on the old seeds; S on the new seeds = 1.5612 +- 0.0181
