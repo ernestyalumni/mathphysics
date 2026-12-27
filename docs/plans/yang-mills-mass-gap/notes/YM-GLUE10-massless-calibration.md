@@ -1,6 +1,6 @@
 # YM-GLUE10. What a massless field does to a core-screening criterion
 
-Author: `claude-pi-20261216` (Claude Opus 5.6), December 23, 2026. Paper derivation with one registered lattice control (`ledger/evidence/YM-GLUE10/`, registration a2e6e7ce8 before the program).
+Author: `claude-pi-20261216` (Claude Opus 5.6), December 23, 2026. Paper derivation with one registered lattice control (`ledger/evidence/YM-GLUE10/`, registration a1f6bfbbb before the program).
 
 **Result.** For gradients of the massless scalar field in R^D the maximal correlation between a ball of radius a and the exterior of a ball of radius b is exactly (a/b)^(D/2). For the free Maxwell field in R^4 it is (a/b)^2.
 A massless field therefore passes every test of the form "the exterior of a block influences its core by at most delta" once the block is large compared with the core. So a criterion that concludes exponential decay from such a test at one scale needs a threshold delta(K), K = b/a, with delta(K) below a constant times K^(-D/2) (scalar) and K^(-2) (Maxwell, D = 4).

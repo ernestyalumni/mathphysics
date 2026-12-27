@@ -4,7 +4,7 @@
 design only. No acquisition, source implementation, GPU or numerical
 test. The folded middle-row rejection amendment below selects
 the H redraw before any source or sample. Baseline PAIR1b
-179b550f1, PAIR1d and PAIR1e 93378e89e;
+db04b7878, PAIR1d and PAIR1e 7be17f95f;
 NA1r conditional fork bracket; GLUE6r single-link sampler.
 This is an ordinary finite-volume Wilson auxiliary probe in place of
 the density-ratio score. No quantitative comparison to the CL score,
@@ -262,7 +262,7 @@ independent. For one column the joint density is
 Here \(b_j\) includes all fixed spatial plaquette staples
 and the appropriate fixed temporal boundary staple at
 each endpoint; \(O_j\) is determined by the pinned temporal
-links. In the first design c27758dd6, three independent
+links. In the first design 3d871fd59, three independent
 single-site biased Haar proposals with fields \(b_j\) were
 accepted jointly with probability
 \[
@@ -302,7 +302,7 @@ Define
 For \(D_j=0\), take \(c_j=\log Z(\beta)\) and the vector
 \(s_j a_j=0\); the axis need not be chosen.
 
-By the verified PAIR1b 179b550f1 §1 affine-chord defect,
+By the verified PAIR1b db04b7878 §1 affine-chord defect,
 at \(119/50\le\beta\le12/5\) each residual obeys
 \[
  r_j(y)=h_j(t_j)-c_j-s_j t_j\ \in[0,21/50] .
@@ -668,7 +668,7 @@ pin hashes before and after every sweep, all required temporal
 links, both endpoint spatial slices, and no spatial or
 temporal plaquette interaction within a simultaneous class.
 
-GLUE6r 4b56583dc (with pinned GLUE3 quaternion and Philox
+GLUE6r 388c9debb (with pinned GLUE3 quaternion and Philox
 header) supplies a verified positive-link geometry and
 single-quaternion tilt draw, including noncommuting native
 orientation. Use independent single-link draws and disjoint
@@ -736,7 +736,7 @@ correspond to approximately 14.77 billion heat-bath link
 updates (plus the separately present over-relaxation updates),
 an aggregate order of 64 million heat-bath updates per
 second in that large batched binary. The GLUE6r T1 mixture
-receipt 349059ec7 used 128 trials of either 24,771 or
+receipt 87cbcfb6c used 128 trials of either 24,771 or
 30,471 paired events per trial, with 0.44-0.60 seconds per
 cell on the desktop RTX3060, an aggregate order of
 5-9 million paired events per second including other cell

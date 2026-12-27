@@ -2,9 +2,9 @@
 
 ## Result
 
-At \(s=2\), \(\beta=11949/5000\), and the eight required pins of GLUE6o (9ed3014dc), six gauge-invariant chordal constraints suffice for a quantitative adverse pin event. Its probability has a strictly positive lower bound under every exterior Wilson condition outside the read box. The associated lower bound on the conditional 81st-moment root exceeds \(1/2560\). The estimate developed here falls short of both \(1/79\) and \(2/131\), even with the conditional density penalty removed from its probability certificate.
+At \(s=2\), \(\beta=11949/5000\), and the eight required pins of GLUE6o (9bd65607e), six gauge-invariant chordal constraints suffice for a quantitative adverse pin event. Its probability has a strictly positive lower bound under every exterior Wilson condition outside the read box. The associated lower bound on the conditional 81st-moment root exceeds \(1/2560\). The estimate developed here falls short of both \(1/79\) and \(2/131\), even with the conditional density penalty removed from its probability certificate.
 
-This is a prospective analytic estimate, pending independent review; it uses the accepted mathematical calculations of GLUE6o (review 457647a74). It does not establish failure of the moment tests at the target coupling.
+This is a prospective analytic estimate, pending independent review; it uses the accepted mathematical calculations of GLUE6o (review 11faa60d1). It does not establish failure of the moment tests at the target coupling.
 
 ## 1. Twenty vertices and six unconstrained gauge-fixed links
 

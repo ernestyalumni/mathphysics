@@ -13,14 +13,14 @@ The information obstruction concerns an upper-bound method. It does not lower bo
 
 ## Evidence
 
-I used GLUE6e §§2–4 at e6ee82e18, GLUE6b §5, and GLUE6d §§1, 6–7. Source output was to the terminal. The independent reader of GLUE6e suggested improving the counts by keeping the larger radial moment and the reference mean. Section 4 strengthens that suggestion further.
+I used GLUE6e §§2–4 at 78d2366a0, GLUE6b §5, and GLUE6d §§1, 6–7. Source output was to the terminal. The independent reader of GLUE6e suggested improving the counts by keeping the larger radial moment and the reference mean. Section 4 strengthens that suggestion further.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '45,137p' "$N/YM-GLUE6e-site-posterior.md"
 sed -n '110,143p' "$N/YM-GLUE6b-trial-current.md"
 sed -n '27,42p;127,179p' "$N/YM-GLUE6d-orbit-current.md"
-git merge-base --is-ancestor e6ee82e18 HEAD
+git merge-base --is-ancestor 78d2366a0 HEAD
 ~~~
 
 ### 1. Joint orbit and deterministic directions

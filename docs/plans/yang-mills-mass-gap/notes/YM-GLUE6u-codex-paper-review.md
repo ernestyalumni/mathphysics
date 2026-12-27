@@ -1,6 +1,6 @@
 # YM-GLUE6u. Independent paper review of the recurrent mask
 
-Source c0c976157, Sections 1–4. Verdict **ACCEPT** for the fixed-width 625th-moment row-budget obstruction. Paper review, December 23, 2026. The following count strengthens the actual child-count lower bound to an equality along the recurrent geometry.
+Source 7159ab31f, Sections 1–4. Verdict **ACCEPT** for the fixed-width 625th-moment row-budget obstruction. Paper review, December 23, 2026. The following count strengthens the actual child-count lower bound to an equality along the recurrent geometry.
 
 ## 1. Reachable mask under the fixed full list
 

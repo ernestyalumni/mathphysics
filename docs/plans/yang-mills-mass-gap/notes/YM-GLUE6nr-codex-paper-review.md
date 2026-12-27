@@ -1,9 +1,9 @@
 # YM-GLUE6nr. Independent paper review of weighted masks and signed-time reveal trees
 
 Codex reader, December 23, 2026. Object YM-GLUE6n at
-3d4feb5d43a21c0dbe8219367129de6c2d36a9b6, including its use of
-GLUE6j (49c0cffc9), GLUE6ja (e16bce369), GLUE6m (b6f4e77d3) and
-GLUE6l (be7fc7425).
+7de58dc1f4fd2f2cb48fde9349b9af2780698ccb, including its use of
+GLUE6j (8a32c425f), GLUE6ja (be48653eb), GLUE6m (1f32c5f13) and
+GLUE6l (614d69032).
 
 **Verdict: ACCEPT conditional paper argument.** The mask-weighted
 variance implication, fractional geometry bound, signed-time stopping

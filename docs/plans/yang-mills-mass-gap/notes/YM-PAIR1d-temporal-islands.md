@@ -12,12 +12,12 @@ At each traversed slab with a free temporal endpoint one can also multiply the c
 
 ## Evidence
 
-I used PAIR1b (179b550f1) §§4–6, GLUE6j (49c0cffc9) §2, and CL and CM at 66889ec30. The PI independently checked the swapped-rotation argument.
+I used PAIR1b (db04b7878) §§4–6, GLUE6j (8a32c425f) §2, and CL and CM at 66889ec30. The PI independently checked the swapped-rotation argument.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '84,116p;123,169p' "$N/YM-PAIR1b-time-columns.md"
-git show 49c0cffc9:"$N/YM-GLUE6j-martingale-shells.md" | sed -n '61,70p'
+git show 8a32c425f:"$N/YM-GLUE6j-martingale-shells.md" | sed -n '61,70p'
 sed -n '28,131p' "$N/YM-R552cl-angular-memory.md"
 sed -n '26,88p' "$N/YM-R552cm-parallel-loss.md"
 ~~~

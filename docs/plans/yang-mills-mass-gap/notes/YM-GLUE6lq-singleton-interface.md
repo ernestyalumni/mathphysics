@@ -12,7 +12,7 @@ where \(Z_\mathrm{tilt}(r)=\int e^{r\operatorname{Re}U}\,dU\) uses probability H
 
 A conditional integration and a uniformly controlled harmonic approximation below give a finite reduced sign criterion for the singleton unit-weight budget. The explicit bound (1) is still too large to establish \(q_M<1\) at \(11949/5000\). No claim of a counterexample to that inequality is made.
 
-**Prospective analytic result, pending independent review.** Sources are GLUE6j (49c0cffc9), GLUE6l (be7fc7425), GLUE6li exact geometry receipt (ded637076, independently continued at 87746c9db), and GLUE6o's harmonic normalization (9ed3014dc, review 457647a74).
+**Prospective analytic result, pending independent review.** Sources are GLUE6j (8a32c425f), GLUE6l (614d69032), GLUE6li exact geometry receipt (901ef2361, independently continued at 48f803d60), and GLUE6o's harmonic normalization (9bd65607e, review 11faa60d1).
 
 ## 1. Exact factorization and sufficient statistic
 

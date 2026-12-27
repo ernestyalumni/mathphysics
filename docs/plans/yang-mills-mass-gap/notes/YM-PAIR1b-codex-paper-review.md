@@ -1,6 +1,6 @@
 # YM-PAIR1b. Independent audit of the sharper tilt and Wilson time-column loss
 
-Reviewed pin 179b550f1d34ff240d39e5adf8abe52804418767,
+Reviewed pin db04b78785e2ac7efa62bdf20165be26369abd46,
 YM-PAIR1b-time-columns.md, Sections 1–6. Verdict **ACCEPT**.
 Independent same-family paper review, December 23, 2026.
 The alternate pair estimate and the triple bound apply to the actual normalized
@@ -12,7 +12,7 @@ remains open. No numerical test, computation run or device use.
 
 ## 1. Convex derivative and the chord defect
 
-Use the accepted PAIR1 proof at ebbbac6eb with review f0b0d6d50.
+Use the accepted PAIR1 proof at a7a30b89f with review 8b7c150ac.
 Write \(A(r)=Z'(r)/Z(r)\), \(s=r^2\), and \(A(r)=rg(s)\).
 The positive series for \(Z\) extends \(g(s)\) smoothly through
 zero and its series covariance gives \(g'(s)<0\) for \(s>0\).
@@ -198,7 +198,7 @@ both oscillation contractions to it, with nonzero
 oscillation, bounds its eigenvalue by
 \(\tanh^2(\Delta/4)\). This is the squared prediction
 norm by adjunction. It checks the application of GLUE6j
-(5) at 49c0cffc9 to the actual normalized path marginals.
+(5) at 8a32c425f to the actual normalized path marginals.
 
 For sites at distance \(n\), integrating each outside
 tail separately changes only the univariate endpoint

@@ -15,11 +15,11 @@ Here \(A(r)\) is the mean axial coordinate on the unit quaternion sphere with ti
 
 ## Evidence
 
-I checked the local kernel, masks and constants in GLUE6h at cd9215d3c and the spherical tilt series in GLUE6e. The argument below includes the needed comparisons.
+I checked the local kernel, masks and constants in GLUE6h at 57f45f1c2 and the spherical tilt series in GLUE6e. The argument below includes the needed comparisons.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show cd9215d3c:"$N/YM-GLUE6h-framed-shells.md" | head -113
+git show 57f45f1c2:"$N/YM-GLUE6h-framed-shells.md" | head -113
 sed -n '70,80p' "$N/YM-GLUE6e-site-posterior.md"
 ~~~
 

@@ -1,6 +1,6 @@
 # YM-GLUE6pr — Independent paper review of GLUE6p
 
-**ACCEPT conditional** of `5a2b2c90889e0e2e1e8b9c9434ec08a3d12c90e2`. Audited against GLUE6n's mask-wise path bound and weighted recursion. No computation, measurement, or physical moment estimate.
+**ACCEPT conditional** of `7daabe5bc1bfc25c25dbdc91cdea8dbdad476e06`. Audited against GLUE6n's mask-wise path bound and weighted recursion. No computation, measurement, or physical moment estimate.
 
 ## Forced pin and counting proof
 

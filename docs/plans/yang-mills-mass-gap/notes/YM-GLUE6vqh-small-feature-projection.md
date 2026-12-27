@@ -10,7 +10,7 @@ For the isolated diagonal source/shell channel of GLUE6lq, a low-dimensional sou
 \]
 with just the low-dimensional source and explained covariances \(B,C\) and the scalar full trace \(H\). The scalar trace admits a uniform quadratic upper expression on each two-exterior mixture interval using four cross integrals. A residual trace-power alternative and a harmonic tail using the hidden color geometry are included.
 
-This is a storage reduction and a concrete sufficient sign criterion, conditional on certifying scalar Wilson integrals and small covariance matrices. It does not establish a benchmark sign or the speed of computing those integrals. **Prospective analytic result, pending independent review.** Uses GLUE6lq (ec33d3cf7), GLUE6v (c020530c5), GLUE6vq (93d78a5ee), total-spin tail analysis 9c9cf1565, and the finite PSD pair certificate a5759fa92 (review 718cf17ea).
+This is a storage reduction and a concrete sufficient sign criterion, conditional on certifying scalar Wilson integrals and small covariance matrices. It does not establish a benchmark sign or the speed of computing those integrals. **Prospective analytic result, pending independent review.** Uses GLUE6lq (8f8887177), GLUE6v (2570dc8ff), GLUE6vq (3c33dd508), total-spin tail analysis 7b3f6a8bd, and the finite PSD pair certificate e242f12c7 (review 60e8141fd).
 
 ## 1. Actual source and shell measures
 
@@ -97,7 +97,7 @@ For the ordinary source feature vector \(\phi\), the feature mean \(m_v\) is aff
  \theta B_v-C_v=(1-v)(\theta B_e-C_e)+v(\theta B_{e'}-C_{e'})
      -(1-\theta)v(1-v)(m_e-m_{e'})(m_e-m_{e'})^T .
 \]
-For \(0\le\theta<1\) this is exactly a positive-endpoint pair matrix minus a nonnegative rank-one correction, of the type covered by the finite PSD sign certificate a5759fa92. Here the multiplier \(1-\theta\) is carried in the determinant correction, without any irrational square root. This finite test only certifies the retained features; (3) supplies the full-space correction.
+For \(0\le\theta<1\) this is exactly a positive-endpoint pair matrix minus a nonnegative rank-one correction, of the type covered by the finite PSD sign certificate e242f12c7. Here the multiplier \(1-\theta\) is carried in the determinant correction, without any irrational square root. This finite test only certifies the retained features; (3) supplies the full-space correction.
 
 Choose constant trial matrices \(M\) (possibly independently for different intervals). Then \(L_M(v)\) is polynomial of degree at most four. For each interval the matrix sign and the strict scalar sign
 \[

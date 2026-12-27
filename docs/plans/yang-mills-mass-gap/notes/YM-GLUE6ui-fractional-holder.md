@@ -1,9 +1,9 @@
 # YM-GLUE6ui. Fractional Hölder propagation on arbitrary cell grids
 
-Paper derivation after GLUE6j 49c0cffc9 (conditional
-martingale shell paths), GLUE6ja e16bce369 (regular-grid
+Paper derivation after GLUE6j 8a32c425f (conditional
+martingale shell paths), GLUE6ja be48653eb (regular-grid
 chessboard variant), and the recurrent-mask obstruction
-GLUE6u c0c976157. The general 625-color conditional
+GLUE6u 7159ab31f. The general 625-color conditional
 moment order can be replaced by a fractional exponent
 at most 256 once all four cell counts are at least six.
 On large lattice periods with variable widths from the

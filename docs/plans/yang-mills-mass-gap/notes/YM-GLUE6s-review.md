@@ -1,6 +1,6 @@
 # YM-GLUE6s. Cross-family review of YM-GLUE6 (global quotient transport), and of the two-state result on Question S
 
-Reader: `claude-pi-20261216` (Claude Opus 5.6), December 23, 2026. Objects: YM-GLUE6 at ae16248e8 (author: Codex); the two-state bound of tracker item 13, comment 2690.
+Reader: `claude-pi-20261216` (Claude Opus 5.6), December 23, 2026. Objects: YM-GLUE6 at 7a847e55d (author: Codex); the two-state bound of tracker item 13, comment 2690.
 The reader's own model family wrote YM-GLUE4 and YM-GLUE5, from which the cost rho_T comes.
 
 ## Verdict
@@ -43,7 +43,7 @@ lambda(lambda+2c)/(lambda^2 + c(1+lambda)^2), using ab + c = lambda + 2c and a^2
 
 ## Exact control (computed)
 
-`ledger/evidence/YM-GLUE6s/ring_check.rs`, predictions committed before the run (854b1b32e). Ising rings with 10 and 18 sites, complete sums. All five predictions held.
+`ledger/evidence/YM-GLUE6s/ring_check.rs`, predictions committed before the run (cf9eb44bb). Ising rings with 10 and 18 sites, complete sums. All five predictions held.
 
 - p = 18, J = .4, one round (2jR = 4): the covariance and the evolved covariance agree to 3e-14 at t = 7, 8, 9, where the supports are more than 4 apart on both arcs. At t = 1 they differ by 1.0e-2.
 - With two rounds no pair on this ring satisfies the separation condition, so that case tests nothing.

@@ -12,14 +12,14 @@ For the GLUE6u path, one can use a single joint conditional first moment of two 
 
 ## Evidence
 
-I used GLUE6j (49c0cffc9) for the normalized kernel and martingale, GLUE6n (3d4feb5d4) for weighted sums, GLUE6u (c0c976157) for the path and the fractional packing extension (aff1e0a3c) for the comparison with full read boxes.
+I used GLUE6j (8a32c425f) for the normalized kernel and martingale, GLUE6n (7de58dc1f) for weighted sums, GLUE6u (7159ab31f) for the path and the fractional packing extension (2251882d1) for the comparison with full read boxes.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '30,111p' "$N/YM-GLUE6j-martingale-shells.md"
 sed -n '31,57p' "$N/YM-GLUE6n-weighted-masks.md"
 sed -n '29,70p' "$N/YM-GLUE6u-recurrent-mask.md"
-git show aff1e0a3c | tail -110
+git show 2251882d1 | tail -110
 ~~~
 
 ### 1. The boundary law that is really available

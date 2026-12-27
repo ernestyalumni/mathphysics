@@ -1,7 +1,7 @@
 # GLUE6li. Prospective native diagnostic for the annealed shell-odds input
 
-Design only, following GLUE6j 49c0cffc9, GLUE6l be7fc7425 and
-the exact sign/incidence audit ca7d0e9aa. The analytic corner
+Design only, following GLUE6j 8a32c425f, GLUE6l 614d69032 and
+the exact sign/incidence audit acdc1d8c9. The analytic corner
 example already excludes a uniform per-mask q bound at s=2.
 It does not decide the conditional moment input (8) of GLUE6j
 or its direct path criterion. A small native experiment would
@@ -133,7 +133,7 @@ For a new isolated evidence-only masked driver, reuse the
 exact quaternion/Philox primitives and the compact class
 geometry. Use the bounded vMF implementation and
 Haar-envelope small-concentration branch already frozen
-and locally validated in GLUE6r 4b56583dc87aa09eed7edb56a6f97a54ee3cf731
+and locally validated in GLUE6r 388c9debb17a6a550906c389f907226f7c143cbe
 (coupling.cu), with the same no-FMA double convention.
 The GLUE3 engine uses a tiny-tilt numerical Haar shortcut;
 the GLUE6r target sampler avoids that and reports failure

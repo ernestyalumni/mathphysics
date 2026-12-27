@@ -15,12 +15,12 @@ At \(\beta_*=11949/5000\) it suffices to certify \(\rho\le0.4924\) at a set of *
 
 ## Evidence and sources
 
-I used the exact normalized kernel and the field range argument of the PAIR1e strict-half design, the rational disk proposal, and R133/R136. The two-spin estimate in R133 also appears as Lemma 23 of Leake and Li, [Beyond the Bochner Method](https://arxiv.org/pdf/2611.05228). For earlier single-spin ingredients see the PAIR1 provenance correction at 5b53c72e3. The proof below applies standard Hilbert exterior powers and the three-lines theorem. There is no assumption of monotonicity of the second singular value under tilting.
+I used the exact normalized kernel and the field range argument of the PAIR1e strict-half design, the rational disk proposal, and R133/R136. The two-spin estimate in R133 also appears as Lemma 23 of Leake and Li, [Beyond the Bochner Method](https://arxiv.org/pdf/2611.05228). For earlier single-spin ingredients see the PAIR1 provenance correction at 6b14e8c93. The proof below applies standard Hilbert exterior powers and the three-lines theorem. There is no assumption of monotonicity of the second singular value under tilting.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show c361774f1:"$N/YM-PAIR1e-strict-half-certificate-design.md" | head -130
-git show 38a8e414b:"$N/YM-PAIR1e-directed-disk-certificate.md" | head -22
+git show 56c9bf4d2:"$N/YM-PAIR1e-strict-half-certificate-design.md" | head -130
+git show f9a562517:"$N/YM-PAIR1e-directed-disk-certificate.md" | head -22
 git show d7ffb3e73:"$N/YM-R136-ball-transport.md" | head -115
 ~~~
 
@@ -105,7 +105,7 @@ The two sums use \(\sum_{i=0}^7 i=28\) and \(\sum_{i=0}^7 i^2=140\).
 
 ### 5. Directed budget and adaptation
 
-The pointwise requirement on a retained vertex is an upper bound on the **true** second singular value. In the exact-denominator approach of 38a8e414b, a norm error \(\epsilon\) for the central numerator approximation transfers to additive singular error \(\epsilon\) if the pointwise relative kernel error is at most \(\epsilon\). Indeed absolute values in the error operator are dominated by \(\epsilon S_p\) of norm \(\epsilon\). Thus for \(\epsilon\le10^{-4}\) a certified cap bound .4923 including all other errors suffices. If quadrature Grams are each within a multiplicative Loewner factor \(\kappa\) in both directions, multiply the quadrature singular bound by \(\kappa\) before adding \(\epsilon\), by factoring the true Gram square roots through the quadrature roots on their ranges. A computed floating value alone is insufficient.
+The pointwise requirement on a retained vertex is an upper bound on the **true** second singular value. In the exact-denominator approach of f9a562517, a norm error \(\epsilon\) for the central numerator approximation transfers to additive singular error \(\epsilon\) if the pointwise relative kernel error is at most \(\epsilon\). Indeed absolute values in the error operator are dominated by \(\epsilon S_p\) of norm \(\epsilon\). Thus for \(\epsilon\le10^{-4}\) a certified cap bound .4923 including all other errors suffices. If quadrature Grams are each within a multiplicative Loewner factor \(\kappa\) in both directions, multiply the quadrature singular bound by \(\kappa\) before adding \(\epsilon\), by factoring the true Gram square roots through the quadrature roots on their ranges. A computed floating value alone is insufficient.
 
 With nonuniform upper bounds \(U_j>0\), a rational sufficient condition on each tetrahedron is negativity of
 \[

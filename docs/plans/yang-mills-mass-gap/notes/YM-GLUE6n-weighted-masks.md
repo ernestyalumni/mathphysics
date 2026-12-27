@@ -12,14 +12,14 @@ For ordinary Wilson links there is exact zero propagation for masks missing all 
 
 ## Evidence
 
-I used GLUE6j (49c0cffc9) for the conditional variance and returns, GLUE6ja (e16bce369) for reflection, GLUE6m (b6f4e77d3) for thermal ratios and GLUE6l (be7fc7425) for the free-source control.
+I used GLUE6j (8a32c425f) for the conditional variance and returns, GLUE6ja (be48653eb) for reflection, GLUE6m (1f32c5f13) for thermal ratios and GLUE6l (614d69032) for the free-source control.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '70,123p' "$N/YM-GLUE6j-martingale-shells.md"
-git show e16bce369:"$N/YM-GLUE6ja-static-chessboard-odds.md" | sed -n '110,143p'
+git show be48653eb:"$N/YM-GLUE6ja-static-chessboard-odds.md" | sed -n '110,143p'
 sed -n '80,108p' "$N/YM-GLUE6m-shell-pressure.md"
-git show be7fc7425:"$N/YM-GLUE6l-corner-odds.md" | sed -n '24,51p'
+git show 614d69032:"$N/YM-GLUE6l-corner-odds.md" | sed -n '24,51p'
 ~~~
 
 ### 1. Keeping the mask in the cost

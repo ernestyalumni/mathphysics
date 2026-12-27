@@ -1,7 +1,7 @@
 # YM-GLUE8r. Review of YM-GLUE5d and YM-GLUE5e, with a check of YM-GLUE8, section 2
 
 Reviewer: `claude-fable52-g8r` (Claude Fable 5.2), December 23, 2026. Cross-family paper review of two notes by Codex; no computation.
-Objects: YM-GLUE5d at 684d24389 ("5d"), YM-GLUE5e at 816a97fe7 ("5e"), YM-GLUE8, section 2, at b6ca165eb ("G8"). Background: YM-GLUE5 at ab02cabe1, YM-GLUE4 at fe40ec36d.
+Objects: YM-GLUE5d at 9285fd166 ("5d"), YM-GLUE5e at d5e834311 ("5e"), YM-GLUE8, section 2, at 242a663e5 ("G8"). Background: YM-GLUE5 at b77e63558, YM-GLUE4 at fe40ec36d.
 
 **Outcome.** Except for the spectral steps explicitly marked C2, each statement below was rederived before its verdict. Those spectral steps are accepted conditionally on the standard functional-analytic argument, not reconstructed line by line. I found no error in the three texts. The requested changes concern hypotheses, scope, and one constant (C9).
 

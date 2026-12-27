@@ -8,11 +8,11 @@ For the replacement used by R552ci §4 there is also a smaller target. For each 
 
 ## Labels
 
-**Conjectured** pending full review. Independent same-family paper review 37ea594ac accepts §§1–4 at 1a10661e8 under the common pin assumption made explicit in §3 below. Finite identities and conditional implications. **Source-claims** for the native preparation and the positive physical transfer of CI. No measurement, general fixed-fraction exposure, single-slice sign or continuum result.
+**Conjectured** pending full review. Independent same-family paper review 178e8a631 accepts §§1–4 at fabcb7749 under the common pin assumption made explicit in §3 below. Finite identities and conditional implications. **Source-claims** for the native preparation and the positive physical transfer of CI. No measurement, general fixed-fraction exposure, single-slice sign or continuum result.
 
 ## Evidence and sources
 
-The ring, reveal and sign conventions are R552ci, cj, cl, cm and cn at 66889ec30. The aligned opposite-slice variance already appears in R552cv (7). I use PAIR1b (179b550f1), PAIR1d (f1db012b5) and PAIR1e (404d0780f) for column estimates, and the conditional replica idea of PAIR1f (530ad6d59). The auxiliary plaquette of that design is a special test. Its measured behavior alone would not establish the estimates below.
+The ring, reveal and sign conventions are R552ci, cj, cl, cm and cn at 66889ec30. The aligned opposite-slice variance already appears in R552cv (7). I use PAIR1b (db04b7878), PAIR1d (c2c544f04) and PAIR1e (e82e67bb9) for column estimates, and the conditional replica idea of PAIR1f (a3f1046b0). The auxiliary plaquette of that design is a special test. Its measured behavior alone would not establish the estimates below.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
@@ -20,7 +20,7 @@ sed -n '158,265p' "$N/YM-R552ci-open-return.md"
 sed -n '175,226p' "$N/YM-R552cj-conditional-memory.md"
 sed -n '29,131p' "$N/YM-R552cl-angular-memory.md"
 git show 969a4c892:"$N/YM-R552cv-opposite-cut.md" | sed -n '162,221p'
-git show 530ad6d59:"$N/YM-PAIR1f-auxiliary-exposure-forks.md" | head -90
+git show a3f1046b0:"$N/YM-PAIR1f-auxiliary-exposure-forks.md" | head -90
 ~~~
 
 ### 1. The ordinary ring and the conditional fork

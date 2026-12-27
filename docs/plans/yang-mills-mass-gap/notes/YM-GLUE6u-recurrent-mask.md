@@ -13,18 +13,18 @@ The result leaves the \(L=81\) test, other weights, other orders, the true produ
 
 ## Labels
 
-**Conjectured** pending independent review. Analytic bounds at fixed mesh. Uses the PI team's GLUE6op comparison at 0b9989519. No acquisition or extrapolation.
+**Conjectured** pending independent review. Analytic bounds at fixed mesh. Uses the PI team's GLUE6op comparison at b19cf93bc. No acquisition or extrapolation.
 
 ## Evidence
 
-I checked the GLUE6p order at 5a2b2c908, GLUE6o geometry at 9ed3014dc, GLUE6op support, probability and perturbation, and the reflected root at GLUE6ja e16bce369. GLUE6n at 3d4feb5d4 supplies the row convention.
+I checked the GLUE6p order at 7daabe5bc, GLUE6o geometry at 9bd65607e, GLUE6op support, probability and perturbation, and the reflected root at GLUE6ja be48653eb. GLUE6n at 7de58dc1f supplies the row convention.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '24,68p' "$N/YM-GLUE6p-corner-budgets.md"
 sed -n '19,46p' "$N/YM-GLUE6o-antipodal.md"
-git show 0b9989519:"$N/YM-GLUE6op-quantitative-pin-neighborhood.md" | head -105
-git show e16bce369:"$N/YM-GLUE6ja-static-chessboard-odds.md" | head -42
+git show b19cf93bc:"$N/YM-GLUE6op-quantitative-pin-neighborhood.md" | head -105
+git show be48653eb:"$N/YM-GLUE6ja-static-chessboard-odds.md" | head -42
 sed -n '43,88p' "$N/YM-GLUE6n-weighted-masks.md"
 ~~~
 

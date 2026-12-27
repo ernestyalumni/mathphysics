@@ -1,6 +1,6 @@
 # YM-GLUE6hi. Independent finite shell geometry and typed transition audit
 
-Paper audit of Astra's GLUE6h cd9215d3c, Sections 1–3.
+Paper audit of Astra's GLUE6h 57f45f1c2, Sections 1–3.
 The geometry and finite-mask counting are accepted with the
 scope described below. The row entries are exact maximal
 counts with only the parent-box exclusion. Extra pinned

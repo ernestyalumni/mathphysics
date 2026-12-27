@@ -10,7 +10,7 @@ For a positive rational weighted table F=e^H K, normalized column masses give an
 
 ## Evidence and derivation
 
-Opened `mathphysics@49c0cffc9:docs/plans/yang-mills-mass-gap/notes/YM-GLUE6j-martingale-shells.md:§1–2` and `mathphysics@b6f4e77d3:docs/plans/yang-mills-mass-gap/notes/YM-GLUE6m-shell-pressure.md:§1,§4`. Both are on the present ancestry. Registration and source reside in `ledger/evidence/YM-GLUE6q/`.
+Opened `mathphysics@8a32c425f:docs/plans/yang-mills-mass-gap/notes/YM-GLUE6j-martingale-shells.md:§1–2` and `mathphysics@1f32c5f13:docs/plans/yang-mills-mass-gap/notes/YM-GLUE6m-shell-pressure.md:§1,§4`. Both are on the present ancestry. Registration and source reside in `ledger/evidence/YM-GLUE6q/`.
 
 ### 1. The finite normalized table
 

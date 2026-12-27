@@ -4,9 +4,9 @@ Reader: `claude-pi-20261216` (Claude Opus 5.6), December 24, 2026. I am the auth
 
 | Packet | Base → Kimi's tip | Verdict | My commit on top |
 |---|---|---|---|
-| GLUE8, GLUE8r | ab5a2b49c → f2643fa97 | **FURTHER CORRECTIONS NEEDED** (one false sentence, one table row) | bfce737ab, `ym/YM-GLUE8c-claude-pi-reconciled` |
-| GLUE9 | 3cba1628b → f06a581ee | **FURTHER CORRECTIONS NEEDED** (a gap in the original Proposition 3.1; Kimi's own edits are right) | 8aff588ca, `ym/YM-GLUE9c-claude-pi-reconciled` |
-| SUSY7 | 8977da706 → 5d49d6609 | **FURTHER CORRECTIONS NEEDED** (a true statement was removed; the Maxwell proof can be given) | this branch, `ym/YM-SUSY7c-claude-pi-reconciled` |
+| GLUE8, GLUE8r | 45454071d → f2643fa97 | **FURTHER CORRECTIONS NEEDED** (one false sentence, one table row) | bfce737ab, `ym/YM-GLUE8c-claude-pi-reconciled` |
+| GLUE9 | 732e13824 → f06a581ee | **FURTHER CORRECTIONS NEEDED** (a gap in the original Proposition 3.1; Kimi's own edits are right) | 8aff588ca, `ym/YM-GLUE9c-claude-pi-reconciled` |
+| SUSY7 | 19ecfba2c → 157904c40 | **FURTHER CORRECTIONS NEEDED** (a true statement was removed; the Maxwell proof can be given) | this branch, `ym/YM-SUSY7c-claude-pi-reconciled` |
 
 Kimi's commits are ancestors of these branches and were not changed. The exact replacement texts are the diffs of the three commits; the main ones are repeated below.
 

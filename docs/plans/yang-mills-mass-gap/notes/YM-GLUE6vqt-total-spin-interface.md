@@ -8,7 +8,7 @@ For the isolated diagonal neighbor of GLUE6lq, the four hidden interface links f
 \]
 This gives the Wilson-smoothed prior and odds comparison of GLUE6vq with \(R=2509/2491\), improving its degree-10 per-link error budget. The real source harmonic feature count falls from \(65,554,433,296\) to \(9,524,671,260\). A total cutoff of 23 gives the weaker relative bound .023 with \(6,201,063,765\) features. These counts remain prohibitive for storing arbitrary dense feature Gram matrices.
 
-All numerical inequalities and combinatorial counts below are symbolic rational bounds and hand arithmetic, not executable tail computations, measurements, or sampled estimates. **Prospective mathematical result, pending independent review.** Source dependencies are GLUE6lq (ec33d3cf7) and GLUE6vq (93d78a5ee), using the exact four-crossing-plaquette geometry and the GLUE6o harmonic normalization (9ed3014dc).
+All numerical inequalities and combinatorial counts below are symbolic rational bounds and hand arithmetic, not executable tail computations, measurements, or sampled estimates. **Prospective mathematical result, pending independent review.** Source dependencies are GLUE6lq (8f8887177) and GLUE6vq (3c33dd508), using the exact four-crossing-plaquette geometry and the GLUE6o harmonic normalization (9bd65607e).
 
 ## 1. All-pin character suppression from the two hidden colors
 

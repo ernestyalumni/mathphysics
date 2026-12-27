@@ -1,6 +1,6 @@
 # YM-GLUE6m. Independent paper review
 
-Reviewed source b6f4e77d3, YM-GLUE6m-shell-pressure.md, and reflected-product source e16bce369, YM-GLUE6ja-static-chessboard-odds.md. Verdict **ACCEPT** for the conditional finite comparison (2)-(10), with the original interface, fixed-template, and fitting-volume hypotheses. Same-family independent paper review, December 23, 2026. No computations or physical measurements.
+Reviewed source 1f32c5f13, YM-GLUE6m-shell-pressure.md, and reflected-product source be48653eb, YM-GLUE6ja-static-chessboard-odds.md. Verdict **ACCEPT** for the conditional finite comparison (2)-(10), with the original interface, fixed-template, and fitting-volume hypotheses. Same-family independent paper review, December 23, 2026. No computations or physical measurements.
 
 ## 1. Reflected slab and shared boundary
 

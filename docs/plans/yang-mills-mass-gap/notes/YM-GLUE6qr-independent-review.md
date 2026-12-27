@@ -1,6 +1,6 @@
 # YM-GLUE6q independent exact harmonic-overlap review
 
-Review of frozen source `691682df8`. Independent arithmetic core `88610c1e8` was derived from registration and fixture inputs before reading producer source. The adapter `04d21e018` and distinct replay registration `e26918cee` froze before reading any certificate output. The private primary run directory was not accessed. A new bounded deterministic producer rerun generated the certificates, a separate producer command exported the binary64 endpoints, and the independent process checked these new artifacts. No CUDA compilation, GPU, physical Wilson table, hidden integral or new physical acquisition.
+Review of frozen source `3883acd14`. Independent arithmetic core `eb9d93c20` was derived from registration and fixture inputs before reading producer source. The adapter `d7b7ce48e` and distinct replay registration `d661c20c4` froze before reading any certificate output. The private primary run directory was not accessed. A new bounded deterministic producer rerun generated the certificates, a separate producer command exported the binary64 endpoints, and the independent process checked these new artifacts. No CUDA compilation, GPU, physical Wilson table, hidden integral or new physical acquisition.
 
 ## Mathematical and source audit
 

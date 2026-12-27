@@ -1,6 +1,6 @@
 # Independent review of the PAIR1e parity comparison
 
-**Verdict. Accept the two-block implication** in `YM-PAIR1e-local-exposure.md`, lines 74–87, at `93378e89e4127077fe88f0a28b9e88bcb30e16c3`, conditional on the row hypotheses at line 74. Below is an independent proof for compact continuous coordinates. **Source-claims** for the decimated path geometry and its uniform two-row correlation estimates. Same-family paper review.
+**Verdict. Accept the two-block implication** in `YM-PAIR1e-local-exposure.md`, lines 74–87, at `7be17f95f177157446936d40460432b998d3b808`, conditional on the row hypotheses at line 74. Below is an independent proof for compact continuous coordinates. **Source-claims** for the decimated path geometry and its uniform two-row correlation estimates. Same-family paper review.
 
 ## A conditional two-row estimate
 

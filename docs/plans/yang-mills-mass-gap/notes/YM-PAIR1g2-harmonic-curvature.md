@@ -17,13 +17,13 @@ Zero field is a strict local maximum. At fixed combined field length the least n
 
 ## Evidence
 
-The moving normalized prediction is from PAIR1g at d081ff1b8. I use the central harmonic expansion of GLUE6o at 9ed3014dc, the strict-half design at c361774f1, and the linear-tilt covariance from PAIR1 (provenance at 5b53c72e3). The parallel PAIR1h submission a622b4d33 uses a separate near-zero estimate. Here the sign of the entire degree-one effective form enters, including the coupling to the constant mode.
+The moving normalized prediction is from PAIR1g at 6150009d2. I use the central harmonic expansion of GLUE6o at 9bd65607e, the strict-half design at 56c9bf4d2, and the linear-tilt covariance from PAIR1 (provenance at 6b14e8c93). The parallel PAIR1h submission 0352d4783 uses a separate near-zero estimate. Here the sign of the entire degree-one effective form enters, including the coupling to the constant mode.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show d081ff1b8:"$N/YM-PAIR1g-field-bound.md" | head -45
-git show 9ed3014dc:"$N/YM-GLUE6o-antipodal.md" | grep -A10 -B4 "tag{5}"
-git show c361774f1:"$N/YM-PAIR1e-strict-half-certificate-design.md" | head -18
+git show 6150009d2:"$N/YM-PAIR1g-field-bound.md" | head -45
+git show 9bd65607e:"$N/YM-GLUE6o-antipodal.md" | grep -A10 -B4 "tag{5}"
+git show 56c9bf4d2:"$N/YM-PAIR1e-strict-half-certificate-design.md" | head -18
 ~~~
 
 ### 1. Constant off-diagonal blocks

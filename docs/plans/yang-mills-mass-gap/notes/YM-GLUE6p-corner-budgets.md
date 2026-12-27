@@ -12,7 +12,7 @@ This is a bound on the deterministic tree used to propagate **actual** Wilson co
 
 ## Evidence
 
-I used the full-neighbor rule of GLUE6n at 3d4feb5d4 and the lower-bound shape of GLUE6o at 9ed3014dc.
+I used the full-neighbor rule of GLUE6n at 7de58dc1f and the lower-bound shape of GLUE6o at 9bd65607e.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes

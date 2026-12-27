@@ -1,6 +1,6 @@
 # YM-PAIR1c. Independent audit of the bounded finite suffix reduction
 
-Reviewed 4aca1ca7b4f668a490f6ea3991e8534911b30ceb,
+Reviewed c543431c6f47e407d604ea4b543641119daaa2f2,
 YM-PAIR1c-chain-message-reduction.md, Sections 1–5.
 Verdict **ACCEPT**. Independent same-family paper review.
 The obstruction, projective message truncation, large-field

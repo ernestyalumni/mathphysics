@@ -16,13 +16,13 @@ This calculation leaves open the conditional moment test, the joint path estimat
 
 ## Evidence
 
-I used GLUE6j at 49c0cffc9 for the odds, GLUE6k at 617049fa4 for the upper-corner comparison and GLUE6ki at 0a834145a for the earlier isolated-mask geometry. The lower corner below uses another path and different link assignments. I checked the spherical series in GLUE6e §3.
+I used GLUE6j at 8a32c425f for the odds, GLUE6k at 08a000055 for the upper-corner comparison and GLUE6ki at 8c8191c6c for the earlier isolated-mask geometry. The lower corner below uses another path and different link assignments. I checked the spherical series in GLUE6e §3.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show 49c0cffc9:"$N/YM-GLUE6j-martingale-shells.md" | head -123
-git show 617049fa4:"$N/YM-GLUE6k-shell-control.md" | sed -n '20,98p'
-git show 0a834145a:"$N/YM-GLUE6ki-reachable-mask.md" | sed -n '60,156p'
+git show 8a32c425f:"$N/YM-GLUE6j-martingale-shells.md" | head -123
+git show 08a000055:"$N/YM-GLUE6k-shell-control.md" | sed -n '20,98p'
+git show 8c8191c6c:"$N/YM-GLUE6ki-reachable-mask.md" | sed -n '60,156p'
 sed -n '70,80p' "$N/YM-GLUE6e-site-posterior.md"
 ~~~
 

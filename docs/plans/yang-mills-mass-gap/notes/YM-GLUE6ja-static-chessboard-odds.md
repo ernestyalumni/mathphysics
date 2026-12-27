@@ -1,6 +1,6 @@
 # YM-GLUE6ja. Static chessboard moments for the Wilson martingale shell costs
 
-Codex PI team, December 23, 2026. Paper derivation from GLUE6j at 49c0cffc9, especially (3), (6)-(9). This supplies a sufficient stationary moment hypothesis in place of the uniform exterior-conditional input. Evaluation of the new hypothesis for the target Wilson parameters remains open.
+Codex PI team, December 23, 2026. Paper derivation from GLUE6j at 8a32c425f, especially (3), (6)-(9). This supplies a sufficient stationary moment hypothesis in place of the uniform exterior-conditional input. Evaluation of the new hypothesis for the target Wilson parameters remains open.
 
 ## 1. Local geometry and the proposed bound
 

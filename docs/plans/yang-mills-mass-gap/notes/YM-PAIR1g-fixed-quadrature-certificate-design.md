@@ -1,6 +1,6 @@
 # YM-PAIR1g. A uniform directed quadrature and small-matrix certificate for the rational field nodes
 
-**Status.** Prospective paper design, December 23, 2026. Depends on the actual normalized singular operator and directed one-node design at 38a8e414b, its review 6e474e90, and the exterior-square interpolation at d081ff1b8. The target is \(\rho(b,d)<.4924\) at each retained field node. The design is uniform for rational Cartesian planar fields \(|b|,|d|\le32/5\) and \(\beta=11949/5000\). No field, discrete Gram, or singular value was evaluated for this note. The rational scalar budgets below were checked by integer inequalities. Implementation, independently authored controls, registration, and directed acquisitions remain open.
+**Status.** Prospective paper design, December 23, 2026. Depends on the actual normalized singular operator and directed one-node design at f9a562517, its review 98d18571, and the exterior-square interpolation at 6150009d2. The target is \(\rho(b,d)<.4924\) at each retained field node. The design is uniform for rational Cartesian planar fields \(|b|,|d|\le32/5\) and \(\beta=11949/5000\). No field, discrete Gram, or singular value was evaluated for this note. The rational scalar budgets below were checked by integer inequalities. Implementation, independently authored controls, registration, and directed acquisitions remain open.
 
 ## 1. A thin central cap with an explicit uniform tail
 
@@ -9,7 +9,7 @@ Use probability Haar on both copies of \(S^3\). Retain the actual marginal denom
  W_X(x)=e^{b\cdot x}/Z(|d+\beta x|),\qquad
  W_Y(y)=e^{d\cdot y}/Z(|b+\beta y|),\qquad K(x,y)=e^{\beta x\cdot y}.
 \]
-The normalization reviewed at 6e474e90 gives \(\|S\|=1\), and its second singular value is the actual maximal correlation. In the degree \(j\) sphere harmonics the multiplier of the central kernel is
+The normalization reviewed at 98d18571 gives \(\|S\|=1\), and its second singular value is the actual maximal correlation. In the degree \(j\) sphere harmonics the multiplier of the central kernel is
 \[
  d_j=(\beta/2)^j\sum_{k\ge0}\frac{(\beta^2/4)^k}{k!(k+j+1)!},\qquad
  K(x,y)=\sum_{j\ge0}(j+1)d_j U_j(x\cdot y).
@@ -181,7 +181,7 @@ The shared quadrature-basis table has \(2652\cdot231=612612\) entries. Forming a
 
 Register before execution the precise Cartesian field list, cap coefficient recipe, table ordering and hashes, exact scalar errors, node and coefficient enclosure precision/retries, balanced-dot path, matrix-product interval procedure and fallback limits, final threshold and independent reader. Each field receipt should preserve every block's radii, directed inertia decisions and multiplicities, exact scalar comparison and any unresolved status. Synthetic controls should include:
 
-* Probability-Haar constant weight and exact disk moments, plus positive rational polynomial weights with mixed Cartesian terms, checking the shared product coefficients against direct integration. Include all sparse angular-frequency products, zero support and real multiplicities. An alternate reader can use exact Cartesian integration or the denominator-axis rule in 38a8e414b.
+* Probability-Haar constant weight and exact disk moments, plus positive rational polynomial weights with mixed Cartesian terms, checking the shared product coefficients against direct integration. Include all sparse angular-frequency products, zero support and real multiplicities. An alternate reader can use exact Cartesian integration or the denominator-axis rule in f9a562517.
 * At synthetic couplings distinct from the target (for example \(\beta=0\) and \(\beta=1\)), the independent-pair rank-one kernel, known zero-field central singular multiplicities, collinear/noncollinear coordinates and invariance under simultaneous rational planar rotations. These test marginal normalization, correct denominator choices, and both weights. They are not evaluations of any target field node.
 * Fixed node tables with deliberate corruption of an angle, radial positive weight or algebraic coefficient; signed cancellation and near-zero polynomial moments must still be enclosed by the predetermined interval and balanced-dot proof. Verify the symmetric matrix radius also on dependent or widely scaled test data.
 * Manufactured small diagonal and rotated singular systems with one exceptional top mode, a positive-frequency doublet above threshold, a zero central coefficient, and a threshold equality. An unresolved near-zero pivot must not be counted as a success. Test a singular \(V\), erroneous Cholesky proposal, and omitted product-radius charge. The certified count for strict-sign fixtures should agree with independently computed exact inertia.

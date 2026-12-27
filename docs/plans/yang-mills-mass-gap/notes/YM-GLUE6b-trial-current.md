@@ -15,12 +15,12 @@ These reject particular upper estimates. The global quotient coefficient and the
 
 ## Evidence
 
-I used the sweep, conditional history, geodesic cost and signed test of YM-GLUE6a §§1, 5 at 64008b0fc. In that worktree I inspected the following text. Output was to the terminal.
+I used the sweep, conditional history, geodesic cost and signed test of YM-GLUE6a §§1, 5 at c1466b2b1. In that worktree I inspected the following text. Output was to the terminal.
 
 ```sh
 N=docs/plans/yang-mills-mass-gap/notes
 git show HEAD:"$N/YM-GLUE6a-local-transport.md" | tail -40
-git merge-base --is-ancestor 64008b0fc HEAD
+git merge-base --is-ancestor c1466b2b1 HEAD
 ```
 
 The companion clarification to §5 distinguishes measurable integrable gauge subtraction in the inequality from uniformly enclosable choices in the grid argument. The calculations here are analytic.

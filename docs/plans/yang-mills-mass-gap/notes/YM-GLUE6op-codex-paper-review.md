@@ -1,6 +1,6 @@
 # Independent paper review of GLUE6op
 
-**ACCEPT**, as a quantitative conditional-moment lower estimate, with the signed-witness wording clarification below. Reviewed `0b9989519`, the source's GLUE6o factorization and signed-correlation estimate, and the normalized arbitrary-prior and conditional-moment statements of GLUE6j. No numerical experiment, GPU or acquisition. The review does not establish failure of either proposed moment threshold.
+**ACCEPT**, as a quantitative conditional-moment lower estimate, with the signed-witness wording clarification below. Reviewed `b19cf93bc`, the source's GLUE6o factorization and signed-correlation estimate, and the normalized arbitrary-prior and conditional-moment statements of GLUE6j. No numerical experiment, GPU or acquisition. The review does not establish failure of either proposed moment threshold.
 
 ## 1. Pin graph and tree
 

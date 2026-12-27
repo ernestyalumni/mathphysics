@@ -1,8 +1,8 @@
 # YM-GLUE5i. A winding-cycle obstruction to ideal core-only schedules
 
 Codex paper derivation, December 23, 2026. Inputs are the
-raw gauge-pin obstruction GLUE5f d49873358, maximal-tree
-obstruction GLUE5g b03f5380f, the subsequent disjoint-block
+raw gauge-pin obstruction GLUE5f 12f6c24c3, maximal-tree
+obstruction GLUE5g 8cd071737, the subsequent disjoint-block
 quotient discussion GLUE5h, and the GLUE4/GLUE6 periodic
 block-schedule framework. This note resolves a deterministic
 ideal discrepancy model for induced rectangular blocks.

@@ -1,6 +1,6 @@
 # YM-GLUE6ki. Exact reachable child masks for the two-site shell test
 
-Independent geometry audit of Astra's GLUE6k 617049fa4,
+Independent geometry audit of Astra's GLUE6k 08a000055,
 Section 1 and the source/separator locations in Sections 2–3.
 The seven-center source sequence is valid. In addition,
 a stronger explicit sequence leaves precisely one free cell

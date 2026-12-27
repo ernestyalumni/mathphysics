@@ -1,6 +1,6 @@
 # YM-GLUE6vqh. Independent low-feature and scalar-tail review
 
-Reviewed 484b14fd9, Sections 1–6. Verdict **ACCEPT** for the conditional full-space spectral enclosures and finite storage reduction. Paper review, December 23, 2026. No numeric or Wilson integration performed.
+Reviewed 5dee36785, Sections 1–6. Verdict **ACCEPT** for the conditional full-space spectral enclosures and finite storage reduction. Paper review, December 23, 2026. No numeric or Wilson integration performed.
 
 ## 1. Normalized trace and residual
 

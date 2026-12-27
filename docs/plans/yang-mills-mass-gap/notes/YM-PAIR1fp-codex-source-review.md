@@ -1,6 +1,6 @@
 # PAIR1fp independent static source review
 
-**ACCEPT for the registered exploratory sampler, subject to the staged gates.** Source 9134e1de696ef14e33746430b050583b0410c836 and header amendment 58c05771e. The amendment only includes math_constants.h. Verified the registered GLUE6r dependency SHA-256 ddfd0492994836dbbce1676e81ea96e3662904581db131564bca6f33728db29c and GLUE3 header fc7156d45ae59b13b176b74103b41563ed0d63fbce58b58cc69e02d1b85e8862 from the source pin. No compilation, data read or hardware run by this reviewer.
+**ACCEPT for the registered exploratory sampler, subject to the staged gates.** Source c8ea4af3fb39a9e35507eac8f18375dc6ab41298 and header amendment 0ffc54b16. The amendment only includes math_constants.h. Verified the registered GLUE6r dependency SHA-256 ddfd0492994836dbbce1676e81ea96e3662904581db131564bca6f33728db29c and GLUE3 header fc7156d45ae59b13b176b74103b41563ed0d63fbce58b58cc69e02d1b85e8862 from the source pin. No compilation, data read or hardware run by this reviewer.
 
 ## Geometry and actual H conditional
 
@@ -17,7 +17,7 @@ Chord constants and slopes are mean and half-difference of the directed endpoint
  b_4\cdot y+\log Z(|f_3(y)|)+\log Z(|f_5(y)|)
         -B\cdot y-c_3-c_5-21/25-2^{-30}.
 \]
-Exactly (10c) of 530ad6d59 for ideal represented-field tilt and ideal uniform comparison. The inherited chord-defect theorem and field certificate put this between \(-21/25-2\cdot2^{-30}\) and zero. For each endpoint the represented field is separately certified and corrected by \((f_j-\widetilde f_j)\cdot x_j-2^{-30}\), as in (10d). Their proposal and acceptance streams are separate. At beta zero, the branch generates three independent Haar variates and records immediate acceptance.
+Exactly (10c) of a3f1046b0 for ideal represented-field tilt and ideal uniform comparison. The inherited chord-defect theorem and field certificate put this between \(-21/25-2\cdot2^{-30}\) and zero. For each endpoint the represented field is separately certified and corrected by \((f_j-\widetilde f_j)\cdot x_j-2^{-30}\), as in (10d). Their proposal and acceptance streams are separate. At beta zero, the branch generates three independent Haar variates and records immediate acceptance.
 
 The comparison uses directed log of the represented open uniform; strict separation accepts or rejects, overlap fails the cell. Invalid thresholds or ones certified above zero fail. No midpoint acceptance comparison. The arithmetic fixtures match the prescribed zero/small/cancel/max fields, rational normalizer arguments, deliberately understated error and overlapping comparison; the compiled arithmetic gate remains required.
 

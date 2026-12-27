@@ -1,6 +1,6 @@
 # YM-PAIR1g. Independent audit of fixed directed disk quadrature and inertia
 
-Reviewed df8935fb08c5bb9ce7c01680ec7f85205646d816,
+Reviewed e3c7f7018b4323fa146bc8506d0b164a3ce0dda5,
 YM-PAIR1g-fixed-quadrature-certificate-design.md, Sections 1–8.
 **ACCEPT** for the prospective analytic design and stated
 scalar and rounding budgets. The complex reciprocal

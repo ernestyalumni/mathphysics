@@ -30,7 +30,7 @@ Here t^2 = |b|^2 + |d|^2.
 
 ## Evidence
 
-### 1. Red team of the reduction (YM-PAIR1g at d081ff1b8): accept
+### 1. Red team of the reduction (YM-PAIR1g at 6150009d2): accept
 
 I rederived every step. No change is required.
 

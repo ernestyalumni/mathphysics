@@ -1,6 +1,6 @@
 # YM-GLUE6li. Independent corner sign and plaquette-incidence audit
 
-Paper audit of Astra's GLUE6l be7fc7425, Sections 1–3.
+Paper audit of Astra's GLUE6l 614d69032, Sections 1–3.
 The common center signs are simultaneously feasible. Each
 of the four proposed flipped pins changes exactly one
 plaquette in the full active action. The five shell link

@@ -12,12 +12,12 @@ For arbitrary \(\beta\ge0\) and arbitrary column length, a two-step kernel has s
 
 ## Evidence
 
-I used PAIR1 at ebbbac6eb, especially its (3)–(5) and derivative-spread calculation (independent review f0b0d6d50), CL, CM and CN at 66889ec30, and GLUE6j at 49c0cffc9. PAIR1a at 30d336ba0 applies the pair bound to one step. The PI pointed out the interior-message issue in a proposed longer recursion. The parallel PAIR1 review team suggested the canceled-tilt check in §3.
+I used PAIR1 at a7a30b89f, especially its (3)–(5) and derivative-spread calculation (independent review 8b7c150ac), CL, CM and CN at 66889ec30, and GLUE6j at 8a32c425f. PAIR1a at 0b02bdc88 applies the pair bound to one step. The PI pointed out the interior-message issue in a proposed longer recursion. The parallel PAIR1 review team suggested the canceled-tilt check in §3.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show ebbbac6eb:"$N/YM-PAIR1-uniform-two-link-odds.md" | sed -n '21,141p'
-git show 49c0cffc9:"$N/YM-GLUE6j-martingale-shells.md" | sed -n '61,70p'
+git show a7a30b89f:"$N/YM-PAIR1-uniform-two-link-odds.md" | sed -n '21,141p'
+git show 8a32c425f:"$N/YM-GLUE6j-martingale-shells.md" | sed -n '61,70p'
 sed -n '28,131p' "$N/YM-R552cl-angular-memory.md"
 sed -n '26,88p;167,216p;304,352p' "$N/YM-R552cm-parallel-loss.md"
 sed -n '189,235p;327,351p' "$N/YM-R552cn-exterior-loss.md"

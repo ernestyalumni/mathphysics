@@ -10,7 +10,7 @@ The mathematical reduction and integer-transport proof are **conjectured** natur
 
 ## Evidence and derivation
 
-Opened source pins `mathphysics@5b1fe452c:docs/plans/yang-mills-mass-gap/notes/YM-GLUE7-enlarged-outcome-cone.md`, §5 equations (10)–(11), and `mathphysics@236776ce2:docs/plans/yang-mills-mass-gap/notes/YM-GLUE6-global-transport-clustering.md`, §5. GLUE7 constructs approximate rational cell-history laws with a real within-cell Haar lift. The present algorithm consumes their exact finite rational marginals if supplied.
+Opened source pins `mathphysics@6cea52a44:docs/plans/yang-mills-mass-gap/notes/YM-GLUE7-enlarged-outcome-cone.md`, §5 equations (10)–(11), and `mathphysics@e02174f77:docs/plans/yang-mills-mass-gap/notes/YM-GLUE6-global-transport-clustering.md`, §5. GLUE7 constructs approximate rational cell-history laws with a real within-cell Haar lift. The present algorithm consumes their exact finite rational marginals if supplied.
 
 ### 1. Exact common and terminal reduction
 

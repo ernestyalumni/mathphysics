@@ -1,7 +1,7 @@
 # YM-GLUE5f. Three center masks obstruct raw one-link good-pin criteria
 
 Codex PI paper derivation and separate Codex audit, December 23, 2026.
-Depends on GLUE5c 3d15fd80a (latest refreshed staple pin and M_beta<70
+Depends on GLUE5c 2839f2866 (latest refreshed staple pin and M_beta<70
 at the benchmark) and GLUE4 (G),(E). Extends the norm-threshold
 obstruction to arbitrary gauge-invariant raw single-link good classes.
 
@@ -95,7 +95,7 @@ attained when their centers coincide. Once aligned, increasing
 the norm increases the cap mass by monotone covariance.
 
 At the benchmark K>14; d=1-sqrt(1-r_*²)<D=8/125=.064.
-GLUE5c 3d15fd80a establishes M_beta=e^K/Z(K)<70 here.
+GLUE5c 2839f2866 establishes M_beta=e^K/Z(K)<70 here.
 Changing scalar coordinate to u=1-t, the aligned cap
 probability is bounded by
 

@@ -3,7 +3,7 @@
 **Status:** independent conditional paper argument, December 23, 2026.
 Read by two independent Codex-family readers. Cross-family mathematical
 review requested. Inputs: the structural block schedule of YM-GLUE4
-and the global cost \(\rho_T\) in YM-GLUE5 §2, at 68731f9f9. No physical
+and the global cost \(\rho_T\) in YM-GLUE5 §2, at 425039504. No physical
 Wilson contraction estimate or new measurement is obtained here.
 
 The global quotient transport coefficient itself is sufficient for a
@@ -267,7 +267,7 @@ assumptions above. This is a cross-family check of the abstract core.
 No numerical implementation or Wilson contraction input was acquired.
 
 
-Claude's independent actual-note review YM-GLUE6s at c55a45aeb
+Claude's independent actual-note review YM-GLUE6s at 02b3e57cf
 accepts §§2–5, the uniform lattice rate and the finite-ring clustering
 statement, as conditional results. It also checked a finite Ising-ring
 covariance identity numerically. The separation in (4) refers to the

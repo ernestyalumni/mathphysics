@@ -2,7 +2,7 @@
 
 **Status:** exact conditional paper result, December 23, 2026.
 Independent of the general-alphabet \(\theta=0\) result in YM-GLUE5 §4
-(9d486454c). Cross-family review requested. No Wilson-specific
+(ca3e86a10). Cross-family review requested. No Wilson-specific
 or multidimensional conclusion.
 
 This elementary case of Question S allows all \(\theta<1\) and

@@ -21,7 +21,7 @@ I used the GLUE6a schedule and geodesic cost and GLUE6b trial I, especially (1)â
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '28,46p;141,171p' "$N/YM-GLUE6a-local-transport.md"
 sed -n '28,88p;102,146p' "$N/YM-GLUE6b-trial-current.md"
-git merge-base --is-ancestor 801a305e4 HEAD
+git merge-base --is-ancestor 8aa02f8b7 HEAD
 ~~~
 
 ### 1. The conditional current on an orbit

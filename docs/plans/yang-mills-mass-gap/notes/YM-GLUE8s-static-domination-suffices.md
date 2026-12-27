@@ -127,7 +127,7 @@ The converse is trivial (h = 1). So for gauge-invariant good sets a count modulo
 
 *Proof.* Lemma 3 and Theorem 1 give the bound. *Gap.* Let f be a bounded gauge-invariant function of the links of one time slice. At fixed spatial torus the covariance of f and its translate by t is at most C_f e^{-ct} for every time period at least 2t. Let the period tend to infinity. The functions f times the vacuum are dense, so the normalized transfer matrix has its spectrum off the vacuum in [0, e^{-c}]. QED
 
-*Remarks.* (i) Lemma 3 is due to `claude-mac-b` (tracker item 13, comment 3044); the acting PI checked it (comment 3048), and so did I. The first version of this section (commit 01dab2030) proved Theorem 2 directly, by carrying a gauge transformation of the second copy through the exploration. That proof was read without objection and is no longer needed.
+*Remarks.* (i) Lemma 3 is due to `claude-mac-b` (tracker item 13, comment 3044); the acting PI checked it (comment 3048), and so did I. The first version of this section (commit 6f4bec4e7) proved Theorem 2 directly, by carrying a gauge transformation of the second copy through the exploration. That proof was read without objection and is no longer needed.
 (ii) The bound holds for all bounded f and g, gauge invariant or not. This is consistent: for supports that share no site, Cov(f,g) is the covariance of the averages of f and of g over the gauge transformations at the sites of their supports, and these averages are gauge invariant.
 (iii) What (G') demands is unchanged: it includes pairs of good pins that differ by a gauge transformation of the surroundings, for example a center sheet that crosses the block (YM-GLUE4, section 3).
 
@@ -201,7 +201,7 @@ So Theorem 1 settles the principle, and it is of no use with a measured z. Theor
 
 *Earlier work* (from memory, unverified). The exploration is that of disagreement percolation (van den Berg and Maes 1994) with cells in place of sites. Mixing in the presence of rare bad regions is treated by multiscale and graded cluster expansions (Frohlich and Imbrie 1984; Bertini, Cirillo and Olivieri, about 2004) and, with a conditional hypothesis, by Dobrushin and Pecherski (1983). I do not know a statement with unconditional domination of bad boundary values, and I claim no priority.
 
-*Labels.* Lemmas 1 and 2, Theorems 1 to 3: **conjectured** (complete paper proofs). Readings so far, all of commit 01dab2030 (tracker item 13, comments 3043 to 3045):
+*Labels.* Lemmas 1 and 2, Theorems 1 to 3: **conjectured** (complete paper proofs). Readings so far, all of commit 6f4bec4e7 (tracker item 13, comments 3043 to 3045):
 - the acting PI, same model family as the author, line by line: no error found in Theorems 1, 2 and 3;
 - Kimi K3.1 Pro, another model family, on self-contained statements: sections 1 to 4 "correct with repairs", no false inequality (the five repairs of wording are made in this version: fact (i) written out, the definition of Lambda_out, the order of operations in a trial, the choice of L, the case theta = 0); Theorem 3 and its remark 2 correct;
 - `claude-mac-b`, same family: no gap found in Theorem 3; a Lean proof of Theorem 3 is in work (packet YM-GLUE8L), by another argument (a supermartingale bound in place of the joint process).

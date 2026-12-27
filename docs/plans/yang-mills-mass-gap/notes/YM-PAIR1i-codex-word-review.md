@@ -1,6 +1,6 @@
 # PAIR1i independent word and late-arc review
 
-**ACCEPT §§5–9, conditional on the stated original-ring and native-family premises.** Source 1a10661e8d6ba80a0cba2f2a14e334d8846f7ace. Review of the determining-word alternative, randomized binary lift and slow-mode implications only. Sections 1–4 are separately assigned. Paper review, no measurement.
+**ACCEPT §§5–9, conditional on the stated original-ring and native-family premises.** Source fabcb77490b1ff52209b4c13813f166bc7690ce6. Review of the determining-word alternative, randomized binary lift and slow-mode implications only. Sections 1–4 are separately assigned. Paper review, no measurement.
 
 ## 1. Word replacement on the exact pinned ring
 

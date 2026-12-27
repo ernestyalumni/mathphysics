@@ -19,10 +19,10 @@ From the repository root I read the schedule in YM-GLUE4 §1, the two product co
 ```sh
 H=docs/plans/yang-mills-mass-gap
 N=$H/notes
-git show 236776ce2:"$N/YM-GLUE6-global-transport-clustering.md"
+git show e02174f77:"$N/YM-GLUE6-global-transport-clustering.md"
 head -110 "$N/YM-GLUE4-averaged-gluing.md"
 head -90 "$N/YM-GLUE5-static-domination.md"
-git merge-base --is-ancestor 236776ce2 HEAD
+git merge-base --is-ancestor e02174f77 HEAD
 ```
 
 ### 1. Fixed sweep and selected draws

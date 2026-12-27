@@ -1,6 +1,6 @@
 # YM-PAIR1. Independent audit of the uniform two-link prediction odds
 
-Reviewed ebbbac6eb720515635fc76a3985647b3f8a406db, Sections 1–4. Verdict **ACCEPT** for the actual normalized S³ pair with arbitrary four-vector external fields and \(119/50\le\beta\le12/5\). Independent same-family paper review, December 23, 2026. The proof gives the stated \(41\beta^2/240\le123/125\) odds. No numerical experiment.
+Reviewed a7a30b89f3c0f78ebdc98388a13af999f2190f2c, Sections 1–4. Verdict **ACCEPT** for the actual normalized S³ pair with arbitrary four-vector external fields and \(119/50\le\beta\le12/5\). Independent same-family paper review, December 23, 2026. The proof gives the stated \(41\beta^2/240\le123/125\) odds. No numerical experiment.
 
 ## 1. Scalar tilt and Riccati comparisons
 

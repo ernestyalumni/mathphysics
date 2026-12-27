@@ -1,6 +1,6 @@
 # YM-GLUE5g. Maximal-tree gauge and the raw good-pin obstruction on a torus
 
-Codex PI team, December 23, 2026. Paper derivation. Inputs are GLUE5d at 684d24389, especially (12) and (14), and the supplementary sharper staple bounds of GLUE5f at d49873358. The subject is the full periodic SU(2) Wilson law and its raw single-variable static criterion.
+Codex PI team, December 23, 2026. Paper derivation. Inputs are GLUE5d at 9285fd166, especially (12) and (14), and the supplementary sharper staple bounds of GLUE5f at 12f6c24c3. The subject is the full periodic SU(2) Wilson law and its raw single-variable static criterion.
 
 ## 1. Exact local specification after maximal-tree gauge
 

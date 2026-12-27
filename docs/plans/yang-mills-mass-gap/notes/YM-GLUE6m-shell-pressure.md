@@ -8,15 +8,15 @@ There is no assumption of a gap or a thermodynamic free energy in this reduction
 
 ## Labels
 
-**Conjectured** pending independent paper review. The application uses the GLUE6j variance criterion and assumes the reflected-product step specified in §1, given separately at GLUE6ja e16bce369. The thermal comparison below stands on its own for every bounded nonnegative template. No measurements.
+**Conjectured** pending independent paper review. The application uses the GLUE6j variance criterion and assumes the reflected-product step specified in §1, given separately at GLUE6ja be48653eb. The thermal comparison below stands on its own for every bounded nonnegative template. No measurements.
 
 ## Evidence
 
-I checked the reflected-product interface in GLUE6ja at e16bce369 and used the path moment and rate conventions at 49c0cffc9, the shared-face geometry in R111 §2 and the distinction in the withdrawal of R552ap between full torus reflections and finite-list folds. No local truncation of a reflection identity is used.
+I checked the reflected-product interface in GLUE6ja at be48653eb and used the path moment and rate conventions at 8a32c425f, the shared-face geometry in R111 §2 and the distinction in the withdrawal of R552ap between full torus reflections and finite-list folds. No local truncation of a reflection identity is used.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show e16bce369:"$N/YM-GLUE6ja-static-chessboard-odds.md" | tail -121
+git show be48653eb:"$N/YM-GLUE6ja-static-chessboard-odds.md" | tail -121
 sed -n '88,125p' "$N/YM-GLUE6j-martingale-shells.md"
 sed -n '50,70p' "$N/YM-R111-pinned-layer-long-range-order.md"
 head -12 "$N/YM-R552ap-local-reflections.md"

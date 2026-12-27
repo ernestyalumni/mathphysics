@@ -1,6 +1,6 @@
 # YM-GLUE6ui. Independent fractional packing and Hölder review
 
-Reviewed 335a906742a299f2e0f90bd3611c921b8ada840c and heterogeneous extension aff1e0a3c57d19b62e4e3f7aec1ab381001f7d02, Sections 1–8. Verdict **ACCEPT** for the conditional path-product estimates, arbitrary even/odd cell-count packing, and exact two-type cover geometry. Paper review, December 23, 2026. An elementary argument below also identifies the entire per-index coverage polytope for the particular GLUE6u path.
+Reviewed ba0548e85c7dab004d467d82fde39f948cc908f1 and heterogeneous extension 2251882d1761439d2c16e09a4c3c565874ee9960, Sections 1–8. Verdict **ACCEPT** for the conditional path-product estimates, arbitrary even/odd cell-count packing, and exact two-type cover geometry. Paper review, December 23, 2026. An elementary argument below also identifies the entire per-index coverage polytope for the particular GLUE6u path.
 
 ## 1. Translation multiplicity and real powers
 

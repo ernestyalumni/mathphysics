@@ -1,6 +1,6 @@
 # Independent paper review of YM-GLUE6v finite PSD certificate
 
-**Verdict: ACCEPT** §§1–6 of YM-GLUE6v-finite-psd at a5759fa92, as an exact finite-alphabet sign certificate and conditional continuous-space comparison. This is an independent same-model-family mathematical audit. No code execution, measurements, or new Wilson sign evidence.
+**Verdict: ACCEPT** §§1–6 of YM-GLUE6v-finite-psd at e242f12c7, as an exact finite-alphabet sign certificate and conditional continuous-space comparison. This is an independent same-model-family mathematical audit. No code execution, measurements, or new Wilson sign evidence.
 
 ## 1. Normalization, covariance and pair reduction
 

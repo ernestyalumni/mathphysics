@@ -1,7 +1,7 @@
 # GLUE6li. Prospective paired-shell throughput and variance pilot
 
 This is a separate, substantially smaller staged design than
-the 12-pin study described in acf691e61. Its purpose is to
+the 12-pin study described in 374c3bf3c. Its purpose is to
 decide whether a useful native annealed-odds diagnostic is
 feasible, given the exact uniform-mask obstruction already
 available. It is not itself a measurement of the GLUE6j
@@ -17,14 +17,14 @@ shell pair: observed y0 and y1 differing only by the
 central negative of V=U_x(h+t). Retain the full source
 action. Do not replace the source by the fixed-source
 GLUE6h row. Use the predeclared quaternion observable
-F_z=D P_z^(-1) from acf691e61 with the common pinned
+F_z=D P_z^(-1) from 374c3bf3c with the common pinned
 negative-u path P_z; its scalar component is also reported.
 
 For each independent replica pair, start the two masked
 free fields identically (both identity or both the same
 fresh pointwise IID Haar field), and use the previously
 validated GLUE6r maximal single-link coupling
-4b56583dc, with its normalized log density ratio and
+388c9debb, with its normalized log density ratio and
 scaled residual envelope. If the two conditional fields
 coincide, share their draw. Each conditional marginal
 remains exactly the ordinary finite-temperature vMF

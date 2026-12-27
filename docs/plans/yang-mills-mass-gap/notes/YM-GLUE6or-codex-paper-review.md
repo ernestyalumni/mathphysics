@@ -1,6 +1,6 @@
 # YM-GLUE6or. Independent paper review of antipodal separator odds
 
-**Verdict: ACCEPT** GLUE6o §§1–5 at `9ed3014dc`, as a finite Wilson comparison-cost obstruction. Independent same-model-family paper review. The strict lower bound on the GLUE6j odds is correct for the specified pins and masks. No calculation using sampled configurations or hardware was needed.
+**Verdict: ACCEPT** GLUE6o §§1–5 at `9bd65607e`, as a finite Wilson comparison-cost obstruction. Independent same-model-family paper review. The strict lower bound on the GLUE6j odds is correct for the specified pins and masks. No calculation using sampled configurations or hardware was needed.
 
 ## 1. Reachability and integration
 
@@ -73,4 +73,4 @@ For the dense row there are no old pins outside \(B(C)\). Hence for each child a
 
 The distinction between an arbitrary separator prior and the stationary Wilson prior is essential. GLUE6n's actual budget is a disseminated moment or joint path-product estimate. The open pin neighborhood gives neither its required probability nor a moment lower bound sufficient to fail that estimate. The witnessed dense row can occur near the start of the band, so a specified scheme exempting a bounded initial segment might avoid it. The comparison is at fixed coupling and fixed cell width, with the indicated reveal order. No conclusion about all orders, the moment hypothesis, the native gap, or the running continuum family follows.
 
-Reviewed source dependencies were GLUE6j (49c0cffc9), GLUE6l (be7fc7425) and GLUE6n (3d4feb5d4). All checks above were analytic. No hardware run or new numerical evidence.
+Reviewed source dependencies were GLUE6j (8a32c425f), GLUE6l (614d69032) and GLUE6n (7de58dc1f). All checks above were analytic. No hardware run or new numerical evidence.

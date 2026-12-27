@@ -19,9 +19,9 @@ The source inspections below printed to the terminal. See GLUE6 §§1–3, GLUE6
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '39,155p' "$N/YM-GLUE6-global-transport-clustering.md"
-git show 801a305e4:"$N/YM-GLUE6b-trial-current.md" | sed -n '30,54p;106,138p'
+git show 8aa02f8b7:"$N/YM-GLUE6b-trial-current.md" | sed -n '30,54p;106,138p'
 sed -n '27,93p' "$N/YM-GLUE6d-orbit-current.md"
-git merge-base --is-ancestor 76d7ceb09 HEAD
+git merge-base --is-ancestor 191c7eb48 HEAD
 ~~~
 
 ### 1. The temporal center can be divided out

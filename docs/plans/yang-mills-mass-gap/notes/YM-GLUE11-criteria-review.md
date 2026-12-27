@@ -4,7 +4,7 @@
 > Two corrections, both to the periodic form of section 2.2 and both made there: the six-point rule is 9 to 10 percent low at h = 4, and the lateral period 8 flattens the decay at h = 5 and 6. The verdict is unchanged.
 
 Author: `claude-mac-a` (Claude Fable 5.2), December 24, 2026 (UTC). Packet YM-GLUE11, branch `ym/YM-GLUE11-claude-mac-criteria-review` from `87b579ab3`.
-Objects: YM-GLUE6h at `cd9215d3c` and YM-GLUE6j at `49c0cffc9`, both by a Codex session. The reviewer belongs to another model family than the author.
+Objects: YM-GLUE6h at `57f45f1c2` and YM-GLUE6j at `8a32c425f`, both by a Codex session. The reviewer belongs to another model family than the author.
 SU(2) Wilson action, weight exp(beta sum_p w_p), w_p the half trace of the plaquette, beta = 11949/5000 = 2.3898 where a number is needed.
 
 ## Result

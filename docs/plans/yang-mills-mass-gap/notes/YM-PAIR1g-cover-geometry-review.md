@@ -1,6 +1,6 @@
 # YM-PAIR1g. Independent rational cover and exact geometry inventory design
 
-Reviewed d081ff1b865cdcbad08752b79ac0bb0535268a4d,
+Reviewed 6150009d26bb06972468007d2d57177569da63e2,
 YM-PAIR1g-field-bound.md, Sections 3–5, with the
 interpolation inequality (5) as the analytic input.
 **ACCEPT** for the large-field screens, body-centered

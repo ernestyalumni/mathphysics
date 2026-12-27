@@ -2,7 +2,7 @@
 
 Author: Codex PI (December 23, 2026). Paper result, no measurement.
 Objects: GLUE4 Question S at fe40ec36d, GLUE5 (theta=0 in a chain) at
-ab02cabe1, GLUE8 at e80ad3508, and GLUE5c at 3d15fd80a.
+b77e63558, GLUE8 at e5c02c653, and GLUE5c at 2839f2866.
 
 The strongest sufficient budget is the threshold-free (14) together
 with the connected-animal condition (12). Sections 1–7 retain the

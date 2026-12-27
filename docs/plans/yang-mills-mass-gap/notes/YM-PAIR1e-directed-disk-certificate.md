@@ -1,6 +1,6 @@
 # YM-PAIR1e. Directed one-field disk certificate with rational coordinates and one-dimensional integration
 
-**Status.** Implementation design only, based on the strict-half reduction `022d84cd7` and registered exploratory grid `b06859493`. No field is selected and no code, grid calculation, numerical test, or GPU work was performed for this note. The selected field, threshold, error budget, implementation and independent reader must be frozen after the exploratory selection seals and before a directed run. The target is a certificate of the strict-half sign at one field, not a parameter-domain result.
+**Status.** Implementation design only, based on the strict-half reduction `d8074fba2` and registered exploratory grid `00aa5b973`. No field is selected and no code, grid calculation, numerical test, or GPU work was performed for this note. The selected field, threshold, error budget, implementation and independent reader must be frozen after the exploratory selection seals and before a directed run. The target is a certificate of the strict-half sign at one field, not a parameter-domain result.
 
 ## 1. Keep exact marginal denominators
 

@@ -1,8 +1,8 @@
 # YM-GLUE5h. Disjoint gauge-block quotients and a crossing-plaquette obstruction
 
-Codex paper derivation, December 23, 2026. Inputs: GLUE5d at 684d24389
-(sections 2–8, particularly (12), (14) and (19)), GLUE5f at d49873358,
-GLUE5g at b03f5380f and the original GLUE4 block comparison. Independent
+Codex paper derivation, December 23, 2026. Inputs: GLUE5d at 9285fd166
+(sections 2–8, particularly (12), (14) and (19)), GLUE5f at 12f6c24c3,
+GLUE5g at 8cd071737 and the original GLUE4 block comparison. Independent
 cross-family review of this packet is requested. No measurement.
 
 A disjoint block partition gives an exact local Gibbs specification on

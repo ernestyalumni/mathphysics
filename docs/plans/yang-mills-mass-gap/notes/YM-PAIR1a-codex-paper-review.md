@@ -1,6 +1,6 @@
 # YM-PAIR1a. Independent conditional-pair application review
 
-Reviewed 496ca0f7cbed5061e114b158945622612af58b77. Verdict **ACCEPT** for the stated conditional pair, color and exposure reductions. The pair input of PAIR1 at ebbbac6e has since been independently accepted at f0b0d6d50. This review uses that finite all-field theorem as its local numerical input, and R552cl 9087c4696, R552cm 00187bb1d and R552cn 66889ec30 for the score and ring notation. No experiments, December 23, 2026.
+Reviewed e84424d042313114ae919963f764fb5f8e1143db. Verdict **ACCEPT** for the stated conditional pair, color and exposure reductions. The pair input of PAIR1 at a7a30b89 has since been independently accepted at 8b7c150ac. This review uses that finite all-field theorem as its local numerical input, and R552cl 9087c4696, R552cm 00187bb1d and R552cn 66889ec30 for the score and ring notation. No experiments, December 23, 2026.
 
 ## 1. Conditional pair geometry and projection
 

@@ -11,11 +11,11 @@ Both statements extend to the parallel colors of R552cm under their
 common exterior conditioning.
 
 **Analytic application with corrected pair provenance.**
-The original variance reductions at 30d336ba0 passed independent
-review b532f3c27 (tracker 2851). Here the constants are strengthened
+The original variance reductions at 0b02bdc88 passed independent
+review 4648cf719 (tracker 2851). Here the constants are strengthened
 using the earlier R133/R136 pair theorem (master pin d7ffb3e73),
 also given independently in Leake and Li, arXiv:2611.05228v1,
-Lemma 23. PAIR1 at ebbbac6eb, accepted in f0b0d6d50, is a
+Lemma 23. PAIR1 at a7a30b89f, accepted in 8b7c150ac, is a
 valid alternative argument with a weaker pair bound.
 In the notation of R552cn (66889ec30, Sections 4–6), the
 earlier theorem gives \(W_i(A)\ge(16/25)V_i(A)\)
@@ -430,7 +430,7 @@ Then
 \]
 This matrix bound is weaker than the independently
 reviewed three-link bound \(53/100\) in PAIR1b
-(179b550f1, review 54a33838e).
+(db04b7878, review 093321d57).
 For a four-vertex path, integrating its two internal
 vertices gives
 \[
@@ -483,16 +483,16 @@ both methods.
   geometry, conditional product, and exposure criterion).
 - R552cn, pin 66889ec30, Sections 4–6 (exterior variances
   and finite reverse comparisons).
-- PAIR1, pin ebbbac6eb720515635fc76a3985647b3f8a406db,
+- PAIR1, pin a7a30b89f3c0f78ebdc98388a13af999f2190f2c,
   Sections 3–4 (alternative weaker local bound). Independent
   same-family paper review ACCEPT,
-  f0b0d6d5079e68652fc33e988d18f0f66737c61f, tracker 2848.
+  8b7c150ac410c5e0780ad57793be8d94216ec425, tracker 2848.
 - R133, R136 and R133r, master pin
   d7ffb3e736f53d4be4593df95d4b3ca953b64973,
   two-spin consequence, chordal transport (2) and its review.
 - Leake and Li, arXiv:2611.05228v1, Theorem 3 and Lemmas 13, 23.
-- PAIR1b, pin 179b550f1, Sections 2 and 4–5,
-  independent review 54a33838e (column alternative).
+- PAIR1b, pin db04b7878, Sections 2 and 4–5,
+  independent review 093321d57 (column alternative).
 
 All reductions in this note are Hilbert-space and Wilson
 incidence calculations. The strengthened constants and matrix

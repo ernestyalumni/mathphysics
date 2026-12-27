@@ -1,6 +1,6 @@
 # YM-PAIR1e. Independent audit of short-window exposure and parity block updates
 
-Reviewed 93378e89e4127077fe88f0a28b9e88bcb30e16c3,
+Reviewed 7be17f95f177157446936d40460432b998d3b808,
 YM-PAIR1e-local-exposure.md, Sections 1–3.
 Verdict **ACCEPT**. Independent same-family paper review.
 The benchmark free-triple estimate, relative window exposure,
@@ -46,7 +46,7 @@ variance identifies the explained-to-residual ratio with
 
 On the genuine free triple, integrating \(z\) leaves the
 factor \(Z(|b_z+\beta y|)\) on the middle spin \(y\).
-The verified PAIR1b chord defect (review 54a33838e)
+The verified PAIR1b chord defect (review 093321d57)
 subtracts the affine chord in this marginal factor, leaving
 a residual with oscillation at most \(21/50\). The pair
 base law with modified middle linear field still satisfies
@@ -75,7 +75,7 @@ rotation kernels.
 
 ## 2. Short-window exposure under the common conditional law
 
-By PAIR1d (review 90164ab23), after temporal integration
+By PAIR1d (review 9a8a17833), after temporal integration
 the active spatial rows under a fixed exterior \(B\) form
 a product over columns of open Markov paths. Its interior
 site fields are linear, boundary site factors can be

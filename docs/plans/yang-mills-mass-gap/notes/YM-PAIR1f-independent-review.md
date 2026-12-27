@@ -1,6 +1,6 @@
 # Independent paper review of PAIR1f
 
-**Verdict. Accept** the auxiliary identities and prospective design at `c27758dd65c5603d2864b1b072fd6105cc2c1b3e`. References below are to `YM-PAIR1f-auxiliary-exposure-forks.md`. Independent same-family paper review. **GAP** for equilibrium of the benchmark outer histories, informative auxiliary exposure, and any quantitative comparison to the CL score. No required mathematical correction.
+**Verdict. Accept** the auxiliary identities and prospective design at `3d871fd593cc541ed3ae61cd879fb71a2f4489d2`. References below are to `YM-PAIR1f-auxiliary-exposure-forks.md`. Independent same-family paper review. **GAP** for equilibrium of the benchmark outer histories, informative auxiliary exposure, and any quantitative comparison to the CL score. No required mathematical correction.
 
 **Sections 1–2.** By C⊂S, the C-projection of g is the C-projection of u; by C⊂H, variance of g remaining after H is at most that remaining after C. No nesting between S and H is used. Within a slice, the two conditionally independent bridge probes have expected product g². Across two independent slices given H their product has expectation (P_H g)² after averaging given H. Separate C-only replicas give D. Taking two independent prediction differences at the same pair of slices and dividing their product by two estimates V, including its sign per root.
 

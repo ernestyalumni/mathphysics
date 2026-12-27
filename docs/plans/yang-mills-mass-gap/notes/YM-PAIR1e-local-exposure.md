@@ -8,21 +8,21 @@
 
 ## Labels
 
-**Independent paper reviews accepted the conditional results** at `93378e89e`. The spatial exterior and the issued-law exposure budget remain essential. No measurement or priority claim.
+**Independent paper reviews accepted the conditional results** at `7be17f95f`. The spatial exterior and the issued-law exposure budget remain essential. No measurement or priority claim.
 
-The same-family geometry review `09f786479` checked §§1–3, including the boundary conventions below. The separate source review `26c59b062` verified the Leake–Li specialization in §3 and includes the standalone proof `c0c681840` on continuous row spaces. The earlier column and temporal integration arguments were reviewed at `54a33838e` and `90164ab23`, respectively.
+The same-family geometry review `a72168749` checked §§1–3, including the boundary conventions below. The separate source review `a97037627` verified the Leake–Li specialization in §3 and includes the standalone proof `6e31dc365` on continuous row spaces. The earlier column and temporal integration arguments were reviewed at `093321d57` and `9a8a17833`, respectively.
 
 ## Evidence and provenance
 
-The pair input already appears in R133, “A two-spin consequence,” at d7ffb3e73 via R136 (2). See also Jonathan Leake and Anqi Li, [Beyond the Bochner Method: Optimal Spectral Gaps for Block Dynamics of Spin Systems like the O(N) Model](https://arxiv.org/pdf/2611.05228), Lemma 23. I checked Lemma 23, Theorem 3 and its two-block formulation in §1.4. The independent PAIR1 approach and the chord refinement in PAIR1b yield weaker two-spin estimates. For the earlier spherical tilt and Bessel inputs, see the provenance correction to PAIR1 at 5b53c72e3, including the attribution to Bhattacharjee, Bhattacharya and Lockwood, Hexagon 2610.00341v4, Appendices I and J.
+The pair input already appears in R133, “A two-spin consequence,” at d7ffb3e73 via R136 (2). See also Jonathan Leake and Anqi Li, [Beyond the Bochner Method: Optimal Spectral Gaps for Block Dynamics of Spin Systems like the O(N) Model](https://arxiv.org/pdf/2611.05228), Lemma 23. I checked Lemma 23, Theorem 3 and its two-block formulation in §1.4. The independent PAIR1 approach and the chord refinement in PAIR1b yield weaker two-spin estimates. For the earlier spherical tilt and Bessel inputs, see the provenance correction to PAIR1 at 6b14e8c93, including the attribution to Bhattacharjee, Bhattacharya and Lockwood, Hexagon 2610.00341v4, Appendices I and J.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 git show d7ffb3e73:"$N/YM-R133-periodic-transport.md" | sed -n '79,83p'
 git show d7ffb3e73:"$N/YM-R136-ball-transport.md" | sed -n '1,22p'
-git show 5b53c72e3 | tail -20
-git show 179b550f1:"$N/YM-PAIR1b-time-columns.md" | sed -n '38,49p'
-git show f1db012b5:"$N/YM-PAIR1d-temporal-islands.md" | grep -nE '^#|tag'
+git show 6b14e8c93 | tail -20
+git show db04b7878:"$N/YM-PAIR1b-time-columns.md" | sed -n '38,49p'
+git show c2c544f04:"$N/YM-PAIR1d-temporal-islands.md" | grep -nE '^#|tag'
 ~~~
 
 ### 1. One-sided reweighting of the pair estimate

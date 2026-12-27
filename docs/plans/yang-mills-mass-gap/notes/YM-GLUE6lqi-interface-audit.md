@@ -1,9 +1,9 @@
 # YM-GLUE6lqi. Independent audit of the four-interface harmonic reduction
 
-Review of GLUE6lq ec33d3cf7, Sections 1–4, using the
+Review of GLUE6lq 8f8887177, Sections 1–4, using the
 independently checked isolated free-source geometry of
 GLUE6li and the binary shell-odds definitions of GLUE6j
-49c0cffc9. The exact interface reduction, field upper
+8a32c425f. The exact interface reduction, field upper
 bound, black-pair conditional integration, J10 relative
 tail, normalized overlap comparison, finite polynomial
 moment inequalities and pin/mixing net bounds are accepted.

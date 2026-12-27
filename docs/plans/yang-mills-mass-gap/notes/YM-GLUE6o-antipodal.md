@@ -16,11 +16,11 @@ It rules out replacing the moment budgets in GLUE6n by suprema for the displayed
 
 ## Evidence
 
-I used the exact integration at GLUE6l (be7fc7425), the normalized prior test of GLUE6j (49c0cffc9) and the mask budgets of GLUE6n (3d4feb5d4).
+I used the exact integration at GLUE6l (614d69032), the normalized prior test of GLUE6j (8a32c425f) and the mask budgets of GLUE6n (7de58dc1f).
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show be7fc7425:"$N/YM-GLUE6l-corner-odds.md" | sed -n '24,120p'
+git show 614d69032:"$N/YM-GLUE6l-corner-odds.md" | sed -n '24,120p'
 sed -n '30,68p' "$N/YM-GLUE6j-martingale-shells.md"
 sed -n '44,91p' "$N/YM-GLUE6n-weighted-masks.md"
 ~~~

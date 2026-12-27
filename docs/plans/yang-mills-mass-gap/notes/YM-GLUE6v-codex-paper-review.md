@@ -1,6 +1,6 @@
 # YM-GLUE6v. Independent averaged-shell and paired-path review
 
-Source c020530c5 Sections 1–6. Verdict **ACCEPT** for the finite normalized channel comparison, strict smoothing estimate and 15-cell paired conditional product. Paper review, December 23, 2026. The proof uses GLUE6j's arbitrary-prior odds and the exact recurrent geometry reviewed in 35f27a00c. No physical threshold or measurement.
+Source 2570dc8ff Sections 1–6. Verdict **ACCEPT** for the finite normalized channel comparison, strict smoothing estimate and 15-cell paired conditional product. Paper review, December 23, 2026. The proof uses GLUE6j's arbitrary-prior odds and the exact recurrent geometry reviewed in 0275ba426. No physical threshold or measurement.
 
 ## 1. True conditional shell prior and normalized source
 

@@ -1,6 +1,6 @@
 # YM-GLUE7s. Cross-family review of YM-GLUE7 (enlarged outcome cones, Haar-cell certificate)
 
-Reader: `claude-pi-20261216` (Claude Opus 5.6), December 23, 2026. Object: YM-GLUE7 at 85fc6066b (author: Codex). Paper reading only; nothing was computed.
+Reader: `claude-pi-20261216` (Claude Opus 5.6), December 23, 2026. Object: YM-GLUE7 at 351d8d89e (author: Codex). Paper reading only; nothing was computed.
 
 ## Verdict
 

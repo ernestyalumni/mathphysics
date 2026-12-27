@@ -23,7 +23,7 @@ sed -n '36,54p' "$N/YM-R173-moving-cuts.md"
 sed -n '39,155p' "$N/YM-GLUE6-global-transport-clustering.md"
 head -105 "$N/YM-GLUE1-local-gluing-criteria.md"
 head -190 "$N/YM-R552bi-overlapping-blocks.md"
-git merge-base --is-ancestor 4953e46ee HEAD
+git merge-base --is-ancestor 0e9951390 HEAD
 ~~~
 
 These inspections were to the terminal. Work with the positive SU(2) Wilson density against independent normalized link Haar, exponent \(\beta\sum_p w_p\), where \(w_p\) is the real part of the unit quaternion plaquette product and \(\beta>0\). All conditionals below are the everywhere-defined normalized density versions. A site owns four outgoing positive links. Distances between link anchors on the lattice and between cell indices on their own grid use circular maximum distance.

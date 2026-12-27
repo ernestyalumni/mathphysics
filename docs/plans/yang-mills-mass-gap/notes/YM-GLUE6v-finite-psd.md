@@ -1,6 +1,6 @@
 # YM-GLUE6v. Exact finite covariance certificate on the exterior convex hull
 
-**Status.** Paper design and analytically predicted controls. No program was executed. The local identity is from GLUE6v at `c020530c5`, especially (1)–(5), with GLUE6j at `49c0cffc9` for the variance odds. A finite-table certificate and a conditional bridge to continuous source and shell variables are derived below. Native Wilson table construction and uniform approximation bounds remain open.
+**Status.** Paper design and analytically predicted controls. No program was executed. The local identity is from GLUE6v at `2570dc8ff`, especially (1)–(5), with GLUE6j at `8a32c425f` for the variance odds. A finite-table certificate and a conditional bridge to continuous source and shell variables are derived below. Native Wilson table construction and uniform approximation bounds remain open.
 
 ## 1. Normalized data and the test space
 

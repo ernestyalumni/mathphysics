@@ -2,7 +2,7 @@
 
 ## Result
 
-Combine the four-link sufficient statistic and harmonic approximation of GLUE6lq (ec33d3cf7) with the Wilson-smoothed separator prior of GLUE6v (c020530c5). The correct approximation changes both the conditional rows and their exterior-normalized prior weights. Transporting the exterior mixture by its corresponding partition masses preserves the two-exterior reduction and gives the relative odds bound
+Combine the four-link sufficient statistic and harmonic approximation of GLUE6lq (8f8887177) with the Wilson-smoothed separator prior of GLUE6v (2570dc8ff). The correct approximation changes both the conditional rows and their exterior-normalized prior weights. Transporting the exterior mixture by its corresponding partition masses preserves the two-exterior reduction and gives the relative odds bound
 \[
           R^{-1}(1+\bar q^{,J})\le 1+\bar q
                               \le R(1+\bar q^{,J}),             \tag{1}

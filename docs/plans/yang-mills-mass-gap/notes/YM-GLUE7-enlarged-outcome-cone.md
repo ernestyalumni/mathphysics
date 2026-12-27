@@ -3,7 +3,7 @@
 **Status.** Conditional paper derivation, December 23, 2026.
 Independent mathematical review requested. This note uses the deterministic
 block schedule of YM-GLUE4, the common-history repair of YM-GLUE5 and
-the global quotient criterion of YM-GLUE6 at 236776ce2. It supplies a
+the global quotient criterion of YM-GLUE6 at e02174f77. It supplies a
 finite sufficient upper test and a directed approximation budget. Neither a
 strict Wilson contraction at beta = 11949/5000 nor a numerical run is
 obtained here.
@@ -222,7 +222,7 @@ Together these estimates give the valid bound
 \]
 
 The last inequality uses \(d\leq\min_i\mathrm{TV}(P_i,Q_i)\).
-A separate reader of the first pin 5b1fe452c supplied the following
+A separate reader of the first pin 6cea52a44 supplied the following
 stronger argument, which is the bound used in the certificate.
 
 Let \(\varepsilon_i=\mathrm{TV}(P_i,Q_i)\), and let

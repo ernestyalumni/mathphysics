@@ -10,7 +10,7 @@ A coupling of the complete deep-core gauge-orbit marginals of a block heat bath 
 
 ## Evidence and setting
 
-Opened GLUE6 `236776ce2` §1–3 and GLUE7 `5b1fe452c` §2, §5 on the present ancestry; GLUE7t `c29c5d948` gives the rational finite-symbol transport certificate. As contextual obstruction sources opened sibling-branch GLUE5d `684d24389`, GLUE5f `d49873358`, GLUE5g `b03f5380f`, and GLUE5h `3e9a4f228`, particularly GLUE5h §2 and §4 equation (7). These sibling pins are retained as exact source provenance pending integration. The proof below uses the deterministic Wilson-compatible heat-bath schedule of GLUE6 and avoids asserting a new static product quotient specification for overlapping blocks.
+Opened GLUE6 `e02174f77` §1–3 and GLUE7 `6cea52a44` §2, §5 on the present ancestry; GLUE7t `72c7e83b0` gives the rational finite-symbol transport certificate. As contextual obstruction sources opened sibling-branch GLUE5d `9285fd166`, GLUE5f `12f6c24c3`, GLUE5g `8cd071737`, and GLUE5h `6c316507b`, particularly GLUE5h §2 and §4 equation (7). These sibling pins are retained as exact source provenance pending integration. The proof below uses the deterministic Wilson-compatible heat-bath schedule of GLUE6 and avoids asserting a new static product quotient specification for overlapping blocks.
 
 ### 1. The deep-core orbit and the weight of its collar
 

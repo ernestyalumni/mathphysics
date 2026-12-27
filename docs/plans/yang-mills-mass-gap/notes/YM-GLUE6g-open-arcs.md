@@ -10,18 +10,18 @@ Independently rotating the endpoints at different spatial positions is outside t
 
 ## Labels
 
-**Conjectured** with independent same-family paper acceptance of §§1–5 at f953f506f. Section 6 records the scope clarification. **Source-claims** for the indicated GLUE6e and GLUE6f inputs, rederived or specified below. No numerical acquisition.
+**Conjectured** with independent same-family paper acceptance of §§1–5 at ec4752fb8. Section 6 records the scope clarification. **Source-claims** for the indicated GLUE6e and GLUE6f inputs, rederived or specified below. No numerical acquisition.
 
 ## Evidence
 
-Source inspections from the repository root printed to the terminal. The inputs are GLUE6f §§3–4 at 79857f555, GLUE6e §4 at e6ee82e18 and the local extension test of GLUE6 §5. The new calculation is an inequality for the actual terminal law. It does not use a sampler velocity or any measured finding.
+Source inspections from the repository root printed to the terminal. The inputs are GLUE6f §§3–4 at a4ac1e96c, GLUE6e §4 at 78d2366a0 and the local extension test of GLUE6 §5. The new calculation is an inequality for the actual terminal law. It does not use a sampler velocity or any measured finding.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 sed -n '75,146p' "$N/YM-GLUE6f-joint-posterior.md"
-git show e6ee82e18:"$N/YM-GLUE6e-site-posterior.md" | tail -45
+git show 78d2366a0:"$N/YM-GLUE6e-site-posterior.md" | tail -45
 git show HEAD:"$N/YM-GLUE6-global-transport-clustering.md" | tail -42
-git merge-base --is-ancestor 79857f555 HEAD
+git merge-base --is-ancestor a4ac1e96c HEAD
 ~~~
 
 ### 1. Start, group and supports

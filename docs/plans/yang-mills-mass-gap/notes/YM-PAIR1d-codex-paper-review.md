@@ -1,6 +1,6 @@
 # YM-PAIR1d. Independent audit of temporal islands in the Wilson columns
 
-Reviewed f1db012b5455b6222aa1189b54ec178bd0040ccc,
+Reviewed c2c544f0465d7387010bd4b220f0b4ae26a08668,
 YM-PAIR1d-temporal-islands.md, Sections 1–4.
 Verdict **ACCEPT**. Independent same-family paper review.
 The deleted-square reference integrals, mixed-rotation diameter,
@@ -77,7 +77,7 @@ spin with linear field \(b\) gives
 The two rotation laws are independent at the reference stage.
 In \(K(x,z)K(x',z')\) introduce independent primed draws
 \(O_1',O_2'\). The fixed kernel of PAIR1b (4), reviewed
-at 54a33838e, obeys the cross-ratio inequality for any four
+at 093321d57, obeys the cross-ratio inequality for any four
 unit arguments. Apply it to the first-end arguments
 \(O_1^Tx,{O'_1}^Tx'\) and second-end arguments
 \(O_2z,O'_2z'\). Its upper product replaces the first

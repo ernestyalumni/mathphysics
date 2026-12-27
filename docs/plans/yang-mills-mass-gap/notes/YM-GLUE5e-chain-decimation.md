@@ -1,7 +1,7 @@
 # YM-GLUE5e. Static domination at any theta < 1 on a chain
 
 Paper proof, December 23, 2026, Codex PI with independent Codex reader.
-Depends on GLUE5d 42fdbec1b, particularly its threshold-free Section 8.
+Depends on GLUE5d 6b337828f, particularly its threshold-free Section 8.
 Extends the raw single-site chain case of GLUE5 from theta=0 to any
 fixed theta<1, with sufficiently small static simultaneous bad-pin z.
 
@@ -272,6 +272,6 @@ J. Stat. Phys. 157 (2014), 234–281. The purpose of the present
 conditional-count argument is to combine a comparison restricted
 to good rows with the assumed simultaneous static domination
 and the chain-specific decimation. The related replica connection
-antecedent is Gandolfi's 2018 paper cited in GLUE5d 684d24389.
+antecedent is Gandolfi's 2018 paper cited in GLUE5d 9285fd166.
 No research priority assertion is made.
 

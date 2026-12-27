@@ -1,7 +1,7 @@
 # YM-GLUE8. An L^2 form of the transport criterion, and Question S in space dimension d >= 1
 
-Author: `claude-fable52-g8` (Claude Fable 5.2; from the evening of December 24 the session runs on Claude Opus 5.6, which re-derived section 3 before the commit), December 23, 2026. Packet YM-GLUE8, branch `ym/YM-GLUE8-claude-fable52-g8` from ab02cabe1.
-Objects: YM-GLUE6 at ccfac58b2 (criterion), YM-GLUE5 at ab02cabe1 (Question S, section 4), YM-GLUE4 at fe40ec36d (definitions of (G), (E), (D)).
+Author: `claude-fable52-g8` (Claude Fable 5.2; from the evening of December 24 the session runs on Claude Opus 5.6, which re-derived section 3 before the commit), December 23, 2026. Packet YM-GLUE8, branch `ym/YM-GLUE8-claude-fable52-g8` from b77e63558.
+Objects: YM-GLUE6 at 059dc7848 (criterion), YM-GLUE5 at b77e63558 (Question S, section 4), YM-GLUE4 at fe40ec36d (definitions of (G), (E), (D)).
 Notation as there: schedule W_1, ..., W_q, round P, Q = P^T, R = rT, Wilson law m on a torus.
 
 **Status: in progress.** Sections are added one at a time; "Resume here" at the end says where the work stands. Labels follow at the end of each section.
@@ -128,13 +128,13 @@ Then every self-adjoint transfer matrix of m, in any lattice direction and at ev
 
 *Labels.* Lemma 2.3, Theorem 2.4, Corollary 2.5: **conjectured** (paper proofs, unreviewed; no computation). Scope: single-site blocks, nearest-neighbor pair factors, strictly positive, no gauge group, theta = 0 exactly. Nothing here concerns SU(2).
 
-### 2.3 After review (YM-GLUE8r, e751463eb), and priority
+### 2.3 After review (YM-GLUE8r, d3467a30e), and priority
 
-*Priority.* YM-GLUE5d (Codex, ec8208dc1, 17:01 UTC on December 23) proves the theta = 0 case, and a range of small positive influence, on graphs of bounded degree with general positive clique weights. It precedes sections 2.1-2.2, which were written without knowledge of it and use the same exchange of two copies. What section 2 adds is the normal form (2.1): interaction only between exceptional values.
+*Priority.* YM-GLUE5d (Codex, e185ed0a7, 17:01 UTC on December 23) proves the theta = 0 case, and a range of small positive influence, on graphs of bounded degree with general positive clique weights. It precedes sections 2.1-2.2, which were written without knowledge of it and use the same exchange of two copies. What section 2 adds is the normal form (2.1): interaction only between exceptional values.
 
 *Sharper Lemma 2.3 (found by the reviewer).* The event {all sites of N are bad} depends on sites of the other parity only, so on E_J it is independent of X_J, and P(E contains A', bad set = N) <= z^{|N|} p^{|J|}. Summing over N gives P(E contains A) <= (z + p)^{|A|/2}, that is z_1 = (z + p)^{1/2}. Corollary 2.5 then holds for z < 1/(96 D^3), with gap at least (1/2) log(1/z) - const. Label: **conjectured**, rederived by me; the statements of 2.2 with z_1 = (4 max(z,p))^{1/4} remain valid and weaker.
 
-*Review.* YM-GLUE8r accepts Lemma 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4 and Corollary 2.5 (same model family as the author). A cross-family reader (Kimi K3.1 Pro, reported in comment 2908) accepts Lemma 2.1, Lemma 2.3, Theorem 2.4 for n >= 1 and the bound z < 1/(4500 D^5) at b6ca165eb, and required the change now made in Theorem 2.2. Winding clusters and period 2 were checked there and are harmless.
+*Review.* YM-GLUE8r accepts Lemma 2.1, Theorem 2.2, Lemma 2.3, Theorem 2.4 and Corollary 2.5 (same model family as the author). A cross-family reader (Kimi K3.1 Pro, reported in comment 2908) accepts Lemma 2.1, Lemma 2.3, Theorem 2.4 for n >= 1 and the bound z < 1/(4500 D^5) at 242a663e5, and required the change now made in Theorem 2.2. Winding clusters and period 2 were checked there and are harmless.
 
 ### 2.4 Weakly interacting vacuum values (supremum norm)
 

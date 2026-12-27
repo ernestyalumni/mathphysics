@@ -14,11 +14,11 @@ There is also a weaker direct path hypothesis. Already the uniform version permi
 
 ## Evidence
 
-I checked the conditional geometry, time return and strong-coupling comparison in GLUE6h at cd9215d3c. This argument changes the pin sets and the law of source changes.
+I checked the conditional geometry, time return and strong-coupling comparison in GLUE6h at 57f45f1c2. This argument changes the pin sets and the law of source changes.
 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
-git show cd9215d3c:"$N/YM-GLUE6h-framed-shells.md" | sed -n '29,69p;114,154p'
+git show 57f45f1c2:"$N/YM-GLUE6h-framed-shells.md" | sed -n '29,69p;114,154p'
 sed -n '135,165p' "$N/YM-GLUE6-global-transport-clustering.md"
 ~~~
 
