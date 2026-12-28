@@ -329,3 +329,19 @@ statement in `notes/YM-R110ye-one-sequence.md`, all at `76a75868f`.
 The registered result lists 240 compiled files and 260 successful
 kernel-checker replays, with a false control refused.
 The review's verdict concerns the formal statement and its wording.
+
+## Proposed wording for the archived Lean header
+
+The exact `JointPage.lean` file is pinned by `audit/files.txt` at
+source commit `9824fd0a` with SHA-256
+`026247add6104047b04b237393388b8603b51031783f42e681f73df989413932`.
+The December 27 revision applies these clarifications to the Markdown
+statement. The archived hash remains valid. If a new evidence edition
+is prepared, use the following replacements for header lines 6–8 and 16.
+
+> This page combines the finite-spacing results on one sequence of
+> lattices. The spectra, string tensions and flux energies converge
+> along a common subsequence as the spacing goes to zero.
+
+> At every cutoff the coupling differs from $\beta(0)+\frac{11}{3\pi^2}\log d_N$
+> by at most $10^{-6}\log d_N$, where $d_N$ is the refinement factor.
