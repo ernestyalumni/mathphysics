@@ -108,8 +108,20 @@ eta>0 such that
     eta <= delta_0(1-theta)/4,
     z <= eta z_0^2/(2L-1).
 
-These choices give a strictly positive permissible z for each
-fixed theta<1. They ensure delta_c<=delta_0, z_c<=z_0.
+For \(0<\theta<1\) one explicit choice is
+\[
+ L=\left\lceil\frac{\log(400/(1-\theta))}{\log(1/\theta)}\right\rceil,
+ \qquad \eta=\frac{1-\theta}{400},\qquad
+ z\le\frac{2.5\cdot10^{-7}(1-\theta)}{2L-1}.
+\]
+Use \(L=1\) at \(\theta=0\). Indeed
+\(\theta^L\le(1-\theta)/400\) and
+\(\eta z_0^2=(1-\theta)/(400\cdot 10^4)\).
+These choices give \(\delta_c\le\delta_0\), \(z_c\le z_0\).
+As \(\theta\uparrow1\), \(\log(1/\theta)\sim1-\theta\).
+Thus the permitted upper threshold on \(z\) is of order
+\((1-\theta)^2/\log(1/(1-\theta))\), and the rate in (4)
+is of order \((1-\theta)/\log(1/(1-\theta))\).
 GLUE5d Section 8 (14) with degree two then gives the
 joint separated incident-open budget
 
@@ -135,11 +147,18 @@ For a ring with period p>=2n (and p large enough for the
 separated centers), use the first n vertices along each arc,
 paying a factor two. It does not affect the exponential rate.
 
-For a positive self-adjoint stationary transition K,
-the correlation for a bounded centered f is
-<f,K^(nL) f>. The spectral theorem on this subsequence and
-density of bounded functions in L^2 of the stationary law
-give the transfer gap above constants at least
+Suppose \(K\) is a positive self-adjoint stationary transition
+with simple vacuum given by constants. For a bounded centered \(f\),
+(3) with \(b_c\le1/5\) gives
+\[
+ 0\le \langle f,K^{nL}f\rangle
+ \le \tfrac12(\operatorname{osc} f)^2\,5^{-n/4}.
+\]
+For \(q>5^{-1/(4L)}\) the lower bound
+\(q^{nL}\nu_f([q,1])\) on the same spectral moment forces
+\(\nu_f([q,1])=0\). Bounded centered functions are dense in
+the centered \(L^2\) of the stationary law. The transfer gap
+above constants is therefore at least
 
     log(5)/(4L).                                       (4)
 
@@ -174,7 +193,28 @@ D_i diagonal exp(K_0 x_i b), a,b in {-1,1}.
 The matrices E,T have strictly positive determinants, D_i
 determinant one. Hence det W>0, proving retained endpoints
 remain conditionally dependent at arbitrary separation. The
-original graph has degree at most three. A local replica
+original graph has degree at most three. In particular
+\[
+ \det W=(\det E)^2(\det T)^{n-1}
+       =(2\sinh(2K_0))^2(2\sinh(2J))^{n-1}.
+\]
+The normalized endpoint influence can still decay exponentially.
+For the conditional hidden chain, incorporating arbitrary fields
+and future messages gives a transition with success probabilities
+\((1+\tanh(h+J))/2\) and \((1+\tanh(h-J))/2\) from the two
+previous spins. Their difference is at most \(\tanh J\), since
+\[
+ \frac{\tanh(h+J)-\tanh(h-J)}2
+   =\frac{\sinh(2J)}{\cosh(2h)+\cosh(2J)}
+   \le\tanh J.
+\]
+Multiplying these bounds over the \(n-1\) hidden transitions
+gives an endpoint influence at most \((\tanh J)^{n-1}\) before
+the final observation channel. With zero intermediate fields
+the transfer along the hidden chain transmits a spin expectation
+by exactly this factor. The determinant excludes an exact
+finite range. A comparison for decimated laws with summable
+many-body interactions would require another argument. A local replica
 core swap that redraws the connected collar changes unordered
 pair data there; the original sign expansion cannot simply
 be inherited by the effective core law.
@@ -211,7 +251,7 @@ theta<1, modulo-gauge block comparisons, actual Wilson
 hypotheses, and physical scaling remain open.
 
 
-## 5. Conditional layered-lattice scaling criterion
+## 5. Conditional fixed-spatial-volume criterion
 
 Let a fixed spatial torus have M original variables anchored in each
 integer time slice, and suppose the local interaction has temporal
@@ -238,7 +278,17 @@ chain of slice supervariables. For example the bounds
     eta <= .01(1-theta)/4,
     z <= eta * 10^-4/[(2L-1)M]                         (6)
 
-suffice for delta_c,z_c<=.01, hence
+suffice for \(\delta_c,z_c\le .01\). For any \(0<\theta<1\)
+these inequalities require
+\[
+ L\ge\frac{\log(400M/(1-\theta))}{\log(1/\theta)},\qquad
+ (2L-1)Mz\le 2.5\cdot10^{-7}(1-\theta).
+\]
+Thus at fixed \(\theta,z\) with \(z>0\), the criterion permits
+only a bounded \(M\). For the smallest admissible \(L\) at
+fixed \(\theta>0\), the rate supplied would be of order
+\(1/\log M\) even if the rarity bound improved with \(M\)
+enough for (6). Its fixed-volume conclusion is
 
     m_lat >= log(5)/(4L).                               (7)
 

@@ -5,8 +5,10 @@ Objects: GLUE4 Question S at fe40ec36d, GLUE5 (theta=0 in a chain) at
 b77e63558, GLUE8 at e5c02c653, and GLUE5c at 2839f2866.
 
 The strongest sufficient budget is the threshold-free (14) together
-with the connected-animal condition (12). Sections 1–7 retain the
-proof development and intermediate criteria.
+with the connected-animal condition (12). The pair-potential variant
+is in Section 8.2. Sections 1–7 give the proof development and weaker
+intermediate criteria. The conclusion of this note is indexed by the
+raw row diameter \(\delta\), as defined below.
 
 ## 1. Statement
 
@@ -43,14 +45,26 @@ in any spatial dimension. There are also strictly positive delta,z
 for which (1) holds, since one can first take a small, then delta,z
 small at fixed a. The constants are very conservative.
 
-This applies to single-variable heat baths without an interior gauge
-adjustment, or to disjoint supervariables whose *raw conditional law*
-satisfies the stated hypotheses. GLUE4's incoming good row diameter
-is at most the sum of its coefficients over the site's neighbors
-(at most D theta for one-site blocks). Therefore this gives a
-small-theta, small-z static version of Question S in that setting.
-It does not assert the result for arbitrary theta < 1, overlapping
-blocks, or a modulo-gauge block comparison in place of raw TV.
+This applies to the raw conditional law of a single variable or
+of a disjoint supervariable. Suppose an all-pairs comparison of
+good pins is available:
+\[
+  \|\gamma_x(\cdot\mid u)-\gamma_x(\cdot\mid v)\|_{\rm TV}
+    \le \sum_{y\in N(x)} c_{xy}\mathbf 1_{\{u_y\ne v_y\}} .
+\]
+For \(\theta=\sup_y\sum_x c_{xy}\), the whole good-row diameter
+then satisfies \(\delta\le\sup_x\sum_y c_{xy}\le D\theta\).
+A comparison defined only for good pins differing in one coordinate
+does not give this bound. For example take two binary pins \(a,b\)
+with good set \(\{(+1,+1),(-1,-1)\}\) and conditional weights
+\(\gamma_x(u\mid a,b)\propto e^{Ju(a+b)}\). The single-coordinate
+good-pair tests are empty. The two good rows satisfy
+\[
+ \left|\gamma_x(+1\mid +1,+1)-\gamma_x(+1\mid -1,-1)\right|
+ =\frac{e^{2J}-e^{-2J}}{e^{2J}+e^{-2J}}=\tanh(2J)>0 .
+\]
+The hypotheses also require the diameter of the actual raw rows
+when gauge transformations are available.
 
 ## 2. Exact exchange-sign law
 
@@ -162,14 +176,23 @@ finite collection of pair kernels only for this probability bound.
 
 ## 4. Joint strong-site bound
 
-Let x_1,...,x_m be centers at pairwise graph distance greater than
-3. Give them independent Gray-code-kernel randomness. A sequence
-at x_i changes only neighbors of x_i. Every pin examination,
-log odds and acceptance test in that sequence consults only
-coordinates within distance 2 of x_i. Consequently other
-sequences neither change these inputs nor alter the path of
-that sequence. All such permutations of the local operations
-produce the same selected witness events.
+**Local witness lemma.** Let \(d_G(x_i,x_j)\ge4\) for \(i\ne j\).
+At center \(i\), fix a witness descriptor \(c_i\) (type, time,
+tested vertex and replica when applicable). Its witness \(W_i(c_i)\)
+is a function of the pair on \(B_2(x_i)\) after the selected
+prefix of \(\tau_i\) transitions and of the fresh independent
+test uniform when an attempted rejection is tested. All swaps
+in sequence \(j\) change variables only in \(N(x_j)\). For
+\(v\in N(x_j)\),
+\[
+ d_G(x_i,v)\ge d_G(x_i,x_j)-1\ge3,\qquad
+ N(x_j)\cap B_2(x_i)=\varnothing .
+\]
+Hence running the other prefixes leaves the inputs and the tested
+witness at \(i\) unchanged. The joint law after the combined
+prefixes is still \(\mu\otimes\mu\). The inequality below is the
+joint witness bound. It also applies to the weighted witnesses
+of Section 8.1 with their conditional mean in place of (6).
 
 For each center select a witness type and examination time, and,
 for type B, also the site and replica. Run just the selected
@@ -180,7 +203,10 @@ mu tensor mu. The witness events agree with the ones when each
 sequence was run separately.
 
 Let b centers have type B, and k_R,k_L the other counts. The
-chosen bad sites are distinct. The test sites for R,L are
+chosen bad sites have pairwise distance at least two, since
+each lies within distance one of a different center. The rarity
+hypothesis is used here only for sets at that separation, separately
+in each replica. The test sites for R,L are
 distinct, not adjacent to each other, and their variables are
 not consulted by any chosen type B pin event. Given all the
 other pair variables, the pair variables at those test sites
@@ -245,9 +271,23 @@ positive transfer representation with simple vacuum at fixed
 spatial torus, and use bounded functions f of the spatial slice
 links, dense after multiplying by the vacuum. Taking p to
 infinity first in (2) bounds their connected transfer
-correlations by C_f exp(-t log(1/lambda)/R_0). The spectral
-theorem gives a lattice transfer gap at least
-log(1/lambda)/R_0 uniformly in spatial volume. Any continuum
+correlations by
+\[
+ C_f e^{-ct},\qquad c=\frac{\log(1/\lambda)}{R_0},\qquad
+ C_f=\frac{|S|}{2}(\operatorname{osc} f)^2,
+\]
+where \(S\) is the support of the first slice reading. On the
+centered space use the normalized positive self-adjoint transfer
+and its spectral measure \(\nu_f\) for the vacuum-multiplied
+test. If \(q>e^{-c}\) and \(\nu_f([q,1])>0\), then
+\[
+ q^t\nu_f([q,1])\le \int_{[0,1]}\lambda_1^t\,d\nu_f(\lambda_1)
+           \le C_f e^{-ct},
+\]
+which fails as \(t\to\infty\). The dense test sector and the
+simple vacuum give a transfer gap at least \(c\). The exponent
+is independent of spatial volume under the stated uniform
+hypotheses. Any continuum
 application still needs the physical scaling, existence and
 operator convergence. No Wilson good-pin or z estimate at
 the target or running coupling is claimed here.
@@ -278,6 +318,30 @@ the target or running coupling is claimed here.
   and raw row closeness. Modulo-gauge closeness alone does
   not supply the raw conditional TV diameter.
 
+
+
+For a gauge-invariant good set of raw \(\mathrm U(1)\) pins, a
+gauge transformation at the endpoint sends a staple sum \(S\)
+to \(-S\) and preserves goodness. Put \(\kappa=\beta |S|\).
+After rotating \(S\) to the real axis, the two normalized
+rows have densities \(e^{\pm\kappa\cos\phi}/I_0(\kappa)\)
+with respect to \(d\phi/(2\pi)\). Their distance gives
+\[
+ \delta\ge \frac{1}{4\pi I_0(\kappa)}
+    \int_0^{2\pi}|e^{\kappa\cos\phi}-e^{-\kappa\cos\phi}|\,d\phi
+ = \frac{2}{\pi I_0(\kappa)}
+    \int_0^{\pi/2}\sinh(\kappa\cos\phi)\,d\phi
+ =\frac{2\kappa}{\pi}+O(\kappa^3).
+\]
+The integral before division by \(I_0\) is the modified
+Struve function \(L_0\). The distance increases with \(\kappa\):
+under the positive tilt the probability of \(\cos\phi>0\)
+increases, with derivative equal to its indicator's covariance
+with \(\cos\phi\). The two tilts concentrate on opposite
+half-circles as \(\kappa\to\infty\), so the distance tends to one.
+Thus small raw \(\delta\) forces small \(\beta |S|\) throughout
+the good set. At large coupling it would require correspondingly
+small staples on the set that the rarity condition must make typical.
 
 ## 7. Improved thresholds from independent reviews
 
