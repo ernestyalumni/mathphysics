@@ -161,6 +161,27 @@ For the first mask one can now use the finite posterior sum over this T in SEED4
 \]
 Indeed \((283/220)10^{-6}+(64/55)(10^{-6}+10^{-7}+19\cdot10^{-8})\) is below \((2\epsilon-\epsilon^2)/4\). The inequality for \(\mathcal B_T(0)\) is **unproved**. It must use the same design as the information budget, or both bounds must hold in the corresponding averaged comparison. The two conditional means at each successful value use the joint prefix posterior. The contribution of the failure value to the coarse covariance in SEED45 must also be included.
 
+### 6. Preserve the signed comparison on average
+
+For a design g let \(T_g\) be the whole finite reading including failure. For any channel S denote by \(\mathcal T_0[S](\theta)\) the exact signed expression of SEED45 (4), and by \(\mathsf P_0[S]\) its product mixture at a fixed pair of prefixes. Then
+\[
+ \boxed{\left|E_g\mathcal T_0[T_g](\theta)-
+                  \mathcal T_0[T_t](\theta)\right|\le \rho^2/25}
+                      \qquad(\theta=0,\ 1/2).                     \tag{12}
+\]
+The average uses independent rotations for the positions of the common middle reading, with the same design on the entire array of endpoint pairs. This compares the projected signed terms themselves.
+
+To see this, condition on the actual H,K. The successful part of \(E_g\mathsf P_0[T_g]\) is a submeasure of \(\mathsf P_0[T_t]\). Indeed at a fixed successful index the **two** conditional marginals are precisely those at its continuous w given both prefixes. The posterior weight of the pair is linear in the index probability, so the rotation identity after (8) applies once, even though two conditional means are multiplied. The continuous noisy tree is immaterial by §2 since H,K are endpoint functions. The submeasure uses the factor \((1+\delta)^{-r}\) on the retained domain. Its missing mass is \(p_{H,K}=\Pr(\mathrm{fail}\mid H,K)\) averaged over the design. The averaged failure mixture has exactly that mass. The difference therefore has absolute integral at most \(2p_{H,K}\).
+
+The common \(\mathsf Q\) drops out of the comparison. The tested function \(L-\theta\lambda Z_2\) has absolute value at most \(9/2\). Each prefix pair therefore costs at most \(9p_{H,K}\). With \(b=s+2\lfloor s/4\rfloor\) the exact middle count is \(m=32[(b-1)^3+(b-1)]\ge32s^3\). Hence \(N_XN_Y\le(32s^3)(864s^3)\le27m^2\), and the absolute total costs at most \(243m^2p_*\le\rho^2/25\).
+
+In particular some fixed design satisfies the **combined** bound
+\[
+  \mathcal T_0[T_g](\theta)+cI(X;Y\mid T_g)
+   \le \mathcal T_0[T_t](\theta)+\rho^2/25+c\rho
+\]
+for either prescribed choice of \((\theta,c)\) in SEED45. This follows by averaging the left side. Such a design need not minimize the information alone. No independent choice of rotations for the two factors of a conditional product would justify (12).
+
 ## Not done / not checked
 
 **GAP:** The retained signed covariance is open. Existence of a design small in conditional information does not show it has small retained prediction. The total alphabet can be exponential in \(m\log(2m/\rho)\). The degree count is per square. It gives neither a practical contraction nor a supply of independent pinned samples. The result applies at fixed physical length with \(s=\lceil L_{\rm phys}/a_{\rm mesh}\rceil\), cutoff first at fixed issued index, then the same outer returns. It proves no other mask estimate or continuum gap.
