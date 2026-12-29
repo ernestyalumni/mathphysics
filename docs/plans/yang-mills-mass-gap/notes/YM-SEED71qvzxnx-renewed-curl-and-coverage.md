@@ -50,7 +50,7 @@ Set \(\sigma_0=2A-2,\ 0<4\tau<1-\sigma_0\). In the proof of NW use
 \]
 At the reference width use the cutoffs of NW, including the middle maximum \(R L^{12}\) in scaled variables and the fixed absolute angular caps. The required stopping order in NW (2) is chosen **after** \(\zeta\). Its §§1–5 require the strict powers \(\lambda\ll R,\ \lambda R\ll r,\ r\ll\theta,\ \theta\ll R\), and the mixed margins \(1-\sigma_0,\ 2-\sigma_0-\zeta\). These still hold. The four ratios \(r/\theta,e/r^2,e/\theta^2,\eta/\theta\) have positive exponents \(\tau,2\tau,4\tau,3\tau\). In particular the hypotheses of NA §§6–7 used in NW §6 still hold.
 
-In NW §6 the two terms \(dR\theta,\lambda R\theta^2\) now gain \(\lambda^\tau\) against \(r^3\). The next four terms there have margins \(5\tau,4\tau,8\tau,2-3\tau\). The seven terms in NW (11) have margins
+In NW §6 the two terms \(dR\theta,\lambda R\theta^2\) now gain \(\lambda^\tau\) against \(r^3\). The next four terms there have margins \(5\tau,5\tau,8\tau,2-3\tau\). The seven terms in NW (11) have margins
 \[
           5\tau,\quad9\tau,\quad1+\tau,\quad2-2\sigma_0-3\tau,
               \quad1+9\tau,\quad2-2\sigma_0+\tau,\quad3-3c .
