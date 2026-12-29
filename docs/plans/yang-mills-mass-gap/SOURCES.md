@@ -14,7 +14,13 @@ The pins of `YM` and `OAIMATH` were advanced on December 4, 2026, and `LEAN2` an
 | `SUBM` | https://github.com/yang-mills-group/submissions | `923ac56b962c3981c9068f0b47ef47eb6ae3e9d7` | 28 MB (`docs` and `reviews/openai-20261104` only) | The review group's summary of the November submission (`docs/assessments/november-4-assessment.pdf`, 25 Nov 2026) and its verification records. |
 | `ARM` | https://github.com/scottnarmstrong/yang-mills-informalization | `daf1db452866dd773b17aa955d534e56196a4efc` | 94 MB | Armstrong's map: exact statement, summary, glossary, 32 unit outlines, data tables linking every declaration to a unit. |
 | `HAIRER` | https://github.com/hairer/humanise-yang-mills | `16b070a9f5ebf4c83c210d8ccffba3be2c711c48` | 196 MB | Hairer's crowd-sourced monograph and its agent coordination rules. |
-| `OAIMATH` | https://github.com/openai/math | `3344da59991ed94f9ba711217b29c1d760badfa6` | 3.7 GB at the former pin | OpenAI's preprints. We need family 215 only: the two-dimensional O(n) papers that are the template for a mass-gap proof. |
+| `OAIMATH` | https://github.com/openai/math | `3344da59991ed94f9ba711217b29c1d760badfa6` | 3.7 GB at the former pin | OpenAI's preprints. Family 215 contains the two-dimensional O(n) proof templates. See the December audit for additional finite lemmas. |
+
+
+The [December reuse audit](notes/YM-OAIMATH-0364b3e-reuse-audit.md) separately
+indexes OAIMATH at `0364b3e06d1c3b91010358658966a9ae79491f15`. Use that
+revision for the audit citations. The default source pin in this table
+continues to support the existing work packets.
 
 ## Does an agent need them cloned?
 

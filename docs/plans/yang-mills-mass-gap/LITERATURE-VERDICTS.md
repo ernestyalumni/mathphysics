@@ -15,8 +15,20 @@ One entry for every paper or code repository that somebody proposed as useful fo
 | Chen, Duan, Jia and Lee, arXiv:2612.01496v1 | NOT USEFUL for a proof | abstract, introduction, assumptions | [4](#4-chen-duan-jia-and-lee-arxiv261201496v1) |
 | Cotellucci, `Lattice-QCD-for-novice` (GitHub) | NOT USEFUL for a proof | file list, the Wilson-loop program and both result files | [5](#5-cotellucci-lattice-qcd-for-novice) |
 | Kai Xu, arXiv:2612.20720v2 | USE as a last step only | see the stress-tensor notes YM-SUSY1 to YM-SUSY7 | those notes |
+| OpenAI math release, `0364b3e` | **USE** for planar proof templates and finite formal lemmas | Full catalog screen, selected papers, Comparator scopes and Lean bodies | [December audit](notes/YM-OAIMATH-0364b3e-reuse-audit.md) |
 
 Sources examined earlier are in `notes/YM-LIT41-finite-certificate-literature.md`, `notes/YM-L01-literature-priority-check.md`, `notes/YM-R700-december-2026-papers.md` and `notes/YM-R702-continuum-tensor-networks.md`.
+
+
+## Entry of December 28, 2026
+
+The [OpenAI math release audit](notes/YM-OAIMATH-0364b3e-reuse-audit.md) records
+the exact snapshot, reviewed sources, reusable declarations and deferred
+families. The planar site-spin papers provide a useful sequence of proof
+steps. Their correlation and spectral bounds require new estimates for the
+actual four-dimensional plaquette law. Finite trace, conditional entropy and
+quadrature lemmas can help verify parts of that work. The audit found no
+direct Wilson seed or continuum mass-gap theorem in the release.
 
 ## Entries of December 23 and 24, 2026
 
