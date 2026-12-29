@@ -1,0 +1,17 @@
+rank, D, B, D/B: 4 20160 10080 2
+one line inverted: 16 0 4
+one line inverted: 16 1/7 4
+one line inverted: 16 2/3 4
+rank, D, B, D/B: 5 624960 104160 6
+one line inverted: 32 0 4
+one line inverted: 32 1/7 4
+one line inverted: 32 2/3 4
+s lower bound, q, dyadic multiplier: 1393/240 99879/100000 2048
+character identity: 65536 entries
+signed tensor restored: 65536 entries
+four uniform triples, B, D: 168 0
+return numerator, excess, ratio ceiling: 629 65/9999 39627/38795
+return numerator, excess, ratio ceiling: 635 161/9999 28575/27103
+projection identity: 16 characters
+determinant tilt: ratio, excess: 2 315/1733
+joint bound attained, rank surplus: 330/30863

@@ -4,6 +4,12 @@ Status values: `ready` (can be claimed now), `blocked:<reason>`, `claimed`, `in-
 
 Last updated: 2026-11-28 for YM-O07/local:28. Codex completed the independent review of the YM-O07 working changes. Older rows are retained as history; the tracker thread remains authoritative. The historical local-GPU serving note is at `notes/local-models.md` §3a, not a current global capability statement.
 
+## December 29 — periodic four-dimensional seed
+
+| ID | Title | Tier | Status | Depends on |
+|---|---|---|---|---|
+| [YM-R4C1](tasks/YM-R4C1.md) | [One winding probability, copy count and continuum thresholds](notes/YM-R4C1-periodic-seed.md) | T4 | in-review, paper only | YM-R110x, YM-R110t, YM-R56, optional YM-R138 |
+
 ## Wave 1 — ready now (reading and analysis; no installs, no code in the product crates)
 
 Tracker items: YM-R01 = local:1, R02 = 2, R03 = 3, R04 = 4, R05 = 5, R08 = 6, A03 = 7, A04 = 8.
