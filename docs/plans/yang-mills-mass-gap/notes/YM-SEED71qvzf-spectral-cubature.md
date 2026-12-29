@@ -174,7 +174,7 @@ For example a sufficient condition for \(K(h)\le k_0\) is
 \[
                  w_h(M)+2\zeta\le(1-e^{-k_0/2})^{1/h}.
 \]
-Take \(h=m\) for the native scalar test. The constant in (2) is uniform in h, but a fixed additive error in \(w_h\) can still be too large in this test. For even m take \(v=O(\log m)\) with sufficiently large coefficient to make the error smaller than any prescribed fixed power of \(1/m\). For odd m one can use (7) at the higher precision just specified or SEED71qvze directly. For general h, replacing \(Z_h,Z_{2h}\) by the sums of the corresponding powers of \(s_i(M)\) costs at most \(2h\log((1+\zeta)/(1-\zeta))\) in \(K(h)\), since the two norms are each within relative error \(\zeta\). This last absolute error can grow with h.
+Take \(h=m\) for the native scalar test. The constant in (2) is uniform in h, but a fixed additive error in \(w_h\) can still be too large in this test. For even m take \(v=O(\log m)\) with sufficiently large coefficient to make the error smaller than any prescribed fixed power of \(1/m\). For odd m one can use (7) at the higher precision just specified or SEED71qvze directly. For general h, replacing \(Z_h,Z_{2h}\) by the sums of the corresponding powers of \(s_i(M)\) costs at most \(2h\log((1+\zeta)/(1-\zeta))\) in \(K(h)\), since the two norms are each within relative error \(\zeta\). Indeed for \(a_t=\|M\|_{S_t}/\|T\|_{S_t}\) the change in the contrast is exactly \(2h\log(a_h/a_{2h})\). This last absolute error can grow with h.
 
 **Size bound given the face estimate.** At \(v=4\), (5) controls the fourth-power mass beyond \(R_4\) by \((2\cdot4^{-4})^4 Z_4\). For \(h\ge4\) the fraction beyond that rank of the total h-th power mass only decreases, since reweighting by \(\lambda_i^{h-4}\) favors the first \(R_4\) entries. Cauchy on those entries of the normalized probability vector gives
 \[
@@ -190,7 +190,11 @@ Keep the spatial nodes and both magnetic half-weights in (3). Replace each of th
             e^{-2\beta}\sum_{l=0}^D
                         \frac{\beta^l(1+u\cdot w)^l}{l!}.
 \]
-This is a positive semidefinite dot kernel by the tensor powers of \((1,u)\). The product and gauge average remain positive semidefinite by the same invariant feature projection as in §1. Each factor has relative error at most \(\exp[-D+2(\mathrm e-1)\beta]\) by the exponential tail estimate. Take D of order \(1+\beta+v+\log N\) large enough to make this at most \(\tau/(3N)\). The resulting Gram matrix differs entrywise from B by at most \(\tau B_{ij}\), giving the relative Schatten error \(\tau\|B\|_{S_h}\) by the same closed-product bound.
+This is a positive semidefinite dot kernel by the tensor powers of \((1,u)\). The product and gauge average remain positive semidefinite by the same invariant feature projection as in §1. Each factor has relative error at most \(\exp[-D+2(\mathrm e-1)\beta]\) by the exponential tail estimate. Take D of order \(1+\beta+v+\log N\) large enough to make this at most \(\tau/(3N)\). Here the relative error is **one-sided**. At every integration point \(x=\beta(1+u\cdot w)\ge0\), so the factor ratio \(e^{-x}\sum_{l=0}^D x^l/l!\) is at most one. With \(\delta=\tau/(3N)\), the ratio of the truncated product to L lies in
+\[
+           [(1-\delta)^{3N},1]\ \subseteq\ [1-\tau,1]
+\]
+by Bernoulli's inequality. The same bounds hold after integrating against the positive temporal measure and multiplying by the unchanged spatial weights. Thus the resulting Gram matrix \(\widetilde B\) satisfies \(0\le B_{ij}-\widetilde B_{ij}\le\tau B_{ij}\) entrywise, giving \(\|\widetilde B-B\|_{S_h}\le\tau\|B\|_{S_h}\) by the same closed-product bound at every even \(h\ge4\) and by passage to operator norm. For a different approximation with two-sided errors one would need to control the upper product as well.
 
 In exact arithmetic the Haar averages here need only strength \(6D\) at each temporal site because six spatial bonds meet the site. In coordinates
 \((\sqrt x\cos\theta,\sqrt x\sin\theta,\sqrt{1-x}\cos\psi,\sqrt{1-x}\sin\psi)\)
