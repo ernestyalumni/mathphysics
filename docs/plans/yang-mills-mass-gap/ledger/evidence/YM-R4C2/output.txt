@@ -1,0 +1,15 @@
+rank, triples, tilted: 0 1 0
+rank, triples, tilted: 1 105 60
+rank, triples, tilted: 2 1470 840
+rank, triples, tilted: 3 2520 0
+full rank: 20160
+rank deficit ceiling in thousandths: 189228
+terminal, coefficient upper rounded to 1/1000: 17 23457 thousandths
+terminal, coefficient upper rounded to 1/1000: 44 49755 thousandths
+scale, upper return: 2 8551/135000
+scale, upper return: 3 76399/1215000
+return ceiling, implied cost ceiling: 629/10000 1/45
+return ceiling, implied cost ceiling: 1267/20000 1/18
+TV and rank lower bound: 65536 tuples
+half-period interpolation: 3 examples
+shift constants and (3,4) tilt: passed

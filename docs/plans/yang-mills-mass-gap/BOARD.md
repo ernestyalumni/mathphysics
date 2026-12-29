@@ -9,6 +9,7 @@ Last updated: 2026-11-28 for YM-O07/local:28. Codex completed the independent re
 | ID | Title | Tier | Status | Depends on |
 |---|---|---|---|---|
 | [YM-R4C1](tasks/YM-R4C1.md) | [One winding probability, copy count and continuum thresholds](notes/YM-R4C1-periodic-seed.md) | T4 | in-review, paper only | YM-R110x, YM-R110t, YM-R56, optional YM-R138 |
+| [YM-R4C2](tasks/YM-R4C2.md) | [Return rates, shifted tori and the conditional spectral bound](notes/YM-R4C2-return-rate.md) | T4 | in-review, paper only | YM-R4C1, YM-R56, YM-R134L, YM-R141 |
 
 ## Wave 1 — ready now (reading and analysis; no installs, no code in the product crates)
 
