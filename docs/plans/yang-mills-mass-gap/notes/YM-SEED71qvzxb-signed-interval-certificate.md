@@ -320,7 +320,9 @@ covered by the same absolute error with two guard bits.
 ### 6. A physical threshold implication
 
 In the ordinary full sector and under the hypotheses of SEED71qvzk,
-use the Poisson interval just specified and choose fixed
+use the monotone coordinate wrap trees of SEED71qvzi §5. The
+incidence estimate at the inner endpoint there uses monotonicity.
+Take the Poisson interval just specified and choose fixed
 \(0<\alpha<\omega\). If \(\limsup I_+<\omega-\alpha\) along the tested
 boxes, then \(\limsup K_m<\omega\). Indeed k is unnecessary for this
 implication. The true upper endpoint of the interval has cost below
