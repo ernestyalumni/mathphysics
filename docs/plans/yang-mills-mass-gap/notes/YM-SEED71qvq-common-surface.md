@@ -136,7 +136,7 @@ Write \(p(W)=\Pr(\Omega=-1)\), with the law of the two draws determined by the c
      \|E[m\mid W_1]-E[m\mid W_0]\|_2^2
           =2(p(W_0)-p(W_1))+O(e^{-c\beta s}).                      \tag{7}
 \]
-In particular, for the erasures of SEED71qvo at the minimizing radius, \(k=O(\sqrt{N/\log s})\), the averaged difference from \(p(X)\) is \(O(1/s)\). Use the mask as an independent public variable or apply (6) separately and then average. This estimate fixes the sparse contribution. For W with just the chart and P pins the sign is fair and \(p(W)=1/2+O(e^{-c\beta s})\) by the pin-component center action. Both readings have the same high probability of admitting a surface up to the stated error.
+In particular, for the erasures of SEED71qvo at the minimizing radius, \(k=O(\sqrt{N/\log s})\), the averaged difference from \(p(X)\) is \(O(1/s)\). Use the mask as an independent public variable or apply (7) separately and then average. This estimate fixes the sparse contribution. For W with just the chart and P pins the sign is fair and \(p(W)=1/2+O(e^{-c\beta s})\) by the pin-component center action. Both readings have the same high probability of admitting a surface up to the stated error.
 
 There is a stronger actual cancellation for a particular retained sigma-field. Use SEED71qvi (5) and keep all X except the individual longitudinal rails in one active interval of length \(l\ge5(1+6\beta)\log s\), keeping all their whole products instead. If this fits strictly in the active arc then the squared projection is \(O(s^{-8})\). Thus
 \[
