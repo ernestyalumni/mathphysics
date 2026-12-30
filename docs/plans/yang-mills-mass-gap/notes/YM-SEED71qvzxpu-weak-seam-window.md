@@ -870,3 +870,53 @@ A relative error \(\delta<1/2\) costs \(O(\delta^2)\) in squared Hellinger dista
 Here the bounded distance pays the exceptional pins. The argument compares the actual local distribution against a reference determined by the finite cube, without changing the distribution of any pins.
 
 Given the shared exterior of all the separated cubes, the interiors are independent. Each local conditional measure uses only its own boundary, so (59) holds after averaging those pins with their true marginals. By multiplication of conditional affinities and \(1-\prod(1-d_j)\le\sum d_j\) for \(0\le d_j\le1\), the joint squared distance to the product of the references times the true exterior law is at most \(C_\gamma J t^{-\gamma}\). Project to \(W,Y\), then to W alone. The triangle inequality through the common reference proves (51) with at most a factor four. No simultaneous good-pin event on exponentially many boxes is needed.
+
+## 15. A relative entropy bound at full coupling
+
+The column argument also works with the distributed gauge, with the changes given here. It extends (51) to every fixed \(0<\gamma<4/3\), choosing the radius by (41). The PI proposed charging the exceptional probabilities in relative entropy by the single-link density bound. In fact, for the original list W of J plaquette holonomies and exterior \(\mathcal E\) in (51),
+\[
+ \boxed{\displaystyle
+ D\left(P_{W,\mathcal E}\,\middle\|\,
+            \left(\bigotimes_f\nu_f\right)\otimes P_{\mathcal E}\right)
+                            \le C_\gamma J t^{-\gamma}.}            \tag{60}
+\]
+The same holds after any joint measurable processing of W, with the corresponding image reference. In particular \(I(W;Y\mid Z)\le C_\gamma J t^{-\gamma}\) whenever Y and Z are both readings of the exterior. Conditioning here is in the averaged information sense.
+
+### 15.1. Transports in the full box
+
+Apply §13.1 with the gauge of §14.1 to a larger fully pinned cube of radius \(32R\), concentric with the prescribed smaller cube. For this step (52) and (53) in the larger box suffice. In (35) the extra first derivative \(O_L(R^3/t)\|u\|_1\) for the column Jacobian is smaller. No small-seam term is required. With \(\alpha<1/6\), the \(\sqrt R\) reflected stencil still costs \(O_L(R^3/\sqrt t)=o(1)\) in the normalized moment estimate. All orientations again admit a spatial normal. We obtain (42) and (43) on the entire smaller cube, at polynomially high confidence. Other prescribed cubes need not be pinned in this argument. For each marginal test use its own unconditional comparison and only then condition on its smaller pins.
+
+Here are geometric details for passing to the smaller frame. Write \(B_1=R^{1/2+\epsilon}\), \(B_2=R^{1+\epsilon}\), retaining fixed logarithmic factors in \(O_L\). In the smaller cube the following closed paths have scaled chord \(O_L(B_2)\) in any frame.
+* Take a closed word of boundedly many axis runs of length \(O(R)\) each. Sort whole runs against one another and cancel backtracking. The number of rectangles is bounded and each lies within the cube. Thus (43) and the proof of (45) give \(O_L(R^{1+\epsilon}+R^4/\sqrt t)=O_L(B_2)\).
+* When the filling has boundedly many rectangles each of area \(O(R)\), the same estimate gives \(O_L(B_1)\), since \(R^3/\sqrt t=o(1)\).
+
+Use exactly the boundary construction in §14.1, with the scalar extensions of the three logarithm components **clamped to their boundary ranges**. This prescription uses only the pins. At the top, on the sides, and in the auxiliary bottom axial frame all horizontal links have scaled chord \(O_L(B_1)\) by the thin rectangles. Consequently neighboring bottom boundary rotations have discrepancy \(O_L(B_1/\sqrt t)\). In addition each rotation, after normalizing at the common root corner, has distance \(O_L(B_2/\sqrt t)\) from identity. Indeed it compares two paths from the same corner to the boundary site. One is the auxiliary bottom tree path. The other goes up a side column, along the top tree and down a side column. Together they form a closed word with boundedly many runs. Thus the clamped extensions have scaled size \(O_L(B_2)\) and scaled spatial Lipschitz constant \(O_L(B_1)\). These estimates use the actual maximum boundary Lipschitz ratio for the extension, or a fixed multiple of it. This choice still satisfies the earlier crude estimates.
+
+Before spreading the product, each horizontal segment above the bottom can be closed via two vertical paths to the top and the top tree. It has scaled chord \(O_L(B_2)\), or \(O_L(B_1)\) for a single edge by the thin fillings. On the bottom use its auxiliary tree, then the endpoint corrections just estimated. The column product \(q_x\), before the bottom correction, closes via the auxiliary bottom tree, the side column of the root corner and the top tree. Hence \(\|\Phi\|_\infty=O_L(B_2)\) after that correction too. The lowest temporal faces give \(O_L(B_1/\sqrt t)\) differences of neighboring \(q_x\). Spreading via their powers preserves both the bound on single horizontal edges and that on general segments. Vertical segments have scaled chord \(O_L(B_2)\) by the bound on \(\Phi\). In particular
+\[
+         \|A\|_\infty=O_L(B_1),\qquad
+         \sqrt t\, |1-U_{\rm segment}|=O_L(B_2) .                  \tag{61}
+\]
+
+The relative rotation of the smaller and larger frames along a time column now varies. However its difference from its initial value is \(O_L(R^2/\sqrt t)\) by the products of the two sets of vertical links in the crude (52). Comparing scaled imaginary plaquettes as in §13.2 and then using (52) for linearization costs \(O_L(R^3/\sqrt t)=o(1)\) over the column. This proves the last line of (46) with logarithmic factors. For a spatial edge the increment between two heights is the intervening sum of temporal curls plus the corresponding fraction of its endpoint difference minus the full temporal sum times that fraction. Since \((l/N)B_1=O(\sqrt l R^\epsilon)\), (44) follows with logarithmic losses. A vertical edge component is constant along its column. These conclusions, (61), the bound on \(\Phi\), and the column sum estimates all concern the smaller coordinates alone. They can be imposed by the same cutoff and conditioning procedure as (46).
+
+### 15.2. The three-coordinate density on the improved range
+
+For a horizontal variation the additional term in the partial-sum formula of §14.2 is a linear weight \(j/N\) times the full sum of temporal curls. In (48) inserting this weight or its translate costs at most a constant by summation by parts, since all partial sums are controlled. For a vertical variation, which is constant down the column, use (48) and
+\(\sum_x|\dot\Phi(x)|/N\le\|u\|_1\).
+These estimates cover every differentiated edge of the cubic term. The remaining estimates in §13.3 use only (53) and the maximum field bound in (61), with the already smaller Jacobian terms for \(\Phi\). Thus (47) and (49) hold in the full box.
+
+The final reflected stencil and transport in §13.4 give (54) with the choices (41). In §14.3 the ball of y values used for inversion must satisfy the improved derivative budgets. Varying y by \(O(\sqrt L)\) changes \(\Phi,A\) by \(O_L(1)\) in maximum norm and \(dA\) by \(O_L(1)\) in **first** norm, by (34) and (53). This preserves the needed bounds on maximum fields, every partial face sum and the edge increments, with logarithmic losses. Neither the transport conditions nor a change of the good-pin set is needed for inversion. In (56), \(q=O_L(B_1^2)\), \(Dq=O_L(B_1)\) and the remainders for the map and its inverse are \(O_L(B_1^3/t)\) including the log determinant by the same trace cancellation. Hence (57)–(58) now give relative error
+\[
+              O_L\big(r^{-4}R^{2\sigma}+R^{2+4\epsilon}/t\big)
+                               =o(t^{-\gamma/2}).                 \tag{62}
+\]
+Indeed the same-color Hessian costs \(O_L(R^{2+2\epsilon}/t)\), and both the tilt derivative and the nonlinear displacement are \(O_L(R^{1+2\epsilon}/\sqrt t)\). The strict inequalities (41) pay all the logarithmic factors.
+
+### 15.3. Exceptional probability and information
+
+The relative entropy of the retained radial law against the truncated Gaussian radial reference is \(O(t^{-\gamma})\). In fact \(u\log u-(u-1)\le (u-1)^2\) for \(u>0\), so (62) suffices. Extending the reference to the full Gaussian adds just the negative log retained Gaussian mass. We can then push to the angle of \(\exp(w/\sqrt t)\), with no increase in entropy.
+
+At any pins the true plaquette density against probability Haar is bounded by \(e^{12t}\). Condition on all links except one incident free link. Its six plaquettes give log-weight oscillation at most \(12t\), and the holonomy map of that link preserves Haar. The reference \(\nu_f\) has density at least \(e^{-Ct}\) by the principal branch, using \(1/6\le\tau^2\le1\) and the exponential-map volume factor at most one in Lie coordinates. These two bounds pass to angles. A discarded part of conditional mass \(\delta>0\), normalized separately, therefore has angle density relative to the reference at most \(e^{Ct}/\delta\). By convexity its charge is at most \(\delta(Ct+\log(1/\delta))\). This is negligible at typical pins by taking the confidence exponent large enough. At exceptional pins use the whole \(Ct\) estimate times their small probability. By invariance at the free base the true angular lifting to the raw matrix agrees with the reference, so these are also bounds for the raw one-face relative entropy. The retained and discarded measures need only be compared on angles before this lifting of the full law.
+
+Conditional independence gives (60) by the chain rule. Dropping exterior data cannot increase relative entropy. Splitting off the marginal term \(D(P_W\|\bigotimes_f\nu_f)\) leaves the mutual information with the exterior, which dominates \(I(W;Y\mid Z)\) by the information chain rule. This also recovers (51) on the improved range.
