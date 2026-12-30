@@ -1060,3 +1060,95 @@ For example, let \(P_d\) project onto the states of probability at least \(d>0\)
                        \le C_{\gamma,C_*}\sqrt{J t^{-\gamma}/d}.
 \]
 The constants are uniform in B in the stated class. This also controls coherent superpositions within that spectral subspace. It allows many small-probability states, and even a second state of fixed probability may agree with the first on all the tested local observations. Thus the estimate supplies a constraint on possible failures of the thermal threshold. It does not bound their total thermal mass.
+
+### 17.3. Two variants of the insertion
+
+First, the translations in (68) may be rotations depending on other, unchanged coordinates in the same patches. Require the rowwise speed bound \(t\sum|\theta_e|^2\le C_*\) and that the changes at every real a preserve Haar, with inverse obtained by negating a. In particular one can conjugate each right translation by a product of unchanged tree links. The same proof holds, since the second derivative is taken in a at a fixed record, and the trace argument only needs unitarity. The new links used to choose the rotations count in the graph budget.
+
+We will also use one fixed patch and \(C_*=\xi\log t\) with sufficiently small fixed \(\xi>0\). For example use (60) with exponent one and truncate the path reading at \(t^{1/8}\). The bounded part has conditional mean variance \(O(t^{-3/4})\). By (69) the mean squared truncation error is at most
+\[
+                t^{-1} \exp(100 C \xi\log t)\le t^{-3/4}
+\]
+using the tenth moment, for small enough \(\xi\). Thus the left side of (68) is \(O(t^{-3/4})\) in this case. All these estimates are uniform in the multiplier.
+
+Second, the PI suggested extracting fixed derivatives including the link Casimir. With fixed translations, \(f=1\) and fixed \(C_*\), every fixed positive-order derivative of the insertion at zero satisfies the conditional variance bound of §17.2 on the original range. Indeed \(S'(0)\) has fixed exponential moments in both signs by comparing it with \(S(\pm1)-S(0)\) and using the second derivative bound and (69). For each \(l\ge2\), \(|S^{(l)}(0)|\le C_l t\sum_e|\theta_e|^l\) by bounded incidence, which is bounded for fixed \(C_*\). Differentiating the exponential at zero gives polynomials in these quantities with all fixed moments bounded. The corresponding operator is the l-th derivative of \(U_a\) at zero, with the opposite insertion using the derivative of \(U_{-a}\). At fixed finite box the kernels of positive integer powers of T are smooth by the compact Wilson integral. One can thus differentiate the two insertions on separate outgoing kernels and use the same trace identity. For the nonnegative spectral sum, sandwich the differentiated operator between \(T^{m/4}\) on both sides and take the squared Hilbert–Schmidt norm. This is legitimate because a full step adjacent to each derivative is smoothing and \(m/4\ge1\). The nonzero eigenvectors are smooth, and the sandwich vanishes on the nullspace. Taking the three right-invariant unit directions on one link at speed \(1/\sqrt t\), the negative sum of their second derivatives gives the positive link Casimir divided by t. Equation (68) follows for this operator by the triangle inequality in the weighted Hilbert–Schmidt norm. Its centering is its thermal expectation.
+
+## 18. All bounded measurements on a fixed spatial patch
+
+Let \(\rho=T^m/Z_m\), and let P be any fixed finite spatial patch contained in a cube of bounded side, independently of t. Permit translation of the cube. For fixed \(d>0\) there exists \(\eta>0\), depending on the cube, such that
+\[
+ \boxed{\displaystyle
+ \sup_{\substack{\psi\in{\rm ran}\,P_d\\\|\psi\|=1}}
+   \left\|\operatorname{Tr}_{P^c}
+                  (|\psi\rangle\langle\psi|-\rho)\right\|_1
+                         \le C_{P,d}\,t^{-\eta}.}                  \tag{70}
+\]
+The statement is vacuous if the subspace is zero. The partial trace is on raw link Hilbert spaces. In particular (70) includes local operators that are neither multipliers nor translations. We give the argument because a bound on translation matrix elements without further localization need not give a trace-norm bound in a growing effective dimension.
+
+### 18.1. Interior gauges and prediction by the exterior
+
+Enlarge P to all edges incident to the interior vertices of a fixed three-dimensional grid cube, with the original patch strictly interior. The extra links can be traced out at the end. Let z denote all remaining spatial links, including the tangential links of the boundary shell. Pick a forest with one edge for each interior vertex, connecting it towards the shell, each component rooted at one shell vertex. For example, decrement the first coordinate. Use site gauges only at the interior vertices to set the forest links to identity. They leave z fixed. The change of variables from the patch to forest links and remaining transformed links \(x=(x_1,\ldots,x_k)\) preserves product Haar by conditioning on the forest. The wave functions in question are independent of the forest variables in these coordinates, since positive-eigenvalue states are gauge invariant. Thus their patch reductions have a common unit rank-one factor in these variables. Work on x, with Haar measure, and take \(k\ge1\).
+
+For each remaining link in the fixed frame, follow its tree connections to the two shell anchors. Close the path using only shell edges. The product along that shell return gives, after inversion, a template \(v_i(z)\) with
+\[
+       \Pr_\rho\left\{\max_i |x_i-v_i(z)|>L_0/\sqrt t\right\}
+                            \le C_P e^{-c_P L_0^2}.                \tag{71}
+\]
+Here \(\Pr_\rho\) denotes the thermal diagonal law on the slice. Indeed the closed path has fixed length and contracts by boundedly many plaquettes in the cube. The chord of its holonomy is bounded by their chord sum, and (4) gives (71). The same bound divided by d holds for the diagonal of any \(\psi\) in (70), since \(d|\psi\rangle\langle\psi|\preceq\rho\).
+
+Let K be the difference of the two x-reductions. Multiply the wave functions in a purification of each law by the indicator of the complementary good set in (71), without renormalizing. A thermal purification can use an extra eigenvector index with coefficient \(\sqrt{p_i}\). After tracing out z and that index, denote the resulting difference by \(K_0\). For vectors a,b of norm at most one the trace distance between their unnormalized rank-one operators is at most \(2\|a-b\|_2\), by expanding the difference. Consequently
+\[
+       \|K-K_0\|_1\le C_{P,d} e^{-c'_P L_0^2},\qquad
+ K_0(x,y)=0\quad\text{if}\quad
+               \max_i|x_i-y_i|>2L_0/\sqrt t .                     \tag{72}
+\]
+The kernel support follows since both factors must be close to the same template at the same z. This step needs no operator bound for multiplying a general kernel by a support indicator.
+
+### 18.2. A local projection and a near-diagonal test
+
+For a fixed spatial link e, with the three unit right derivatives and their squared norm summed,
+\[
+                    \sum_i p_i\|\nabla_e\varphi_i\|_2^2\le Ct .     \tag{73}
+\]
+One proof is to write the left side as the squared Hilbert–Schmidt norm of the endpoint derivative of \(T^{m/2}\), divided by \(Z_m\). Inside the integral for that half cylinder the derivative is a sum of boundedly many log-face derivatives. The square of each is at most \(C t^2 c_f\) because the imaginary part of a unit quaternion has squared length at most twice its price. Cauchy at fixed endpoints, followed by sewing to the other half, bounds the result by \(C t^2\sum_{f\sim e}E c_f=O(t)\) under (4). The same bound divided by d applies to the wave function \(\psi\), by Cauchy on its eigenvector coefficients. Variation of a remaining x coordinate at fixed tree links changes only the corresponding raw edge by isometric translations. Thus (73) applies to each residual variable in both purifications.
+
+Let \(\Delta\in(0,1)\) and project by L onto constants on product cells of mesh \(a=\Delta/\sqrt t\) in the k variables. Use the eight radial cube-face charts of the three-sphere obtained by dividing by the signed coordinate of largest magnitude. Subdivide their parameter cubes into equal boxes of side comparable to a. Up to null boundaries this gives disjoint cells, with metric and Haar density uniformly comparable to Euclidean ones, and volumes comparable to \(a^{3k}\) on products. The cell Poincaré inequality has constant \(C_P a^2\) by the one-dimensional bound on intervals, the product variance inequality and comparison of densities. Applying it before the partial trace, as for (72), gives
+\[
+                           \|K-LKL\|_1\le C_{P,d}\Delta .          \tag{74}
+\]
+
+Take \(L_0=c_0'\sqrt{\log t}\) for a fixed sufficiently small \(c_0'>0\). Uniformly in \(g=(g_i)\) with \(\max|1-g_i|\le C_P L_0/\sqrt t\), we claim
+\[
+                \int |K(xg,x)|\,dx\le C_{P,d}t^{-3/8}.            \tag{75}
+\]
+Indeed right shifts of residual x at fixed tree coordinates are raw right shifts conjugated by endpoint tree rotations, which depend only on unchanged forest variables. The speed sum satisfies \(t\sum|\theta_e|^2\le C_P L_0^2\) by the angle-chord inequality. Choose \(c_0'\) small enough for §17.3. Multiplication by any function of x of modulus at most one is also a patch multiplier. Compressing the bound in §17.3 to \(P_d\) and taking its expectation in \(\psi\) bounds the absolute integral against any such multiplier by \(C_{P,d}t^{-3/8}\). This is (75) by duality. At fixed box the original kernels here have continuous representatives, or one can take this conclusion for Haar-almost every g by disintegration.
+
+### 18.3. Summing cells
+
+Call two cells neighbors if some pair of points satisfies the support condition of (72). The number per row or column is bounded by
+\(D=C_P(1+L_0/\Delta)^{3k}\)
+by the cell diameters, lower volume and ball volumes. The matrix of \(L K_0 L\) on normalized cell indicators vanishes outside the neighboring pairs. Its trace norm is at most the sum of absolute entries there.
+
+For the contribution of \(L K L\), that sum is bounded by
+\[
+ \begin{split}
+ C_P a^{-3k}
+   \int_{\max_i|1-g_i|\le C_P L_0/\sqrt t}\int |K(xg,x)|\,dx\,dg
+                    \ \le\ C_{P,d} D\, t^{-3/8}.
+ \end{split}
+\]
+This uses the volume factors from the normalized indicators, product Haar invariance and (75). For the contribution of \(L(K_0-K)L\) use duality. A matrix of phases supported on the neighboring pairs has operator norm at most D by its absolute row and column sums. Hence the entry sum is at most \(D\|K-K_0\|_1\). From (72)–(74),
+\[
+             \|K\|_1\le C_{P,d}
+        \left(\Delta+D(t^{-3/8}+e^{-c'_P L_0^2})\right).           \tag{76}
+\]
+Choose \(\Delta=t^{-\eta}\) with
+\((3k+1)\eta<\min(3/8,c'_P(c_0')^2)\).
+This absorbs the fixed logarithmic factors, proving (70). Unitary changes inside the patch and the rank-one forest factor do not change the norm.
+
+In particular every self-adjoint contraction O of the fixed patch satisfies
+\[
+       \|P_d(O-\operatorname{Tr}(\rho O) I)P_d\|
+                        \le C_{P,d}t^{-\eta}.
+\]
+This is a statement about superpositions of individually visible labels at full coupling. A large multiplicity below d escapes it, and it supplies no uniform separation of the vacuum from a state that only differs on growing sets.
