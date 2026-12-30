@@ -224,3 +224,70 @@ Subtract these two deterministic constants. Conditional on the exterior of both 
              C(1+n)^C \left(r^{-8}\log^4 t+R^{-8}\right),
 \]
 which proves (7) by the strict exponent choice. Summing (6) in (5) proves (1), and choosing the constant in (2) to make its log bound at most \(\log(1.030)\) proves (2).
+
+## 7. Strengthening the exponent by a conditional variance estimate
+
+In fact (1)–(2) hold for every fixed
+\[
+                      0<\gamma<2/5 .                              \tag{13}
+\]
+Thus the power of t in the passing interval can be any fixed exponent below \(3/5\). This improvement changes the local half-box estimates only. Take \(\alpha<1/20,\ \rho<1,\ 8\alpha\rho>\gamma\). The PI's refinement of the PC tree paths and root-energy comparison supplies a larger cutoff range. We give the needed half-box version, then pay for fluctuations inside that cutoff.
+
+### 7.1. A common core with a bounded density ratio
+
+Use the top spatial tree leading to one corner by monotone coordinate runs. On the sides connect each spatial boundary vertex vertically to its top copy, and do the same for all remaining free vertices. Thus every vertical edge is in the tree. Any chord loop consists of a bounded number of straight runs, each of length \(O(R)\). Sorting whole perpendicular runs costs a bounded number of rectangles, each inside the box, and parallel cancellations. Each rectangle uses its faces just once. By Cauchy this improves the two bounds in §4.1 to
+\[
+                   \max |A_e|\le C R\sqrt E
+          \qquad\text{or}\qquad \max|A_e|\le C R\sqrt{E_0}.
+\]
+Use the core \(\max|A|\le B=C_K R^3\sqrt{\log t},\ E_0\le C'_K R^4\log t\). On its coordinate cutoff, the Euclidean norm of the difference of the stacked scaled face chords and the linear curls embedded as imaginary quaternions is at most \(C R^2 B^2/\sqrt t\). In particular this bounds \(|\sqrt{2E}-\sqrt{2E_0}|\). On the core,
+\[
+       |E-E_0|\le C R^{10}(\log t)^{3/2}/\sqrt t=o(1),\qquad
+           |\log\mathrm{Jac}_{\rm Haar}|\le C R^{10}\log t/t
+                                                =o(R^{-8}) .       \tag{14}
+\]
+The Haar expression excludes constant factors. A good completion still has \(E_0=O(R^4)\), by the root estimate, and its unit-coordinate neighborhood still provides the normalization floor. Outside the core the coordinate violation is paid as in §4.1. Within the coordinate cutoff an energy violation forces \(E\ge E_0/4\) for large t. This gives the same exponentially small tails under both laws. The log oscillation for restoring \(D_s\) on the core is now \(O(sR^3B/\sqrt t)=o(1)\), and the \(O(sR^3)\) cost outside is harmless. Thus for good pins the joint true conditional law and the product Gaussian have densities within fixed factors on the core. This suffices for the exceptional probabilities in §5.1. Indeed \(rB^2/\sqrt t=o(R^{-2})\). In particular (11) still holds, without yet using a sharp estimate on conditional means.
+
+### 7.2. Two different variance costs
+
+Use as Gaussian coordinates the centered curvature \(dA-H\) in its linear subspace with the ordinary Euclidean norm, so the coordinates in an orthonormal basis are independent standard Gaussians. A unit variation \(\dot F=d\dot A\) has
+\[
+             \|\dot A\|_2\le C R,\qquad
+             \|\dot A_{\rm bottom}\|_2\le C\sqrt R .               \tag{15}
+\]
+In this display the norms are Euclidean sums over the indicated edges. Indeed every varying spatial edge is determined by summing the temporal curls in its column from the fixed top, since vertical variations are zero. Apply one-dimensional Cauchy and then sum over columns.
+
+Apply the Gaussian Poincaré inequality first to \(\log D_s\) on the two boxes, viewed as a function of unrestricted Gaussian coordinates by exponentiating each scaled A. Differentiating the positive site integral bounds each bottom edge derivative in these coordinates before pulling back by (15) by \(Cs/\sqrt t\). The group exponential on imaginary quaternions has differential norm at most one. There are \(O(R^3)\) such edges. Therefore
+\[
+              \operatorname{sd}_{0}(\log D_s)
+                   \le C s R^2/\sqrt t=o(R^{-8}) .                 \tag{16}
+\]
+This is uniform in the fixed exterior. In the factor \(D_s\) the exterior spatial boundary links are in the fixed frames of §4.2. The same site invariance justifies this formula.
+
+For the single-box energy difference use a more accurate typical bound on the tree-fixed field. Outside a set of pins of arbitrarily small inverse polynomial probability, the actual conditional law has
+\[
+   \max_{f\ {\rm in\ boxes}}\sqrt{t}\,|1-U_f|
+                  \le C_F\sqrt{\log t}                             \tag{17}
+\]
+except with conditional probability \(O_F(t^{-F})\). Indeed apply (4), a union bound on the two boxes and conditional Markov with the desired doubled exponent. The density comparison of §7.1 gives the same statement for the Gaussian coordinates using their exponentiated links. On this event the sorted rectangles give \(\max |A|\le C_F R^2\sqrt{\log t}\) on the core, by shortest logarithms there. The expansion of each scaled face chord then gives \(\max |dA|\le C_F\sqrt{\log t}\). This concerns the conditional calculation on typical pins at each prescribed location.
+
+Write \(F_0=dA,\ F_1=\sqrt t(U_f-1)_f\) as vectors of quaternions. Use the smooth extension \(E=\|F_1\|_2^2/2\) on all Gaussian coordinates. On the last event
+\[
+ \|F_1-F_0\|_2\le C_F R^6\log t/\sqrt t,\qquad
+ \|\dot F_1-\dot F_0\|_2
+       \le C_F R^2\sqrt{\log t}\|\dot A\|_2/\sqrt t .
+\]
+These follow from the quadratic Taylor remainder and its first derivative on each four-edge face, with bounded edge incidence. Since \(\|F_1\|_2\le C_F R^2\sqrt{\log t}\), the gradient of \(E-E_0\) in the Gaussian coordinates has norm at most \(C_F R^6\log t/\sqrt t\), using (15). The second moments of this gradient on the exceptional set are negligible by choosing F large enough. Indeed globally \(\|F_1\|_2\le C\sqrt t R^2,\ \|\dot F_1\|_2\le CR\), while \(\|F_0\|_2\) has polynomial fourth moment by §5. Thus a second Gaussian Poincaré estimate gives
+\[
+                 \operatorname{sd}_{0}(E-E_0)
+                      \le C R^6\log t/\sqrt t=o(R^{-4}).           \tag{18}
+\]
+All Gaussian variance estimates used here follow, for example, by expansion in normalized Hermite polynomials, since the squared gradient integral weights each squared coefficient by its degree.
+
+### 7.3. Applying the estimates
+
+For clarity, if a real log tilt has oscillation at most one on the core, restrict the reference probability there and subtract the core mean of the log tilt. Exponentiation on \([-1,1]\) is Lipschitz with lower bound \(e^{-1}\). By Cauchy the change of an expectation is at most a constant times the core standard deviation of the log tilt times the core second norm of the test. The standard deviation on the core is bounded by a constant times the full Gaussian standard deviation whenever the reference on the core is dominated by a constant times that Gaussian, by testing the Gaussian mean as center. The negligible outside contributions are priced separately as in (14). This argument only uses a bounded ratio on the core, not a small uniform error at the accuracy of the final estimate.
+
+For the product of the two nonlinear references use (16) in this comparison to restore the seam. The dot-product readings and their products have polynomial in n second norms there. Indeed on the high-confidence event (17) their difference from their linear versions is \(O((1+n)^3 R^6(\log t)^{3/2}/\sqrt t)=o(R^{-4})\) for \(n\le L\). Use (14), Gaussian circulation moments and polynomial bounds on the exceptional set. This proves the product comparison needed in §6 up to \(o(R^{-8})\) times a polynomial in n.
+
+For each individual nonlinear conditional mean use (18) and the Haar term of (14) in the same comparison with the Gaussian. The same linearization estimate and the reflected mean bound (11) now give (12) with the old \(\eta\) replaced by \(o(R^{-4})\). The exceptional pins for (17) are included in the same negligible set as in §6. The two centered conditional means are multiplied only after these comparisons. This recovers (7) on the new range and proves (13).
