@@ -760,3 +760,113 @@ Put \(h_0=r^{-2}R^\sigma\). The centered quadratic conditional means cost \(O_L(
 \end{array}
 \]
 The \(o(R^{-8})\) covariance cost at fixed pins is absorbed in each row. Since \(h_0^4=O(t^{-\alpha(8\rho-4\sigma)})\), the additional exponents beyond two exceed \(\gamma,\ 1/2+3\gamma/4,\ 1+\gamma/2\), respectively. The fifth and sixth orders thus have slack even above \(\gamma=1\), and \(7/2>2+\gamma\). The same summation and winding tail as in §3 finish (40).
+
+## 14. An estimate at full coupling against the entire distant cut
+
+Take \(s=t\). We do not need the small-coupling expansion. The PI proposed applying the reflected-means argument on a fully pinned box to a radial reading. We distribute temporal holonomies evenly along columns and compare the **density** of the true plaquette logarithm after averaging its angular variable.
+
+Use the ordinary m-ring and its full spatial arrays X and Y at times zero and \(m/2\). Write
+\[
+      \mathfrak h^2(P,Q)=1-\int\sqrt{dP\,dQ}.
+\]
+Its square root \(\mathfrak h\) is a distance by the \(L^2\) triangle inequality. Fix \(0<\gamma<1\). Choose \(\alpha,\rho,\sigma\) as in §12, so \(R=\lfloor t^\alpha\rfloor\). Let W record plaquette holonomies on J prescribed spatial faces of X, each central to a four-dimensional cube of radius R, with these cubes disjoint and at least two lattice steps apart. One may also record only conjugacy classes or any measurable function of W. For any such J we obtain
+\[
+ \boxed{\displaystyle
+       \mathfrak h^2(P_{W,Y},P_W\otimes P_Y)
+                \le C_\gamma J t^{-\gamma}.}                       \tag{51}
+\]
+Y can include all links exterior to the cubes and the tangential links on their boundaries. The estimate is averaged over the true exterior. It controls a first group of \(J=o(t^\gamma)\) probe readings in an affinity decomposition. The separation condition and the factor J leave the full-slice problem open.
+
+### 14.1. A gauge for a box pinned on every side
+
+Use one such cube with temporal indices \(0,\ldots,N\), \(N=2R\), relabeling time within the cube. Pin the exterior and links lying in the boundary, including both temporal end arrays. As in PC the conditional measure weights all free edges by the contained plaquettes. We give coordinates on the event that every face has chord at most \(\eta=C_F\sqrt{L/t}\). By (4) this event has high confidence, and by conditional Markov the same holds conditionally except on pins of arbitrarily small inverse-power probability.
+
+Use the axial tree of §8.1 at the top and make vertical links on the spatial sides identity. Horizontal links on the top and sides have chord \(O(R\eta)\) by unit strips. These are fixed boundary frames. Make a separate spatial axial gauge on the bottom, temporarily ignoring the frames at its spatial boundary. Every horizontal edge in this auxiliary bottom frame has chord \(O(R\eta)\). On the spatial boundary the rotations from this frame into the already prescribed one differ by \(O(R\eta)\) on neighbors by comparing the images of each edge. The boundary graph distance is at most a constant times grid distance. On adjacent sides use paths through their intersection, and on opposite sides use the boundary diameter. A common rotation of the auxiliary frame sets the discrepancy at one site to identity. All discrepancies are now \(O(R^2\eta)=o(1)\) from identity. Extend each component of their logarithms to the whole bottom with Lipschitz constant \(C R\eta\), taking the minimum of given values plus that constant times grid distance. Exponentiating the resulting Lie vector gives the desired rotations. Thus the two endpoint frames and all spatial side frames are determined by pins, agree at their intersections and have horizontal chords \(O(R\eta)\).
+
+First put each column product \(q_x\) on its lowest edge, setting the other vertical edges to identity by interior gauges. Above the bottom, horizontal chords are \(O(R\eta)\) by vertical strips. Comparing the endpoints of each lowest temporal face gives \(|q_x-q_y|\le C R\eta\) for neighbors. The boundary columns have product one, so \(|1-q_x|\le C R^2\eta\). Set
+\[
+              \Phi(x)=\sqrt t\log q_x,\qquad
+              A_0(x,j)=\Phi(x)/N
+\]
+as the scaled vertical coordinates. Indeed the rotations \(q_x^{1-j/N}\) at heights \(1\le j\le N\), with rotation one at zero, spread the product in the convention \(U_{xy}\mapsto g_x U_{xy}g_y^{-1}\). These powers are uniformly Lipschitz near identity, so horizontal chords remain \(O(R\eta)\). In all directions \(U_e=\exp(A_e/\sqrt t)\). Thus
+\[
+           \|\Phi\|_\infty=O_L(R^2),\quad
+           \|A\|_\infty=O_L(R),\quad \|dA\|_\infty=O_L(1).         \tag{52}
+\]
+For the last assertion use the Taylor error \(O_L(R^2/\sqrt t)\). The logarithmic factor in each of the three bounds is just \(\sqrt L\).
+
+Before weighting, the column products have independent Haar law by the ordered product change of variables. Given all vertical variables, changes on the free horizontal links preserve product Haar. Thus the unused interior gauge coordinates integrate out for invariant readings. Apart from constant scalings there is one Haar Jacobian per free horizontal link and **one** per interior \(\Phi(x)\), with none for individual distributed vertical links. Principal coordinates can be used off the chart up to null sets.
+
+### 14.2. Linear variation and reflected mean
+
+The allowed variations have zero boundary edges and constant temporal edge along each column. They give the full relative curl space, since any variation with zero boundary edges can be transformed to this form by adding a gradient with potential zero on the boundary. Use partial sums of the difference between the column average and the original temporal component. The curl map on the resulting variations is injective. In fact, for a curl u, summing its temporal faces in each column gives
+\[
+       d_i\dot\Phi=-\sum_{j=0}^{N-1}u_{0i}(\cdot,j)
+\]
+by the vanishing horizontal variations at the ends. Summing from a spatial side in the first direction gives \(\|\dot\Phi\|_\infty\le\|u\|_1\) and \(\|\dot\Phi\|_1\le N\|u\|_1\). For a spatial edge its variation at any height is the partial sum of temporal curls minus that same fraction of their full sum. Together these give
+\[
+          \|\dot A\|_\infty\le 2\|u\|_1,\qquad
+          \|\dot A\|_1\le C R\|u\|_1 .                             \tag{53}
+\]
+The affine change to \(dA=H+Z\) has constant volume factor. The projection bound (34) uses odd vertex extension at both ends of all four axes, with even edge extension in the occupied coordinate. The same Fourier proof applies.
+
+Use the cutoff of §8.1 for (52), including a separate bound for \(\Phi\). Typical pins admit a simultaneous completion of energy \(O(R^4)\) and satisfying (52) by (4) as in §8.2. Thus the linear minimizer H has estimates (10) by PC §2, without temporal boundary reflection. Equations (35) and (37) hold by (53), with the seam term absent. The extra log Jacobian for \(\Phi\) costs \(O_L(R^3/t)\|u\|_1\) in the first derivative and \(O_L(R/t)\|u\|_1\|v\|_1\) in the second. Apply the signed reflected averages of §12.1, using spatial reflection in the whole unconditioned ring and then comparing both readings in this full cube. At a central spatial face f we get
+\[
+                         |H_f|\le C_F r^{-2}R^\sigma              \tag{54}
+\]
+on typical pins. The pins selecting the boundary frames are never imposed in the conditional iid step of the reflection argument.
+
+### 14.3. Separating three coordinates of the true law
+
+Let \(E_f\) evaluate the curl at f. On the linear curl space its adjoint is the projection of the unit face test in each color. Thus \(E_f E_f^*=\tau^2 I_3\), where \(1/6\le\tau^2\le1\). For the lower bound take the variation of a single incident interior edge, whose curl has squared norm six and coefficient one at f. It is an allowed curl by §14.2. Put \(B=E_f^*/\tau^2\). In particular each column of B has first norm \(O_L(1)\) by (34), and uses only its own color. Write
+\[
+      y=(dA)_f,\qquad Z=Z_\perp+B(y-H_f),\qquad E_f Z_\perp=0 .
+\]
+The two summands in Z are orthogonal. At fixed pins, for a given \(Z_\perp\) the density in y in the chart is proportional to
+\[
+       \exp\big(-|y-H_f|^2/(2\tau^2)-\mathcal R(y)\big),          \tag{55}
+\]
+where the tilt includes all the Jacobian terms of §14.1. Its dependence on \(Z_\perp\) is implicit. The affine coordinate change has constant determinant, so this disintegration requires no lower bound on the marginal density of \(Z_\perp\).
+
+Fix a large \(D_F\), and set \(a=D_F\sqrt L\). Keep those \(Z_\perp\) for which some completion satisfies (52) with the original high-confidence constants and \(|y|\le a/2\). This is a condition on \(Z_\perp\) alone. For sufficiently large \(D_F\) the discarded probability is \(O_F(t^{-F})\) under the actual conditional measure at typical pins. On a retained fiber **all** \(|y|\le 2a\) lie in the principal chart with bounds (52) allowing fixed additional logarithmic powers. Indeed changing y by \(3a\) costs \(O_L(1)\) on each of \(\Phi,A,dA\) by (34), (53) and the bound on each component of \(\dot\Phi\). In particular (37) holds on that whole ball with fixed logarithmic losses. We need no assertion about the relative mass in this ball on each individual fiber.
+
+Let \(w=\sqrt t\log U_f\) in the distributed frame. On this ball, uniformly with a first derivative in y,
+\[
+ w=y+t^{-1/2}q(y)+O_L(R^3/t),\qquad
+ |q|=O_L(R^2),\quad \|Dq\|=O_L(R),\quad
+                           \partial_{y_c}q_c=0 .                  \tag{56}
+\]
+The quadratic term in the four incident link variables is exactly the sum of cross products in §12.2, evaluated at their affine expressions in y. This proves the last identity even with the other coordinates fixed. The map has derivative within \(o(1)\) of identity. It is injective on \(|y|\le 2a\) and its image contains \(|w|\le a\), by solving \(y=w-(w(y)-y)\) as a contraction there. On the latter ball the inverse and its volume element satisfy
+\[
+ y=w-t^{-1/2}q(w)+O_L(R^3/t),\qquad
+              \log|\det(D_w y)|=O_L(R^3/t).
+\]
+The determinant bound uses \(\operatorname{Tr}Dq=0\) before bounding its square. The notation \(q(w)\) evaluates the polynomial from (56) at \(y=w\).
+
+Restrict to the retained fibers and to this inverse image of \(|w|\le a\) in \(|y|\le 2a\). The discarded probability is still \(O_F(t^{-F})\) in total, since the original high-confidence event with \(|y|\le a/2\) is retained. In particular any other preimages outside this chart restriction can be discarded without a pointwise comparison of densities.
+
+### 14.4. The radial comparison and the sum over boxes
+
+On the retained part of a fiber, relative to a constant times the centered Gaussian in w with covariance \(\tau^2 I_3\), the log density is
+\[
+    \frac{w\cdot H_f}{\tau^2}
+        -\big(\mathcal R(w)-\mathcal R(0)\big)
+        +\frac{w\cdot q(w)}{\tau^2\sqrt t}
+        +O_L\big(R^4/t+|H_f|R^2/\sqrt t\big).                     \tag{57}
+\]
+The tilt at w uses \(y=w\) in (55). Its change from the inverse correction is bounded by the first derivative in (37) times \(O_L(R^2/\sqrt t)\). All other errors follow from the Gaussian exponent and the determinant in §14.3.
+
+Average the **density** over the eight independent coordinate signs of w. The first displayed term of (57) averages to zero, as does the third since \(q_c\) is independent of \(w_c\). The sign average of \(\mathcal R(w)-\mathcal R(0)\) costs \(O_L(R^3/t)\). To see this, set each coordinate to zero in turn after averaging its two signs, bounding the error by its squared length times the supremum of its pure second derivative in (37). Mixed color derivatives are not needed. The entire log correction in (57) is \(O_L(|H_f|+R^2/\sqrt t)=o(1)\). Thus the error from expanding the exponential to first order is \(O_L(|H_f|^2+R^4/t)\). The sign-averaged density on the ball is consequently within relative error
+\[
+          O_L(r^{-4}R^{2\sigma}+R^4/t)=o(t^{-\gamma/2})             \tag{58}
+\]
+of a constant times the centered Gaussian density, by §12's strict inequalities. Normalize separately on each retained fiber. The constant cancels and the same order of relative error holds. Pushing to radius preserves it, and the common reference radial law is independent of the fiber and the pins. Mixing over fibers therefore preserves the bound with no cost for their weights.
+
+A relative error \(\delta<1/2\) costs \(O(\delta^2)\) in squared Hellinger distance by squaring the difference of square roots. Removing the radius truncation from the Gaussian costs \(O_F(t^{-F})\) by enlarging \(D_F\). Restoring the discarded part of the true measure costs at most its probability in squared distance. Use the triangle inequality for the distance before squaring. For raw plaquette holonomy, conjugation by the gauge at its interior base leaves the pins fixed. Therefore given its angle the actual law has the invariant angular distribution on that conjugacy class. Use the centered Gaussian pushed by \(w\mapsto\exp(w/\sqrt t)\) as reference. It has the same angular rule, so comparison of the radii suffices, including by data processing outside the retained ball. We conclude for this reference \(\nu_f\) that
+\[
+      E_{\rm pins}\,\mathfrak h^2(P_{U_f\mid{\rm pins}},\nu_f)
+                           \le C_\gamma t^{-\gamma}.               \tag{59}
+\]
+Here the bounded distance pays the exceptional pins. The argument compares the actual local distribution against a reference determined by the finite cube, without changing the distribution of any pins.
+
+Given the shared exterior of all the separated cubes, the interiors are independent. Each local conditional measure uses only its own boundary, so (59) holds after averaging those pins with their true marginals. By multiplication of conditional affinities and \(1-\prod(1-d_j)\le\sum d_j\) for \(0\le d_j\le1\), the joint squared distance to the product of the references times the true exterior law is at most \(C_\gamma J t^{-\gamma}\). Project to \(W,Y\), then to W alone. The triangle inequality through the common reference proves (51) with at most a factor four. No simultaneous good-pin event on exponentially many boxes is needed.
