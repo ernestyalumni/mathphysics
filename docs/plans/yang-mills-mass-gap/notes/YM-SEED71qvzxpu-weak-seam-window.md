@@ -1,4 +1,4 @@
-# YM-SEED71qvzxpu. A larger passing interval for one weakened Wilson seam
+# YM-SEED71qvzxpu. A weakened Wilson seam and local measurements at full coupling
 
 ## Result
 
@@ -10,7 +10,7 @@ Use probability Haar, unit quaternions, the ordinary SU(2) transfer \(T=M D_t M\
 \]
 Thus \(Z_j(s)\) is the ordinary periodic integral on j repeated length-m segments, each with one changed seam. At s zero the transfer has rank one. At \(s=t\) it is \(T^m\), the physical target.
 
-For fixed \(0<\gamma<1/5\) and all sufficiently large t we obtain
+For every fixed \(0<\gamma<4/3\) and all sufficiently large t we obtain
 \[
  \boxed{\displaystyle
    0\le z(s)\le C_\gamma V s^4/t^{2+\gamma}
@@ -23,6 +23,14 @@ In particular
         0\le s\le c'_\gamma\, t^{1/2+\gamma/4} V^{-1/4}.}           \tag{2}
 \]
 The same reasoning works for any fixed positive threshold with the corresponding constant. These bounds use the true Wilson return on the other \(m-1\) steps. The interval in (2) still shrinks exponentially with t, so (2) falls short of the physical seam.
+
+**Reading guide.** Sections 1–6 first prove (1)–(2) for \(\gamma<1/5\). Sections 7–8 and 11–13 improve the range in stages, with the final estimate in (40). The power of t in (2) can thus approach \(5/6\) from below. Sections 9–10 give a separate finite test on the remaining interval. They do not evaluate it at the physical parameters.
+
+**At full coupling.** Sections 14–20 concern the ordinary homogeneous return directly. Write \(\rho=T^m/\operatorname{Tr}T^m\). At fixed \(d>0\), consider every unit superposition of states whose individual eigenvalues of \(\rho\) are at least d. On a patch contained in a spatial cube of side \(\ell\) with \(\ell^6\le c\log t\), the reduced density matrix of such a superposition differs from the thermal reduction in trace norm by at most
+\[
+                 C d^{-1/2}\exp(-c'\log t/\ell^3).
+\]
+See (83) and §20.3. The proof uses the exterior information estimate (60), its connected version in §16, and the operator test (68). A short route from (68) to (83) uses §18 and the coarse block estimate in §19.4. Neither local indistinguishability nor the weakened-seam estimate bounds the total excited weight at \(s=t\).
 
 **Conjectured** paper argument. **Source-claims** are the finite transfer, scalar convolution comparison of PS, the argument of R552ch §1 and the conditional box method of PC §§1–2. We include the adaptation to the inhomogeneous seam and the free face of a half box. No all-order pressure expansion, simulation or spectral gap is used. The PI proposed the rank-one anchor, the girth-four estimate \(O(Vs^4)\) and the response along this seam. Parallel readers suggested taking arbitrarily many cyclic rejoins, a joint spatial comparison and a stronger comparison on the core of the half box.
 
@@ -1273,3 +1281,23 @@ Every pair in these neighboring cells corresponds to a translation with \(t\sum|
 The middle term includes the loss \(C^k\) from keeping the nearby coarse blocks. The last term can be bounded by \(t^{-1/4}\) by choosing \(\eta_0\) small, since \(k Q_*\le C\log t\) and \(k\log\log t=o(\log t)\). In the middle term choose the small constant of (83) after fixing \(\lambda_*\), so \(C b^3\le c_2 L_*^2/(2b^3)\). Finally \(\log(k+1)=o(Q_*)\). This gives (83).
 
 Only a lower bound d on the included thermal probabilities is needed. The norm in (83) does not count the states omitted by that cutoff. Even the largest side allowed here is \(O((\log t)^{1/6})\) lattice steps while the spatial period is \(2m\) with \(\log m\asymp t\).
+
+### 20.3. Small weights and a reference system
+
+The PI observed that the growing bound has explicit dependence on d. In fact for any unit vector \(\psi=\sum_i a_i\varphi_i\) in the nonzero spectral subspace put
+\[
+                          D_\psi=\left(\sum_i |a_i|^2/p_i\right)^{1/2}.
+\]
+When finite, this gives \(|\psi\rangle\langle\psi|\preceq D_\psi^2\rho\) by Cauchy. Thus the template deletion and the projection error cost at most \(D_\psi\) times the corresponding bounds for a thermal purification. For the translation step apply Cauchy directly to (68). The multiplier in the absolute matrix element bound is
+\[
+        \left(\sum_{i,j}\frac{|a_i|^2 |a_j|^2}{\sqrt{p_i p_j}}\right)^{1/2}
+               =\sum_i |a_i|^2/\sqrt{p_i}\le D_\psi .
+\]
+This first holds for finite sums, then by normalized truncation for finite \(D_\psi\). Thus the right side of (83) for that vector can be taken to be \(C D_\psi e^{-c' Q_*}\), and \(C_d=C/\sqrt d\) suffices on \({\rm ran}\,P_d\). For example the trace-norm error still tends to zero for \(d=\exp(-c' Q_*)\).
+
+There is also a version with an arbitrary reference system. On the subspace \({\rm ran}\,P_d\) the difference between the partial trace to P and the map sending an input A to \(\operatorname{Tr}(A)\rho_P\) has trace norm at most \(\delta=C d^{-1/2}e^{-c'Q_*}\) on every pure input, where \(\rho_P\) is the thermal reduction. By complex polarization the same difference applied to any \(|u\rangle\langle v|\) of unit vectors in this subspace has trace norm at most \(2\delta\). For a pure joint state with an arbitrary auxiliary system write its Schmidt weights as \(s_i\), summing to one. Applying the difference on the physical factor costs at most
+\[
+             2\delta\left(\sum_i\sqrt{s_i}\right)^2
+                  \le 2\delta\,{\rm rank}(P_d)\le 2\delta/d .
+\]
+By convexity this compares the joint output to the product of the actual auxiliary marginal with \(\rho_P\) for every joint state supported on the indicated subspace. This gives small error for \(d=\exp(-c'Q_*/2)\), for instance. No lower bound on the total mass or dimension of that subspace is asserted.
