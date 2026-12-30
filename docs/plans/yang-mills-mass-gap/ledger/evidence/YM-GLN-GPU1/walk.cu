@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
+#include <cstring>
 #include <utility>
 #include <vector>
 
@@ -75,6 +76,7 @@ int main(int argc, char** argv) {
     checked(cudaGetDevice(&device));
     checked(cudaGetDeviceProperties(&prop, device));
     std::fprintf(stderr, "CUDA device: %s, sm_%d%d\n", prop.name, prop.major, prop.minor);
+    if (std::strstr(prop.name, "RTX 3060") == nullptr) return 3;
 
     const double scale = 1.0/std::sqrt(5.0);
     Complex host_generators[24];
