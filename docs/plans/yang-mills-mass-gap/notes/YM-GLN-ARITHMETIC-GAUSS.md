@@ -125,8 +125,10 @@ test the interacting seam estimate.
 
 ## Numerical outcomes and independent controls
 
-The RTX 3060 ran registered GPU1 (43037c47a, source c5d66cada) and
-GPU2 (a8f046835, source f56db4340). Raw output directories are
+The RTX 3060 ran registered GPU1 (9804e55d6, source 0062a0742) and
+GPU2 (f4c503262, source c6c1f1fa1). The gathered commits preserve the
+registered files byte for byte. The archives retain the original
+execution commit identifiers. Raw output directories are
 Data/Reviews/YM-GLN-GPU1-2026-12-30 and
 Data/Reviews/YM-GLN-GPU2-2026-12-30 under the workspace data drive.
 Each contains the executable inputs or matrix archive, source and
