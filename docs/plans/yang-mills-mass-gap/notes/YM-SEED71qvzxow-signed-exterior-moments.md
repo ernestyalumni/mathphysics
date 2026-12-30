@@ -120,3 +120,28 @@ The first bound follows as in §1, using the **average** of the k single-replica
 Conditionally on SEED71qvzq (1), the multiplicative cost beyond \(2^{3r}\) in (4) is bounded at \(k=O(\sqrt t)\) and tends to one at \(k=o(\sqrt t)\) on the matched scale. Indeed that count supplies at least \(cV/t^{3/2}\) excited levels with \(u_i\ge e^{-C/\sqrt t}\). For more than two marked times a trace Hölder argument still gives a modulus bound for a signed trace. The two-cut squared density used here is essential to the probability interpretation.
 
 Neither a bound on these local moments nor relative reduction to the two uniform patterns supplies a small absolute \(1-H\). In particular the retained normalized signed integral of OT (9) at physical coupling has yet to be bounded by the proposed threshold.
+
+## 5. Testing the need for the absolute normalization
+
+There is a precise limitation to this approach even with all the signed data in (2) divided by \(\sqrt{\zeta/2}\). Here is an example on the **same raw spatial SU(2) link space** with the same site symmetry. Its time transfer is nonlocal in space. It tests an implication from spatial estimates and transfer positivity alone.
+
+Let \(\pi_*\) be the stationary slice law of an auxiliary ordinary Wilson transfer at \(8t\) on this box. Put \(\phi_*=\sqrt{d\pi_*/dx}\). On the same raw arrays choose an invariant binary function h, equal to \(+1,-1\) on two sets of \(\pi_*\)-mass one half. For example split at a median of the sum of all spatial face prices. This sum is nonconstant and real analytic on the connected product of spheres, so its level sets are Haar null. It respects site rotations, translations and lattice rotations. For \(0<b<1\) take
+\[
+      T_b(x,y)=\phi_*(x)\phi_*(y)(1+b h(x)h(y)).
+\]
+This is a strictly positive kernel, a positive semidefinite operator and invariant under separate site gauges at the two ends. Its only nonzero eigenvalues are 1 and b, on the same orthonormal pair \(\phi_*,h\phi_*\) for all b. The one-slice marginals of all periodic rings are exactly \(\pi_*\), by \(h^2=1\).
+
+Even the simultaneous spatial part of OS (1) holds at the nominal coupling t. Suppose l distinct slices have marks, with r nonrepeated spacetime faces in total, each spatial. Integrate out the other slices by taking powers of \(T_b\). The marked joint law relative to \(l\) independent \(\pi_*\) marginals is a product of l factors \(1+b^{a}h(x)h(y)\) with positive integer spacings a, divided by the ring trace, so is bounded by \(2^l\). On each independent marginal use OS (1) at \(8t\) and the concavity of the eighth root. The desired exponential moment is at most \(2^{l+3r/16}\le 2^{3r/2}\). No claim about temporal plaquettes of this auxiliary transfer is made.
+
+Write \(\xi=(\phi_*\otimes h\phi_*-h\phi_*\otimes\phi_*)/\sqrt2\).
+The two-copy odd subspace of positive spectral support is one dimensional. Consequently for every J, setting \(L_b=T_b^{m/2}\otimes T_b^{m/2}\),
+\[
+  \frac{\Pi_- L_b}{\|\Pi_- L_b\|_2}=|\xi\rangle\langle\xi|,\qquad
+  \frac{\Pi_- L_b^{1/2}S_J L_b^{1/2}}{\|\Pi_- L_b\|_2}
+      =\langle\xi,S_J\xi\rangle\,|\xi\rangle\langle\xi|.
+\]
+Here \(S_J\) commutes with the full exchange. Both the entire law \(\nu\) and **every normalized odd exchange operator** are identical for every choice of b. This includes their directions and signs. The absolute excited count at time m is \(b^m\). With \(b=e^{-5/m}\) it is below .030. With \(b=e^{-1/m^2}\) it tends to one, while the scaled first energy \(m(-\log b)\) tends to zero. Correspondingly \(K_m\) in the latter family tends to \(\log 2\). Both families have \(u_2\) bounded below.
+
+One can also use smooth positive kernels if exact equality of the ordinary one-slice marginals is relaxed. Approximate h by smooth invariant functions bounded by one, then center and normalize in \(L^2(\pi_*)\). At each m choose a common approximation with squared supremum less than \(e^{1/m^2}\), possible by convergence of the first two moments before normalization. The resulting kernels stay strictly positive and the marked law bound \(2^l\) still holds. The one-dimensional identities are unchanged for the common new pair.
+
+Thus even exact recovery of the normalized odd sector and spatial exponential bounds would leave the comparison with the even sector unpaid in this class. The examples lack Wilson electric locality and the large short-time spectral count. They do not contradict any proposed four-dimensional Wilson threshold.
