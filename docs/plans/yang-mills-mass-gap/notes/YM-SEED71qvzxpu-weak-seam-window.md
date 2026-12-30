@@ -557,3 +557,79 @@ The conditional covariance itself costs \(o(R^{-8})\) times a polynomial in n an
                  =o(C^n t^{-2-\gamma})
 \]
 whenever \(\alpha(8\rho-4\sigma)>\gamma\) and \(\gamma<1\), since \(1/2+\gamma/2>\gamma\). This supplies the missing remainder estimate for (33), and will cover §12 as well.
+
+## 12. The same-color cancellation
+
+The PI identified a further cancellation in the two directional derivatives and the loop readout, and the subtraction in §12.3 below. Combining them with §11.3 gives (1)–(2) for every fixed
+\[
+                           0<\gamma<1 .                            \tag{36}
+\]
+Choose \(0<\alpha<1/8\) with \(8\alpha>\gamma\), then take \(\rho<1\) sufficiently close to one and \(\sigma>0\) sufficiently small that
+\[
+        \alpha(8\rho-4\sigma)>\gamma,\qquad
+                   \alpha(6-2\rho+\sigma)<1/2 .
+\]
+Write \(O_L\) for a bound allowing fixed powers of \(1+L\), with \(n\le L\) and fixed confidence exponent. The powers are harmless under these strict inequalities. We retain the high-probability conditional domain and cutoff of §8.1. In particular \(R^2 L/\sqrt t=o(1)\), as required for (20).
+
+### 12.1. Harmonic terms and linear circulations
+
+As in §11.2, for each normalized reflected average use the signed weights multiplied by \(r^2\). The directional derivative in (35) is \(O_L(r^2R^2/\sqrt t)=o(1)\). The second norm of the direction is bounded, so (22) bounds every fixed even moment of its projection. On (20) the scaled plaquette vector is \(O_F(\sqrt L)\) by the face Taylor bound. Transport by the path of length \(O(r)\) changes it by at most \(C_F rR L/\sqrt t\). Including linearization, the reading error is \(O_F(R^2L/\sqrt t)=o(R^{-2})\). Thus §5.1 and §8.3 still give the bound \(C_F r^{-2}R^\sigma\) on the needed bottom harmonic components. The iid statement applies in the original field before using the good events.
+
+Now take two localized circulation tests w and w' in a single box in the **same** single color. Write \(u=\Pi w,\ v=\Pi w'\). Both projections and the axial reconstruction act independently in each color. The vertical prefix from the pinned top gives
+\[
+       \|\dot A_u\|_\infty\le\|u\|_1,\qquad
+       \|\dot A_u\|_1\le R\|u\|_1,\qquad
+       \|(\dot A_u)_{\rm bottom}\|_1\le\|u\|_1
+\]
+and similarly for v. By (34) the norms \(\|u\|_1,\|v\|_1\) are \(O_L(1)\).
+
+On the cutoff the tilt in §8.2 satisfies
+\[
+ |\partial_u\mathcal R|+|\partial_v\mathcal R|\le K_1=O_L(R^2/\sqrt t),
+ \qquad |\partial_{uv}\mathcal R|\le K_2=O_L(R^3/t).              \tag{37}
+\]
+The first estimate is (35). For the second, the expanded Wilson energy of one face has quadratic term \(|dA|^2/2\). Its cubic term is \(t^{-1/2}\) times a sum of scalar triple products of the oriented link vectors. Indeed the quadratic imaginary part of their quaternion product is a sum of cross products and the linear part is \(dA\). The real part of the chord has zero linear term. Two variations in a single color annihilate each triple product, including when pinned values occur in the remaining slot. The Hessian in local link coordinates of the remaining Taylor error is \(O_L(R^2/t)\) by the uniform fourth derivative bound after rescaling. Sum against the maximum norm of one variation and the first norm of the other, using bounded incidence. The Haar Hessian costs \(O_L(R/t)\). For the seam, differentiating the logarithm of the positive site integral gives the mean second derivative of its exponent plus the covariance of the two first derivatives. These cost \(O_L((s+s^2)/t)\) by the bottom first norms and bounded derivatives of the quaternion exponential. This proves (37).
+
+With \(Y_u=\langle u,Z\rangle\), apply the cutoff identity to \(Y_v\) in direction u and then to \(\partial_u\mathcal R\) in direction v. For any prescribed large F this yields
+\[
+ \begin{split}
+ E Y_u &= O(K_1)+O(t^{-F}),\\
+ E Y_uY_v &= \langle u,v\rangle+
+ E[\chi((\partial_u\mathcal R)(\partial_v\mathcal R)
+                      -\partial_{uv}\mathcal R)]+O(t^{-F}).
+ \end{split}                                                       \tag{38}
+\]
+All cutoff derivative terms use polynomial bounds on their support, including (37). These expectations are in the actual conditional law. The second-moment error is \(O_L(R^4/t)=o(R^{-4})\). When restoring H in the two circulations the terms linear in the harmonic part cost \(O_L(r^{-2}R^\sigma R^2/\sqrt t)=o(R^{-4})\) by the second exponent inequality. The purely harmonic product costs \(O_L(r^{-4}R^{2\sigma})\).
+
+### 12.2. The nonlinear reading
+
+In the axial frame the scaled logarithm of each loop is, on the cutoff,
+\[
+      \sqrt t\, b_i=\ell_i+t^{-1/2} q_i(A)+O_L(R^3/t),
+ \qquad
+      q_i(A)=\sum_{a<b} A_a\times A_b ,
+\]
+where a,b enumerate the signed edge occurrences of the word and \(\ell_i\) is their linear sum. This follows by multiplying the quaternion exponentials through degree two and taking the logarithm near one. Taylor bounds hold uniformly since the word length is \(O(1+n)\) and its total scaled angle before multiplication is \(O_L(R/\sqrt t)\). The logarithms can all be conjugated together without changing the dot product. We have \(|\ell_i|=O_L(1)\) by filling and \(|q_i|=O_L(R^2)\).
+
+The c component \(q_{i,c}\) involves no c component of any link vector. Hence \(\partial_u q_{i,c}=0\) when u is the projected circulation in color c of the other word. Applying the cutoff identity once,
+\[
+         E[\chi Y_u q_{i,c}]
+              =-E[\chi q_{i,c}\,\partial_u\mathcal R]+O(t^{-F}).
+\]
+After division by \(\sqrt t\) the right side costs \(O_L(R^4/t)+O(t^{-F})\). The harmonic part paired with the quadratic costs \(O_L(r^{-2}R^\sigma R^2/\sqrt t)\). The square of the quadratic correction and the higher remainder terms cost \(O_L(R^4/t)\). Thus the expectation of the nonlinear dot product has the same bound as the linear one in §12.1. Only matching colors are paired in that dot product. This proves (23) with at most fixed logarithmic losses.
+
+### 12.3. Keeping the individual seam tilts
+
+On the restricted product domain of §8.3 at fixed pins choose one allowed completion \((X_0,Y_0)\). Include \(D_s(X,Y_0)\) and \(D_s(X_0,Y)\) in the respective single-box weights of a product reference. For this comparison only, the log density correction up to a constant is
+\[
+  \log D_s(X,Y)-\log D_s(X,Y_0)-\log D_s(X_0,Y)+\log D_s(X_0,Y_0).
+\]
+All terms depending on a single side cancel. As in (24), at most \(O(R^3)C^n\) supports with multiplicities need be considered at degree n. At \(n\le L\) each of the four pairs has holonomy logs \(O_F(n^2\sqrt{L/t})\) by the pinned collar and (20). The first line of (6) now bounds the displayed correction by
+\[
+                 O_F(R^3 L^2/t^2)+O(R^3 t^{-5})=o(R^{-8}).        \tag{39}
+\]
+Normalization at most doubles the log error. As in §8.3 this controls conditional covariance, with the polynomial reading bounds already given. The means in §§12.1–2 were taken in the original conditional law, so no bound on the variation of either single-side weight is needed.
+
+The covariance of the two conditional means is \(O_L(R^{-8\rho+4\sigma})\), by subtraction of the two deterministic centered linear constants. This proves (7). Using §11.3 for the fifth-order terms and summing finishes (36).
+
+There is a shorter independent check of the Taylor step for (2) alone, suggested by the PI. Each degree-four support is an elementary square with one chord in each argument. Rotation invariance in that single vector makes the function even in it, so the degree-five **holonomy** terms vanish there. For seam degrees \(5\le n\le L\) use only the first line of (6) to pay \(O(Vs^5/t^2)\). The rest costs \(O(Vs^5t^{-5})\) by shrinking the fixed upper limit on s. These errors vanish throughout (2) since \(t^\gamma s\) tends to zero there. For the uniform estimate (1) at fixed small s, §11.3 supplies the required additional gain.
