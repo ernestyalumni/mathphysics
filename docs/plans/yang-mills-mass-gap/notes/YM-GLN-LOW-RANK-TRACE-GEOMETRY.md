@@ -131,3 +131,74 @@ order. No elliptic-curve point count identifies the excited
 multiplicities of a Wilson transfer. These files are useful as
 examples of how an exact trace dictionary records its
 representation and normalization.
+
+## A regular reconstruction patch in SU(3)
+
+Suppose a distinguished reference holonomy A has eigenvalue separation
+at least g, and another reference B has |B_12|,|B_13|>=eta in the
+labeled eigenbasis of A. Fix the residual diagonal gauge by making
+these two entries positive. Complex word traces through length nine
+then give a local stable reconstruction, with a constant independent
+of the number of remaining matrices.
+
+In more detail, the characteristic polynomial of A has coefficients
+1, -Tr A, conjugate(Tr A), -1. Evaluating a perturbed polynomial at
+the unit roots of the other one first gives nearest-root error
+O(epsilon^(1/3)), then O(epsilon/g^2) upon matching the simple
+roots and using the other two root separations. Each spectral
+projector P_i is degree two in A, with coefficient norm O(g^-2)
+and coefficient perturbation O(epsilon g^-5).
+The connector magnitudes are read from
+Tr(P_1 B P_j B*) for j=2,3. For a matrix M to reconstruct,
+Tr(P_i M) gives the diagonal. Tr(P_1 M P_j B*) and
+Tr(P_j M P_1 B) give the entries adjacent to vertex 1 after
+division by a connector. Tr(P_2 M P_3 B* P_1 B) and its swapped
+version give the remaining entries after division by both.
+The longest word uses three quadratic projectors and three
+one-letter factors. Comparing the readings before division
+costs at most C epsilon g^-9. The relative error of each
+connector or connector product costs C epsilon g^-7 eta^-2.
+Thus the orbit error is at most C epsilon g^-9 eta^-2 when the
+readings are sufficiently precise compared to eta^2 g^7.
+
+This regular-patch estimate cannot hold uniformly as g and eta
+vanish. Embed the reflected SU(2) triple near identity as an
+SU(3) block. All fixed-length complex word traces of the two
+tuples differ by O(epsilon^3) when their imaginary vectors have
+size epsilon. The first two terms use only scalar and pair
+data. The first-order tangent triples have opposite
+Tr(X_1[X_2,X_3]), so a common conjugation cannot bring their
+group matrices closer than order epsilon. This rules out a
+uniform exponent greater than one third for a fixed bank of
+complex trace words in SU(3) as well.
+
+## Four constant SU(2) angles
+
+For four equal balls of radius d in the logarithmic coordinates
+of constant SU(2) links, set mu=beta W and tau=mu d^4. With
+Lebesgue measure in those coordinates, the classical integral of
+exp[-mu sum_(i<j) (1-Re[U_i,U_j])] has the leading form
+    4 pi (pi/2)^3 mu^(-3) [log tau + O(1)]
+    times integral_{[-1,1]^3}(1+|x|^2)^(-2) dx
+as tau tends to infinity with d bounded by a sufficiently small
+constant. The Haar volume factors, if used, must follow the
+chosen probability normalization.
+
+In imaginary coordinates the pair price is exactly
+2 |v_i cross v_j|^2. Pick the longest pivot r n in one of
+four positions, and write each remaining v_i as
+r x_i n + z_i/(sqrt(mu) r) with z_i in the perpendicular plane.
+The Jacobian after integrating n is 4 pi mu^(-3) dr/r
+on that pivot cell. With u=mu r^4 the bulk Gaussian for each
+perpendicular color has matrix 2[(1+|x|^2)I-x x^T].
+The remaining quartic in z has coefficient 2/u. The ball
+restriction is x_i^2+|z_i|^2/u<=1. For u>=1 both the
+quartic error and the removed Gaussian boundary strip cost
+O(1/u) in the residual x,z integral. For u<=1 that integral
+is O(u^3) from the three restricted perpendicular disks.
+Substitute dr/r=du/(4u) and sum the four pivot cells.
+The coordinate Jacobian from logarithms to imaginary parts
+has relative change O(r^2), so its radial integral is bounded
+and leaves the leading logarithm unchanged. This concerns
+the classical angle factor. The quadratic determinant and the
+absolute physical thermal residual require additional estimates.
