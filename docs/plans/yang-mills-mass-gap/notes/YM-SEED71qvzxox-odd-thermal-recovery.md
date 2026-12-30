@@ -115,3 +115,20 @@ For an exact conditioning example use the binary invariant signs of OW §5, choo
 The normalized odd states have trace distance \(O(\epsilon^m)\) from the same projector, yet \(S_m\) tends to \(e^{-5}\) or to one. Taking \(\epsilon\) a fixed small constant instead would violate the elementary positivity test for these b's. The example is nonlocal and lacks OW (5). It illustrates loss of conditioning of the single-time reconstruction for general kernels.
 
 The earlier observation uses actual shorter Wilson powers in the **same** spatial volume. It supplies no inference from information about a smaller spatial box. All estimates here concern the operator eigenvalues of the normalized exterior state and its one-copy marginal. In particular knowing the spatial face moments of OW, the diagonal of P in a configuration basis, or the cost of representing a local tensor does not evaluate the three scalar inputs. A verified physical bound on those inputs and the separate native return and continuum hypotheses are still required.
+
+## 6. Arbitrary fixed inverse-power accuracy
+
+The PI suggested using the lower integer endpoint at the interpolation step. This removes the \(O(1/k)\) uncertainty in (5) up to an arbitrary prescribed inverse power. For every fixed \(A_0>0\) one can reach count error \(O(m^{-A_0})\) on the continuing branch with the same \(O(\log m)\) calls and scalar error tolerance
+\(\delta=m^{-4A_0-6}\). The bisection itself still uses the constant acceptance band. Set
+\(\epsilon_0=m^{-2A_0-2}\).
+
+If an integer observation \(T^j\) was accepted, use \(z=u_2^j\) from §1. The power estimate for \(u_2^m\) has error \(O(m\delta)\). Otherwise k and \(k+1\) are the consecutive bracketing indices from §3. Use the previously measured \(c(T^k)\).
+
+* If its estimate is at least \(2\epsilon_0\), then \(c(T^k)\ge\epsilon_0\) and \(c(T^k)<1/2\). Thus \(S_k\ge2\) and \(c(T^k)-a(T^k)\ge c(T^k)/2\). Use \((d-a)/(c-a)\) at this integer endpoint. The ratio error is \(O(\delta/\epsilon_0)\) since its exact value lies in \([0,1]\). Clipping and raising to \(m/k\) gives error \(O(m\delta/\epsilon_0)\).
+* Otherwise \(c(T^k)\le3\epsilon_0\), so \(S_k\ge 2/(3\epsilon_0)-2\). At the accepted interpolation let \(b'=e^b\lambda\). The ordered ratios give the exact identity
+\[
+         S(A)=\frac{S_k+b'S_{k+1}}{1+b'}\le4.
+\]
+  Hence \((1+b')^{-1}=O(\epsilon_0)\). The interpolated z differs from \(u_2^{k+1}\) by \(u_2^k(1-u_2)/(1+b')\), at most \(O(\epsilon_0)\). Its scalar recovery has error \(O(\delta)\). Clip and raise to \(m/(k+1)\) to obtain error \(O(m(\epsilon_0+\delta))\). No independent estimate of \(\lambda\) is needed.
+
+The largest of these errors is \(O(m^{-2A_0-1})\). Use scalar rounding at tolerance \(\delta\). In the count recovery of §4 replace the split \(1/\sqrt{k}\) by \(m^{-A_0}\). Below this split \(u_2^m\le 4(m^{-A_0}+O(\delta))\) on the continuing branch, so (4) gives the desired accuracy. Above it, dividing the recovered \(u_2^m\) by the measured r costs at most a factor \(m^{A_0}\) on the numerator and ratio errors as in §4. This proves the claim. The result controls the dependence on errors in the **normalized** odd data. It supplies neither a bound on the numerical cost of acquiring those data nor the two physical inequalities in the result.
