@@ -160,4 +160,85 @@ One can even preserve the early signed information estimate in SEED71qvzvl §7 a
 \]
 by disclosing the disagreement flag and then either a constant bit or the whole slice. Here \(W V p=o(1)\). Independence from the Wilson factor makes the extra mutual and conditional information additive. Both cost only \(O(1/V)\) per spatial site. Thus their short-distance asymptotics likewise cannot prevent the late contribution.
 
+## 7. The same example at every fixed positive disagreement price
+
+We now allow **any fixed \(B_0>0\)** in §6, keeping \(\sigma>0\) and the matched scale \(m e^{-\sigma t}\to b>0\). Spanning-tree comparison (6) still gives all the bulk and normalized polynomial-time estimates. To recover the physical contrast and its fixed-period derivative, a direct approximation to the entire partition function by the hard model is unnecessary. At small \(B_0\) the log of the defect partition function can be large. It will cancel between the two periods.
+
+Here is a shorter improvement when \(B_0>4\sigma\), suggested by the independent review. Let K count disagreeing bonds. Use \(Kp^K\le(\mathrm e p)^K\) on \(K>0\) in the tree sum of (6). Thus \(E K=O(Wp)\) on the matched sequence. Given the bits, the mean total price is
+\[
+                B_0 K+\frac{4\sigma q}{1+q}N_0,
+\]
+where \(N_0\) counts zero bits. Its second term is bounded since \(qW=O(1)\). Conditioning away all disagreements therefore costs \(O(Wp)\) in the derivative too. For the entropy, one root and the tree disagreement indicators encode the array. Subadditivity and concavity give at most \(\log2+(W-1)h_{\rm bin}(EK/(W-1))\) for large t, hence \(O(1)\). Below we use the full geometry to remove the restriction on \(B_0\).
+
+### 7.1. A finite gas of small components
+
+Use periods \(m,2m,2m,2m\) or \(2m,2m,2m,2m\). Join two distinct bonds if they lie on a common elementary square. This graph has bounded degree. The disagreement set has even cardinality on each square. Every connected component in this graph separately has that property, since all its bonds on a given square are joined. Call a component small if its cardinality k is less than \(m/100\).
+
+A small component lifts to a finite square-even bond set in \(\mathbb Z^4\). Indeed lift a spanning tree of the component using the adjacent squares. Its diameter is at most \(2k+2\) in coordinate distance. Any adjacency including its witnessing square is consistent with this lift because there is no nonzero period of size \(4k+6\) or smaller. For each square meeting a lifted bond, all other disagreement bonds on it belong to the same component and are at their unique nearby lifts. The finite square-even set is the boundary of a vertex set of size at most \(Ck^4\). Integrate its indicators modulo two along paths from outside a containing box. Adjacent coordinate exchanges and backtrack removal leave the sum unchanged, and the exterior of the box is connected. The resulting bit equals zero there. Its support is the desired filling. In particular \(k\ge8\), since through any filled site a line in each of the four directions must leave the finite support on both ends.
+
+Let \(\mathscr P\) consist of all nonempty, connected, square-even small bond sets. Two are incompatible if they overlap or have adjacent bonds. Every mutually compatible family has exactly two bit assignments. One is obtained by taking the symmetric difference of the projected finite fillings, the other by flipping all bits. Conversely every field with only small components is obtained this way. Let
+\[
+       G_W(p)=\sum_{\mathcal A\ {\rm compatible}}
+                     \prod_{C\in\mathcal A}p^{|C|}.
+\]
+The subscript W stands for the indicated shape. The number of connected sets of size k containing one specified bond is at most \(C_0^k\), by a walk around a spanning tree. Thus the number of size-k candidates incompatible with a given member of size l is at most \(C_0^{k+1}l\), enlarging the constant if needed.
+
+Set \(\delta=\log(1+q)\), let A be the number of sites in the symmetric difference of the fillings, and let \(E_p\) use the normalized gas. For the partition restricted to small components the exact formula is
+\[
+         Z_{\rm sm}=G_W(p) E_p F,\qquad
+              F=e^{\delta A}+e^{\delta(W-A)}.                       \tag{7}
+\]
+For a fixed combination of large and small components there are at most two bit assignments, of combined weight apart from the bonds at most \(2e^{\delta W}=O(1)\). Discard incompatibilities with and among the large components, keeping the full small gas. Since \(Z_{\rm sm}\ge G_W\),
+\[
+ \frac{Z_{\rm fin}-Z_{\rm sm}}{Z_{\rm sm}}
+       \le C\left\{\exp\left[C W\sum_{k\ge m/100}(C_0p)^k\right]-1\right\}.
+\]
+This vanishes faster than every power of \(1/m\), also after multiplying by W to control the derivative of the log ratio via the bounded total price.
+
+### 7.2. The common extensive term
+
+For any subcollection S let \(G_S\) denote its gas polynomial. For all complex \(|p|\le p_0\) with absolute \(p_0>0\) small enough, \(G_S\ne0\) and for \(C\in S\),
+\[
+           \left|\frac{G_S}{G_{S\setminus\{C\}}}-1\right|
+                    \le (2|p|)^{|C|}.                             \tag{8}
+\]
+Indeed split off occupation of C. The difference from one is \(p^{|C|}\) times the ratio after deleting all its incompatible neighbors from \(S\setminus\{C\}\) to the polynomial before those deletions. Induct on \(|S|\). Each deletion of D costs at most \(\exp[2(2|p|)^{|D|}]\) in modulus by the induction hypothesis. The counting bound makes the product at most \(2^{|C|}\) on choosing \(p_0\) small. This also closes nonvanishing, starting at the empty family.
+
+Telescoping the analytic logs in (8) from p zero gives \(|\log G_W|\le C W\) on that disk. The Taylor coefficients of \(W^{-1}\log G_W\) are identical for the two periods through degree \(\lfloor m/1000\rfloor\). To verify this introduce independent indeterminates \(z_C\) and then set \(z_C=p^{|C|}\). A log monomial with disconnected support in the incompatibility graph has coefficient zero. Set the other indeterminates to zero, so the partition factors across those components and its formal log adds. For a connected support of total degree j in p, including repetitions, its bond union is connected and has at most j bonds. Distribute its coefficient equally among the distinct sites incident to the union. After division by W it suffices by translation to sum the shares at a fixed origin. For \(j\le m/1000\) these rooted patterns lift bijectively to the same patterns of the infinite lattice on both tori. Their diameters are at most \(2j+2\), the size cutoff is inactive, and all incompatibilities and site counts are preserved. Their multivariate coefficients depend only on these incompatibilities and the powers, proving equality.
+
+Hence Cauchy's coefficient estimate gives, at \(p\le p_0/4\),
+\[
+        2\log G_{mV}-\log G_{2mV}=O(W e^{-cm}),\qquad
+   \partial_t(2\log G_{mV}-\log G_{2mV})=O_{B_0}(W e^{-cm}) .       \tag{9}
+\]
+Indeed \(\partial_t=-B_0p\partial_p\) on these terms, so the differentiated tails pay at most a linear factor in the degree.
+
+### 7.3. Small field and fixed-period derivative
+
+A signed version of the deletion argument, suggested in the parallel review, also prices the field dependence. Give bit zero spin \(+1\) and bit one spin \(-1\). The site weight for spin \(\tau\) is \((1+q/2)(1+u\tau)\) with \(u=q/(2+q)\). Expand in u and sum both overall signs. Only even sets X of sites survive. Put \(R_X\) equal to the gas with activities
+\[
+          p^{|C|}(-1)^{|X\cap F_C|}
+\]
+divided by \(G_W\), where \(F_C\) is the filling of C. This sign is exactly the product of the spins on X contributed by that filling even when fillings overlap. Therefore
+\[
+      \frac{Z_{\rm sm}}{G_W Z_{\rm hard}}
+         =\frac{\sum_{|X|\ {\rm even}}u^{|X|}R_X}
+                {\sum_{|X|\ {\rm even}}u^{|X|}} .                  \tag{10}
+\]
+Estimate (8) applies without change to either choice of signs for all complex \(|p|\le p_0\). Delete in both gases every member whose filling meets X. The remaining gases are identical. At most \(C k^4 C_0^k\) size-k fillings contain a specified site, by choosing a root bond within distance \(O(k)\) and using the connected-set count. Summing the log costs in (8) gives
+\[
+             |R_X-1|\le \exp(C|X||p|^8)-1
+\]
+on a fixed smaller disk. Since \(Wu=O(1)\), the numerator minus denominator of (10) has absolute value \(O(|p|^8)\). Indeed use \({W\choose j}u^j\le(Wu)^j/j!\) and \(e^{Cj|p|^8}-1\le Cj|p|^8 e^{Cj|p|^8}\). One more factor j leaves the bound unchanged. The denominator is at least one for real u and \(q\partial_q u\le u\). Thus the ratio minus one and its \(q\partial_q\) derivative are \(O(p^8)\) for positive p. The same bound for \(p\partial_p\) follows by Cauchy on a circle of radius \(p/2\) about p, using the complex bound with u held fixed. This controls the derivative at fixed periods since
+\(\partial_t=-B_0 p\partial_p-4\sigma q\partial_q\).
+
+Equations (7)–(10) and the large-component estimate give
+\[
+ \log Z_{\rm fin}=\log G_W + \log Z_{\rm hard}
+                     +O(p^8)+o(m^{-1})
+\]
+with the same error orders for its derivative. Subtract the extensive term by (9) at the two periods. The limiting contrast and derivative are exactly those in §5 for every fixed \(B_0>0\).
+
+A given bond belongs to a small component with probability \(O(p^8)\) under the untilted gas by summing occupation bounds \(p^k\) over its possible components. The tilt F in (7) is bounded above and below by positive constants. Including the discarded large families costs less than every inverse power of m. A spanning tree **inside a slice** and bit entropy subadditivity therefore bound the bit-slice entropy by \(\log2+C V t p^8\). The addition to each early information per spatial site in §6 is at most \(O(1/V+t p^8)\), negligible to every fixed inverse power of t. For small \(B_0\) this last argument is a per-site bound only.
+
 **GAP.** No small bound on the absolute signed response at the physical width, on the retained weighted sum of SEED71qvzxoq (11), or on the corresponding continuum spectrum follows here.
