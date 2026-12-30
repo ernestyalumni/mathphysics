@@ -142,3 +142,25 @@ At any site x with bit one, the lines in the three axial directions each reach a
 In the first case there are at most \(M C_1^b\) possible components. In the second, for fixed x, there are at most \(C_1^b\), absorbing the polynomial number of possible root positions in the distance bound into the exponential. Since \(E\ge d_* b\), one has
 \(C_1^b q^E\le 2^{-b}(C_\epsilon q)^E\)
 for \(C_\epsilon=(2C_1)^{1/d_*}\). Sum over b and over the possible x in the second case. This proves (7) without an exponent loss on \(E_x\). For example a bounded number of unit intervals in each direction can coexist with all remaining intervals of length at least \((\log m)^2\). The bounded number of all-unit blocks has positive \(E_x\), and every other term has \(E_x\gtrsim_\epsilon(\log m)^2\), so (7) tends to zero.
+
+## 8. A simultaneous price for unit interfaces
+
+In fact §7 admits the parameter-free prices
+\[
+       \bar d_i(x)=\max\{s_j s_k-(s_j+s_k)/2,\ 1/4\},\qquad
+       \bar E_x=2\sum_i\bar d_i(x).
+\]
+They preserve the full plane-tree estimate. They also obey \(\bar d_i\ge s_j s_k/4\), since \(1/s_j+1/s_k\le3/2\) unless both lengths are one. Thus for an absolute C the component sum with these prices satisfies
+\[
+             W\le C\sum_x(Cq)^{\bar E_x}+CM(Cq)^{m/2}.                \tag{8}
+\]
+Only the simultaneous witness count needs proof. The proof of (7) then applies with floor \(1/4\) and with \(m/2\) in its first case.
+
+For flags defined on sites, the two outgoing links from the base of every spatial plaquette have the same flag. Thus every mixed face has exactly two transitions. Form a graph on fine sites, representing a mixed face by an edge between its two transition sites. Any forest of such edges gives ordered fresh witnesses by traversing from roots, even if the plaquettes share nontransition sites.
+
+Contract the disjoint trees of §4, retaining a single vertex also for a one-site union. Call an incoming disagreeing i-bond a singleton if \(s_j=s_k=1\). The tree in a given receiving block already pays the whole sum of the plane prices \(s_j s_k-(s_j+s_k)/2\) there. Each singleton contributes zero to that sum.
+
+For each singleton let v be the site of its plane and put \(u=v-e_i\). Take j to be the cyclic successor of i in the order \(1,2,3,1\). On the plaquette based at u in axes i and j, the flags at u and v differ. Its transitions are v and either \(v+e_j\) or \(u+e_j\), according to the flag at \(u+e_j\). The second vertex lies outside the receiving block. Relative to that block its coarse coordinates differ on exactly \(\{j\}\) or \(\{i,j\}\), since the j-width is one and \(L_i,L_j\ge2\). These possible supports for distinct i are disjoint as families of sets. Hence if a block has r singleton inputs, its contracted vertex has at least r distinct neighbors even on two-site circles. No contraction joined different blocks.
+
+In the remaining graph of these singleton edges take a spanning tree in each component. In a component of k vertices distribute its \(k-1\) tree edges evenly as a count over vertices. A receiving vertex with r singleton inputs gets
+\((k-1)/k\ge r/(1+r)\ge r/4\), since \(r\le3\). Thus the additional forest pays at least one quarter per singleton. Lifting it and restoring the original trees still gives a forest, so all these counts apply in one ordered exposure. This proves (8). In particular the test tolerates \(o(t^{9/4})\) all-unit blocks if the sum over the other blocks tends to zero, since each all-unit block has \(\bar E_x=3/2\). The conclusion remains the two-pattern profile in §1, with its unknown H.
