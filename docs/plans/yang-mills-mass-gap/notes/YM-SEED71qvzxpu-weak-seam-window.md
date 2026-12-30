@@ -633,3 +633,130 @@ Normalization at most doubles the log error. As in §8.3 this controls condition
 The covariance of the two conditional means is \(O_L(R^{-8\rho+4\sigma})\), by subtraction of the two deterministic centered linear constants. This proves (7). Using §11.3 for the fifth-order terms and summing finishes (36).
 
 There is a shorter independent check of the Taylor step for (2) alone, suggested by the PI. Each degree-four support is an elementary square with one chord in each argument. Rotation invariance in that single vector makes the function even in it, so the degree-five **holonomy** terms vanish there. For seam degrees \(5\le n\le L\) use only the first line of (6) to pay \(O(Vs^5/t^2)\). The rest costs \(O(Vs^5t^{-5})\) by shrinking the fixed upper limit on s. These errors vanish throughout (2) since \(t^\gamma s\) tends to zero there. For the uniform estimate (1) at fixed small s, §11.3 supplies the required additional gain.
+
+## 13. A larger box and estimates along columns
+
+We can improve (36) to every fixed
+\[
+                            0<\gamma<4/3.                          \tag{40}
+\]
+This gives any fixed power below \(5/6\) on t in (2). The additional estimate concerns a column of the field along the time axis. The axial edge variables in a smaller box are partial sums along these columns. Estimating their products with a face field before taking absolute values saves a power of \(R^{1/2}\) in the first derivative. The argument uses a preliminary reflection at distance \(\sqrt R\) in a larger box. The PI also checked the two-box method with just the improvement on individual axial edges and suggested the sixth-order bookkeeping.
+
+Choose \(0<\alpha<1/6\) with \(8\alpha>\gamma\), and keep \(R=\lfloor t^\alpha\rfloor\). Choose \(\epsilon>0,\ \rho<1,\ \sigma>0\), with \(\epsilon,\sigma\) sufficiently small and \(\rho\) sufficiently close to one, so that
+\[
+ \alpha(8\rho-4\sigma)>\gamma,\qquad
+ \alpha(6+4\epsilon)<1,\qquad
+ \alpha(5+2\epsilon-2\rho+\sigma)<1/2 .                            \tag{41}
+\]
+Use \(r=\lfloor R^\rho\rfloor\) in the final smaller box. In the estimates below \(O_L\) again includes fixed logarithmic losses. Each use of high confidence means that for every prescribed F the failure probability is \(O_F(t^{-F})\), with constants depending on F. We only take unions of polynomial size around one prescribed support. The argument uses the actual law \(\mu_s\) throughout.
+
+### 13.1. Preliminary estimates in the larger frame
+
+At the same bottom centers take the two half boxes of radius and height \(32R\) with the axial trees of §8.1. Call the resulting fields \(A^+,F_0^+=dA^+,H^+\), using the superscript for the larger geometry on **both** sides. In particular (20) holds there with \(R\) replaced by \(32R\). The projected first derivative in (35) is bounded by
+\[
+           O_L(R^2/\sqrt t)\|w\|_1 .
+\]
+Consequently every face test with \(\|w\|_2=O(1)\) and \(\|w\|_1=O(R)\) has bounded fixed moments of its centered linear reading at typical pins. Indeed \(O_L(R^3/\sqrt t)=o(1)\), so (22) applies. This assertion only concerns fixed tests or tests fixed by the pins. For a prescribed polynomial collection, the unconditional bounds for their centered readings are \(O(R^\epsilon)\) with high confidence, by choosing the even moment large enough.
+
+We first obtain, uniformly over all faces inside the original smaller boxes,
+\[
+                        |H^+_{ij}(x,u)|\le C_F R^{-1+\epsilon}       \tag{42}
+\]
+with high confidence. Here one index may be time, and u denotes the depth from the seam. Use (10) in the larger geometry and the two reflected readings of §5.1, centered now at \((x,u)\) with offsets of size \(r_0=\lfloor\sqrt R\rfloor\). Always choose i spatial. For an \(i0\) plaquette the spatial reflection has exactly the same orientation reversal and one-step displacement as for \(ij\). The positive time offsets go farther into the large box and all paths avoid the changed seam. The harmonic components with a time index satisfy the same interior bounds using the odd extension in §5. All these sites and their shifted stencils stay within the central quarter. The weights multiplied by \(r_0^2\) have bounded second norm and first norm \(O(R)\). Apply the preceding moment estimate. The transport and linearization errors are \(O_L(R^2/\sqrt t)=o(R^{-1})\). The harmonic interpolation error and neighboring-plane correction are \(O(R^{-2})\) by a fixed sufficiently high order. Applying the unconditional signed-class argument, with its square-root probability loss paid in advance, gives (42).
+
+For a column of l successive faces of any fixed orientation at fixed spatial base in a smaller box, the face indicator divided by \(\sqrt l\) meets the same two test bounds. For a coordinate rectangle of area \(a\le C R^2\) the indicator divided by \(\sqrt a\) does too. Using (42) for their harmonic parts yields the simultaneous estimates
+\[
+ \begin{split}
+   \left|\sum_{\text{column}} F_0^+\right|&\le C_F\sqrt l\, R^\epsilon,\\
+   \left|\sum_{\text{rectangle}} F_0^+\right|&\le C_F\sqrt a\, R^\epsilon .
+ \end{split}                                                       \tag{43}
+\]
+Use one color at a time. The time intervals include every subinterval of every column, and the rectangles used here lie in the smaller boxes. There are polynomially many choices. The estimate for columns includes stacks of spatial faces at successive times.
+
+### 13.2. Transferring the bounds to the smaller axial tree
+
+Use \(A,F_0=dA\) for the smaller frames. On the common event (20) in both geometries, their scaled linear face curls differ from their respective scaled imaginary plaquettes by \(O_L(R^2/\sqrt t)\). Their exact imaginary plaquettes are related by a rotation at the face base. Both gauges set every vertical link to identity, so this rotation is **constant along each time column**. Thus the first bound of (43) holds for \(F_0\) with changed constants, since even the total error \(O_L(R^3/\sqrt t)\) is \(o(1)\). In particular
+\[
+          |A_e(u)-A_e(v)|\le C_F\sqrt{|u-v|}\, R^\epsilon           \tag{44}
+\]
+on copies of a spatial edge, by summing temporal curls with vertical variations zero.
+
+Consider a straight spatial segment in the smaller frame, closed to the root by the smaller tree at both ends. The product in this frame equals the ordered product on the segment, up to conjugation. To fill the loop take the rectangle up to the top, the top rectangle going to the minimal first coordinate if the segment runs in direction two or three, and in direction three also the rectangle to the minimal second coordinate on that plane. The side paths are tree paths. Empty rectangles can be omitted. This gives at most three rectangles of area \(O(R^2)\) each, or \(O(R)\) each for a single edge.
+
+For precision, one can move the segment across each rectangle by one row at a time, moving across a row by successive elementary swaps at one corner. Insert a step and its inverse as needed and cancel backtracking. Partial boundary paths consist of the remaining original part, the displaced part and the connecting steps, with length \(O(R)\) including the two tree paths and the preceding side paths. In the larger frame each swap contributes one signed conjugated plaquette with conjugator of length \(O(R)\). This gives a product of at most \(C a_*\) plaquettes, with \(a_*\) the sum of the areas, and the signed linear sum is exactly the oriented rectangle sum. The conjugating rotations differ from identity by \(O_L(R^2/\sqrt t)\) by the larger (20). Every scaled face is \(O_L(1)\). Thus the scaled chord of the segment product is bounded by
+\[
+    C_F\sqrt{a_*}\,R^\epsilon
+           +O_L\big((a_*R^2+a_*^2)/\sqrt t\big) .                   \tag{45}
+\]
+Here the first term uses (43), the linear replacement and conjugations cost the \(a_* R^2\) term, and the product remainder is bounded by expanding in the plaquette chords, whose first-norm sum is \(O_L(a_*/\sqrt t)=o(1)\). The real part of each individual chord is quadratic in its length. This proves (45) without assuming the large-frame rotations constant in space.
+
+The error in (45) is \(o(1)\) for a single edge and \(o(R)\) for a general segment. The principal angle is at most a fixed multiple of the chord. We have therefore proved in the smaller frames, with high confidence,
+\[
+ \begin{split}
+       \max |A|&\le C_F R^{1/2+\epsilon},\\
+       \sqrt t\,|1-U_{\rm segment}|&\le C_F R^{1+\epsilon},\\
+       \left|\sum_{\text{column}}F_0\right|
+                           &\le C_F\sqrt l\,R^\epsilon .
+ \end{split}                                                       \tag{46}
+\]
+Vertical segments have product one. The final reflected paths can be chosen as a bounded number of coordinate segments, so the second bound will control their transport.
+
+The statements of (46) involve only the smaller axial coordinates. We now discard the larger construction. Conditional Markov at the original smaller pins gives (46) with high conditional confidence except on a set of pins of arbitrarily small inverse-power probability. This order of conditioning is essential. We do not fix the larger exterior in the smaller-box argument. Take the cutoff of §8.1 with additional smooth factors for (46), using the three squared quantities divided by their squared bounds. There are polynomially many factors, and every needed cutoff derivative is polynomially bounded, by the column formula, the bounded differential of the group exponential and the product rule. Keep the curl cutoff in (20). The same probability argument controls every transition region.
+
+### 13.3. The first derivative along a projected direction
+
+Let \(u=\Pi w\) in the smaller box. On the new cutoff we claim
+\[
+  |\partial_u\mathcal R|
+       \le O_L(R^{1+2\epsilon}/\sqrt t)\|w\|_1.                    \tag{47}
+\]
+For a column \(f_j\) of any one component of \(F_0\) and any nearby spatial edge component \(a_j\) at fixed spatial offset and fixed time shift, (44) and (46) give, on every interval I where they are defined,
+\[
+                 \left|\sum_{j\in I} f_j a_j\right|
+                           \le O_L(R^{1+2\epsilon}).               \tag{48}
+\]
+Indeed subtract the value of a at the left endpoint. Split I into two nearly equal halves, and recenter on the right half. The cost of recentering is at most \(C|I| R^{2\epsilon}\) by (44) and the column sum on the right. At each generation the interval lengths sum to at most \(R+1\), and singletons have zero centered cost. Add back the original constant using the first and last bounds of (46). This proof includes the time shifts at a temporal face.
+
+The cubic term of the energy in §12.1 is a sum of terms \(t^{-1/2}\langle F_0,q_f(A)\rangle\) with the local cross products of that face. Differentiating \(F_0\) gives a cost \(O(R^{1+2\epsilon}\|u\|_1/\sqrt t)\). In every other term the varied spatial edge is a signed vertical prefix from the fixed top. For fixed incidence and spatial position interchange that prefix sum with the face sum in the column. Each temporal coefficient of u is then multiplied by a sum (48) over an interval, possibly shortened by the incident face at the top or bottom. A face orientation and a choice of its two edge slots specify exactly the fixed shifts used there. There are boundedly many such incidences for each u coordinate. Vertical edges are identically fixed. This proves the claimed cubic bound.
+
+The first derivative of the energy starting at degree four costs
+\(O(R^{5/2+3\epsilon}\|u\|_1/t)\)
+by the pointwise cubic bound on its gradient and the axial first norm. This is smaller by (41), as are the Haar and seam costs. Use (34) to get (47). The same-color Hessian argument of (37) now gives
+\[
+           |\partial_{uv}\mathcal R|
+                    \le O_L(R^{2+2\epsilon}/t)\|w\|_1\|w'\|_1,    \tag{49}
+\]
+using \(\max|A|^2\) from (46) for the two remaining powers and the same axial norms. Thus both the square of the local first-derivative bound and the local second-derivative bound are \(o(R^{-4})\).
+
+### 13.4. Readings in the smaller box
+
+Use the final reflected weights multiplied by \(r^2\). By (47) their first derivative costs \(O_L(r^2 R^{1+2\epsilon}/\sqrt t)=o(1)\). The scaled plaquette error and the transport error are \(O_L(R^{1+2\epsilon}/\sqrt t)=o(R^{-2})\), using (46) and the scaled face bound. Repeating the reflection argument now gives the required \(O_F(r^{-2}R^\sigma)\) estimate of H. This is a new estimate in the smaller box, separate from (42).
+
+For the local tests in (38), the term involving one harmonic component is \(O_L(r^{-2} R^\sigma R^{1+2\epsilon}/\sqrt t)=o(R^{-4})\) by (41). In §12.2 the quadratic correction is now \(O_L(R^{1+2\epsilon})\) before division by \(\sqrt t\), and the residual after that correction is \(O_L(R^{3/2+3\epsilon}/t)\). The same-color derivative of the matching quadratic component still vanishes. Thus all errors involving the quadratic correction are paid by the same harmonic bound and \(O_L(R^{2+4\epsilon}/t)=o(R^{-4})\). This proves the quadratic conditional mean bound (23) with logarithmic losses. For conditional factorization one can still use the original product restriction to (20) in the smaller box, since only (39) and the moment bounds are needed there. We have \(R^{11} L^2/t^2=o(1)\) by \(\alpha<1/6\).
+
+We also need an estimate on a scaled cubic reading C in a single endpoint. At typical pins take an invariant homogeneous cubic in the scaled logarithms of the specified rooted bottom loops, with unit coefficient bound and coefficients fixed or determined by the pins. Its actual conditional mean is
+\[
+                     E C=O_L(r^{-2} R^\sigma).                    \tag{50}
+\]
+Indeed for three localized tests the identity (22) with the product of the other two readings as test function gives
+\[
+ E Y_uY_vY_w
+   =\langle u,v\rangle E Y_w+\langle u,w\rangle E Y_v
+                 -E[\chi Y_v Y_w\,\partial_u\mathcal R]+O(t^{-F}).
+\]
+Here u,v,w are already projected. There is no same-color requirement. The means are bounded by (47) and the second moments by (22), up to logarithms. Each harmonic term has at least one factor \(O_L(r^{-2}R^\sigma)\). Passing from linear to nonlinear readings costs \(O_L(R^{1+2\epsilon}/\sqrt t)\) by (46), using the linear circulation bound by filling. This proves (50). For scaled quartics a polynomial in L suffices by the same filling bound.
+
+### 13.5. Summation
+
+Retain the mixed terms through total holonomy degree six in §3. The seventh derivatives have the same \(C^n\) bounds, and the remaining mixed terms cost \(O(C^n t^{-7/2})\) in expectation for either pairing. Independent color averaging on the two sides writes each term as a sum of products of invariant homogeneous readings. This follows by averaging each monomial separately over the two rotation groups, with the fixed tensor sizes and polynomial index counts absorbed into \(C^n\).
+
+Put \(h_0=r^{-2}R^\sigma\). The centered quadratic conditional means cost \(O_L(h_0^2)\), the cubic means \(O_L(h_0)\), and the quartic means \(O_L(1)\). In the following list the two orders of the arguments have the same bounds. Up to \(C^n\) and fixed powers of \(1+L\), (39) and these estimates give
+\[
+\begin{array}{c|c}
+ \text{bidegree}&\text{bound for the difference of paired and independent expectations}\\ \hline
+ (2,2)&t^{-2} h_0^4\\
+ (2,3)&t^{-5/2} h_0^3\\
+ (3,3),\ (2,4)&t^{-3} h_0^2 .
+\end{array}
+\]
+The \(o(R^{-8})\) covariance cost at fixed pins is absorbed in each row. Since \(h_0^4=O(t^{-\alpha(8\rho-4\sigma)})\), the additional exponents beyond two exceed \(\gamma,\ 1/2+3\gamma/4,\ 1+\gamma/2\), respectively. The fifth and sixth orders thus have slack even above \(\gamma=1\), and \(7/2>2+\gamma\). The same summation and winding tail as in §3 finish (40).
