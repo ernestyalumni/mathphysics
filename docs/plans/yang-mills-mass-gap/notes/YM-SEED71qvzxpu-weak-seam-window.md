@@ -291,3 +291,71 @@ For clarity, if a real log tilt has oscillation at most one on the core, restric
 For the product of the two nonlinear references use (16) in this comparison to restore the seam. The dot-product readings and their products have polynomial in n second norms there. Indeed on the high-confidence event (17) their difference from their linear versions is \(O((1+n)^3 R^6(\log t)^{3/2}/\sqrt t)=o(R^{-4})\) for \(n\le L\). Use (14), Gaussian circulation moments and polynomial bounds on the exceptional set. This proves the product comparison needed in §6 up to \(o(R^{-8})\) times a polynomial in n.
 
 For each individual nonlinear conditional mean use (18) and the Haar term of (14) in the same comparison with the Gaussian. The same linearization estimate and the reflected mean bound (11) now give (12) with the old \(\eta\) replaced by \(o(R^{-4})\). The exceptional pins for (17) are included in the same negligible set as in §6. The two centered conditional means are multiplied only after these comparisons. This recovers (7) on the new range and proves (13).
+
+## 8. A direct conditional integration by parts
+
+One can reach every fixed
+\[
+                          0<\gamma<1/2 .                           \tag{19}
+\]
+The power of t in (2) can thus approach \(5/8\) from below. This version dispenses with comparing the full box density to a Gaussian. We only need a few conditional moments. Use §§1–3, the free-bottom geometry and the harmonic and reflection arguments of §5 with the changes below. Choose
+\(0<\alpha<1/16,\ 0<\rho<1,\ \sigma>0\)
+so that \(\alpha(8\rho-4\sigma)>\gamma\), and retain \(R=\lfloor t^\alpha\rfloor,\ r=\lfloor R^\rho\rfloor\). Here L is still \(\lceil\log t\rceil\). The axial tree and the spatial collar comparison below were suggested by the PI.
+
+### 8.1. A typical localized domain in the actual law
+
+Use all vertical edges and the following tree at the top. Take all first-axis links, all second-axis links at the minimal first coordinate, and all third-axis links at the minimal first and second coordinates. This restricts to a connected tree on the pinned sites with the pinned tree edges. Each chord loop fills by \(O(R)\) plaquettes. Indeed a spatial edge moves to the top through a unit-width vertical strip. There a non-tree edge moves first to the minimal first coordinate through a unit-width strip, and for direction three then to the minimal second coordinate by another such strip. The sides of these strips are along tree paths. Thus on the event that all box faces have scaled chord at most \(C_F\sqrt L\),
+\[
+             \max |A|\le C'_F R\sqrt L,\qquad
+             \max |dA|\le C''_F\sqrt L .                          \tag{20}
+\]
+For the second bound the face Taylor error is \(O_F(R^2 L/\sqrt t)\). The same reasoning controls pinned chords without using any unpinned completion outside the boxes.
+
+By (4) and conditional Markov, outside a set of pins of arbitrarily small inverse-power probability (20) holds with arbitrarily high conditional polynomial confidence, using larger fixed constants if necessary. We may simultaneously require good pins in the energy sense of §4 and that all **pinned** spatial faces in a collar of width \(10L+10\) around either bottom have scaled chord at most \(C_F\sqrt L\). Only polynomially many faces are tested. A bottom face outside the spatial cube uses no free bottom links because a face that meets a free edge lies inside. We need not union over the whole lattice.
+
+Use a smooth cutoff \(\chi\in[0,1]\) for the two boxes together, a product equal to one on the coordinate and curl bounds in (20), supported on their doubles. For example use a smooth function of each squared norm divided by its bound squared. Use interior, smaller constants in the high-probability event so every derivative of the cutoff is supported outside that event. The derivative of the cutoff in each unit curl direction is polynomially bounded by (15) and the product rule. All uses of negligible errors below involve fixed powers and polynomial sizes, so the initial confidence exponent can be taken sufficiently large after those powers are fixed. There is no contribution from the log-coordinate cuts at \(\pi\sqrt t\).
+
+### 8.2. Conditional identities in curvature coordinates
+
+Use the affine space from §5 and write \(F_0=dA=H+Z\) with Z in the linear curl subspace for the two boxes. Its Lebesgue element differs from Lebesgue measure in the free chords by a constant determinant. The reference mean H is still the minimizer of the linear energy. Its norm and harmonic bounds follow from a good completion as before, now using (20) on an existing typical completion to get \(E_0=O(R^4)\) from \(E\le K R^4\). To ensure such a simultaneous completion we may include the requirement \(E\le K R^4\) in the high conditional probability event by (4) and conditional Markov.
+
+On the support of \(\chi\) the true density in Z is proportional to \(e^{-|Z|^2/2-\mathcal R}\), where \(\mathcal R\) is the sum of the two energy differences, minus the log Haar Jacobians and minus \(\log D_s\), up to constants. Uniformly there,
+\[
+                  \|\nabla_Z\mathcal R\|
+                     \le C_F R^4 L/\sqrt t=o(R^{-4}).               \tag{21}
+\]
+Indeed (15) still holds. For one box use \(F_1=\sqrt t(U_f-1)_f\) as in §7. Then
+\[
+     \|F_1-F_0\|_2\le C_F R^4L/\sqrt t,\quad
+     \|\dot F_1-\dot F_0\|_2\le C_F R^2\sqrt L/\sqrt t,\quad
+     \|F_1\|_2\le C_F R^2\sqrt L
+\]
+for a unit curl direction. The log Haar term costs \(C_F R^4\sqrt L/t\) by the small-angle derivative and (15). The last term costs \(CsR^2/\sqrt t\) by the first-derivative estimate in §7.2. None of these estimates requires \(\mathcal R\) itself to be small.
+
+For a unit direction u of the subspace write \(Y=\langle u,Z\rangle\). Conditional expectation in the true law satisfies
+\[
+ E[\chi Y^p]=(p-1)E[\chi Y^{p-2}]
+       +E[Y^{p-1}\partial_u\chi]-E[\chi Y^{p-1}\partial_u\mathcal R]
+                    \qquad (p\ge1),                               \tag{22}
+\]
+with the first term omitted at one. This follows by integration by parts with compact support. The middle term is negligible by the cutoff probability and the polynomial coordinate bounds. The last term is bounded by (21) times \(E[\chi |Y|^{p-1}]\). For each even p this gives a bounded moment by Hölder and induction, absorbing the sublinear power of the p-th moment. Removing the cutoff costs arbitrarily small inverse powers since the principal A and H are polynomially bounded. In particular every unit projection has mean \(o(R^{-4})\) and second moment \(1+o(R^{-4})\), with the same errors for mixed second moments by polarization. These estimates are uniform in the directions, including directions fixed by the pins.
+
+### 8.3. Reflected means and conditional factorization
+
+Use (22) for the linear readings of §5.1. The coefficient vector projects to length \(O_J(r^{-2})\). A sufficiently high even moment makes the error at most \(C_F r^{-2}R^\sigma\) with arbitrarily high polynomial confidence. Only one fixed large moment is needed for each chosen confidence, and we choose the cutoff probability after that moment. The nonlinear reading error on (20) is \(O_F(r R^2 L/\sqrt t)=o(R^{-2})\). The signed-class argument and neighboring-plane correction in §5.1 therefore give
+\[
+                      |H_{ij}(x,0)|\le C_F r^{-2}R^\sigma
+\]
+at the required positions, outside a set of pins with arbitrarily small inverse polynomial probability. A conditional mean of a scaled loop dot product as in (7) now differs from its deterministic centered Gaussian value by at most
+\[
+                C_F(1+n)^C (r^{-4}R^{2\sigma}+R^{-4}).             \tag{23}
+\]
+This follows by (22) for linear circulations, the reflected estimate and the loop linearization error \(O_F((1+n)^3 R^3 L^{3/2}/\sqrt t)\). The same moment estimates bound conditional absolute first moments by a polynomial in n.
+
+For the product we need a separate small dependence estimate. Restrict both boxes to the doubled bounds in (20), a product event at fixed pins, of high conditional probability. On this set the log oscillation of \(D_s\) is
+\[
+                    O_F(R^3 L/t)+O(R^3 t^{-5})=o(R^{-8}).         \tag{24}
+\]
+Indeed in §3 only supports touching a changed edge need be summed, at most \(C^n O(R^3)\) at degree n by rooting at such an edge. For \(n\le L\) each local support loop fills in the bottom and its collar. In-box face chords are \(O_F(\sqrt L/\sqrt t)\) by (20) and the face Taylor bound. All other filling faces are pinned and have the same bound. Thus the log coefficient changes by at most \(C_F C^n L/t\) when varying one argument. This uses the vanishing of its first derivatives at the identity in tree coordinates with the other argument fixed, and the \(O(n^2)\) filling bound on each chord. Apply it to the two arguments in turn. Take the upper limit on s small enough for the remaining sum at \(n>L\). This proves (24).
+
+On the restricted product domain, the actual conditional density relative to the product law obtained by omitting the seam and normalizing each box is within \(\exp(\pm o(R^{-8}))\). Hence the conditional covariance of the two readings is \(o(R^{-8})\) times a polynomial in n. For this assertion, transfer each absolute first moment to the product law with the bounded density ratio, use factorization for the absolute product, and then compare both the product mean and the two individual means. Removing the restriction in the actual law is negligible by the cutoff probabilities. Finally the covariance of the two conditional means is bounded by the square of (23) up to the same negligible errors, since the subtracted Gaussian values are deterministic. This proves (7) by the exponent choices, hence (1)–(2) on the range (19).
