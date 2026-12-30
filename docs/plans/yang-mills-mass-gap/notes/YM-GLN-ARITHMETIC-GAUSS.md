@@ -22,7 +22,13 @@ not a use of the new reciprocity claim.
 Use probability Haar and fundamental Wilson weight at coupling beta.
 Let Q be the raw positive semidefinite trace-class spatial transfer,
 commuting with each site gauge group, and let P_x be its Haar gauge
-projection at site x. The physical transfer extended by zero is
+projection at site x. For the standard transfer, view the whole spatial
+slice in real Frobenius coordinates X. Up to a common scalar the electric
+kernel is exp[(beta/N) X dot Y] in SU(N). Its tensor-power feature map
+has uniformly bounded squared norm on the compact slice and yields a
+Hilbert–Schmidt feature operator. Including positive magnetic half weights
+then gives trace-class Q with strictly positive entries at beta>=0.
+The physical transfer extended by zero is
 T=Q product_x P_x. Assume spatial periods are at least two, so a
 single seam gauge coordinate does not meet both ends of a self-link.
 
@@ -55,19 +61,21 @@ operator multiplication give
                   <= product_x ((1-gamma) P_x+gamma I).
 Expanding the upper product marks a set S of omitted projectors.
 The trace with these projectors omitted is the ordinary temporal
-seam integral with u_x=1 at x in S. At fixed other fields and seam
+seam integral with u_x=1 at x in S. For a link (x,y), its seam
+term uses Re Tr(X_last u_y X_first^(-1) u_x^(-1)).
+Gauge invariance recombines the magnetic half weights, also for h=1. At fixed other fields and seam
 variables, u_x has a linear-exponential quaternion density whose
 field norm is at most 6 beta. At its maximum, integration over a
 three-dimensional ball of radius (1+beta)^(-1/2) bounds its
-normalized density above by C(1+beta)^(3/2). Marginalization and
-successive conditioning preserve the upper bound, including at
-the identity by continuity. The marked trace ratio is consequently
+normalized density above by C(1+beta)^(3/2). At every frozen value of the other variables, the weight at identity
+is bounded by this constant times the integral over u_x. Iterate
+this inequality by Fubini for the successive identity pins. The marked trace ratio is consequently
 at most [C(1+beta)^(3/2)]^|S|. Summing the product gives
     1 <= Tr(T_k^h)/Tr(T^h)
       <= exp[C V (1+beta)^(3/2) r^(2kh)].
 The estimate concerns h fixed while the gauge projection is
-compared. At physical h on the specified exponentially large
-regulator widths, k=1 makes this error exponentially small.
+compared. When log V+log(1+beta)=o(h), k=1 makes this error exponentially
+small in h. This includes the specified physical regulator widths.
 All multiplicities are included. No relative error for an
 individual nearly empty symmetry sector is asserted.
 
@@ -95,8 +103,10 @@ On v orthogonal to full SU(N) invariants, the Haar average of
 the left side equals 2||v||^2. Hence the positive finite average
 has centered norm at most 1-Delta_N, where
     Delta_N=(1-r^2)/(4 K J).
-This gives an explicit construction for N=3 as well as other
-fixed N. In the seam proof replace the quaternion density bound
+Use L_N^k instead of M_x^(2k), since L_N is already positive
+semidefinite. The factor gamma is now (1-Delta_N)^(kh).
+This gives an explicit construction for N=3, with certified
+Delta_3=1/135, as well as other fixed N. In the seam proof replace the quaternion density bound
 by C_N(1+beta)^((N^2-1)/2). The exponent follows by integrating a
 small Haar ball near the maximum with the local second derivative
 bounded by C_N beta. This extension uses rank-one arithmetic and
@@ -112,3 +122,74 @@ and an analytic factorial tail. That example exercises the local
 arithmetic contraction and symmetry bookkeeping. It has self-links
 and zero spatial magnetic coupling, so it does not numerically
 test the interacting seam estimate.
+
+## Numerical outcomes and independent controls
+
+The RTX 3060 ran registered GPU1 (43037c47a, source c5d66cada) and
+GPU2 (a8f046835, source f56db4340). Raw output directories are
+Data/Reviews/YM-GLN-GPU1-2026-12-30 and
+Data/Reviews/YM-GLN-GPU2-2026-12-30 under the workspace data drive.
+Each contains the executable inputs or matrix archive, source and
+output hashes, CUDA identity, and reductions. Check source code
+under ledger/evidence/YM-GLN-GPU1 and YM-GLN-GPU2.
+
+GPU1 gave maximum centered norm 0.7434390766890563 through degree
+128, below the theorem's 0.7453559924999299. The normalized
+integer-word character comparisons through degree 48 differed by
+at most 5.56e-16. Removing the central signs failed in degree
+one. The all-sector one-site electric trace test rejected a
+missing sector. At beta=2.3898 and h=6, one squared walk per
+transfer had relative non-invariant trace 4.5517688300141e-7.
+A Kimi K3.1 reducer used integer Laurent-weight convolution in
+place of Clebsch–Gordan loops, and a direct Bessel series in
+place of SciPy's special function. With the exact Haar
+projector provided as its Haar argument, all sectors agreed
+and the displayed relative trace agreed within 1.70e-21.
+The review caught a false factorization of simultaneous gauge
+actions across loops and a raw versus Haar input mix-up. The
+review outputs preserve the original code and the explicit
+Haar input adapter.
+
+GPU2 evaluated the 24-link periodic spatial 2^3 electric cube
+at beta=2.3898 through spin cap six, with eight center twists
+and h=4,6,8,12. This is noncollapsed but has zero magnetic
+coupling. At h=4 its Haar and arithmetic traces were
+1.043588263774351 and 1.0435921975741882, an excess
+3.9337998369e-6. At h=6 the excess was 6.3606635237e-10.
+Both methods kept the archived opposite purity decisions between
+h=4 and h=6. At h=12 the difference was below the FP64 scale.
+The analytically bounded omitted-spin excess at h=4 is
+1.640e-10 before floating-point effects in retained data.
+The exact references for the Haar branch are the archived
+R428c C2 intervals. All registered numerical checks passed.
+
+Kimi K3.1 independently contracted the h=4 cube by summing out
+the four odd vertices before the four even vertices. Its
+original axis index at corner 001 exchanged x and y. That
+mutation differed by 1.377335e-4 across twisted cases. After the
+explicit index correction, all sixteen Haar and arithmetic
+twists agreed with CUDA within 2.23e-16. This comparison used
+the same vertex and edge inputs and a different contraction.
+The FP64 trace controls are not directed full Wilson estimates.
+The interacting theorem above is a paper argument and has
+separate scope from these electric controls.
+
+Nearby published work uses finite gauge rotations for real-time
+gauge-drift suppression, or Euler-grid Haar symmetrization for
+dynamical decoupling. The comparison here concerns a relative
+Euclidean thermal trace of the unchanged pure Wilson action.
+The targeted source audit found no matching seam estimate.
+[Gauge-drift control](https://arxiv.org/abs/2005.12688),
+[dynamical decoupling](https://arxiv.org/abs/2012.08620).
+
+The arithmetic average is finite in one step, but its generators
+must not be replaced by an average over a fixed finite subgroup.
+For a finite subgroup, the invariant multiplicity of sufficiently
+high even symmetric powers grows. Central subgroup elements
+each contribute the full dimension in even degrees while each
+noncentral character is bounded by its fixed reciprocal sine.
+The p=5 result instead gives a uniform contraction on all
+nontrivial degrees. For k=1 its squared lifted measure has 62
+rational unit-quaternion atoms. The six inverse pairs give
+identity and the thirty reduced two-letter products give the
+other rotations, with both signs included.
