@@ -114,3 +114,9 @@ One can also keep the parity constraint suggested by the PI. Let \(\gamma_i\) be
     \le 2\left[e^{W_0}(1+e^{W_*}W_*^2/2)-1\right],
 \]
 where the sum is over the eight characters. This follows by expanding in ordered tuples with factorial denominators. Each admissible set of distinct components appears with full weight. A single nonzero parity cannot occur alone.
+
+## 6. Removing within-axis comparability
+
+In fact (5) needs only lower bounds \(l_i\), as follows from retaining the local crude packing price in §4. Give a disagreeing i-bond with actual transverse lengths \(s_j,s_k\) weight exponent \((1-\epsilon)a_i+\epsilon c s_j s_k\). This is allowed by exactly the same maximum of the two witness counts. For the full active set keep the lower bounds \(d_i\) unchanged. For each reduced bond in a proper active subset, choose a missing j. Over its repetitions in j alone the transverse area sums to
+\((\sum s_j)s_k=2m s_k\ge2m\).
+Thus reduced size b costs at most \(q^{2\epsilon c m b}\) in each such subset even when the intervals within an axis have arbitrarily different lengths. Summing the connected counts as before proves the same conclusion. This improvement uses periodic repetition of the entire component, including its indicator on every translated bond.
