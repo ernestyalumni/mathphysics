@@ -128,3 +128,31 @@ The bounded local logs of \(\Theta,p_1\), together with the result for a, give t
 ## 5. Scale of the remaining question
 
 Since \(W=mV\), the error permitted in the logarithmic response in (1) still exceeds a constant by an exponential factor in the physical regime. Even a putative \(O(1)\) contribution to \(\log S_m\) from a single low level could matter to the threshold while being invisible in the density estimates. To use signed response for the absolute test one needs a reference value and much tighter control of its integrated change, or an independent estimate of the actual low spectrum.
+
+## 6. A version with fewer pressure inputs
+
+For **each fixed \(0<N<14/13\)** the same assertions, including the disks and the field estimates, use just the pressure comparison of OL §§3–5 in place of OO and its higher-order chart inputs. Keep PS and its dependencies. Choose \(0<\delta<1/26\) with \(N<1+2\delta\). At each t the OL width is \(A(t)=4\lceil t^\delta/4\rceil\). Equations (8)–(9) there and the time secant in §5 there give both values in (2) with error \(O_\delta(L/R^{4\delta})\) and with
+\[
+        P(t)=-3\log\mathcal V+\tfrac92\log(2\pi/t)
+                        -3\langle\omega\rangle
+\]
+in OL notation. This function is independent of the rounded width. Thus (3) uses \(h=R^{1-2\delta}\sqrt L\) and gives error \(O_\delta(R^{-1-2\delta}\sqrt L)\). For the complex disk take any fixed exponent strictly between N and \(1+2\delta\). The product of this real slope error and W times the radius tends to zero, as required in §3. The fixed shrinkages of §4 still leave radius at least \(R^N/W\). This verifies the smaller range separately from the arbitrary-order argument.
+
+## 7. A sharper vertical complex estimate
+
+The PI supplied the following refinement of (5). For \(s\ge1,\ |y|\le1/s\) the last penalty in (5) can be taken to be \(C W y^2/s^2\). In fact
+\[
+  d_n(z)=b_n z^{n-1}\int_0^2 e^{-z u}[u(2-u)]^{n-1/2}du
+\]
+with \(b_n>0\) independent of z. Substitute \(u=1+x\) and expand the exponential. The even moments are beta integrals with consecutive ratio \((j+1/2)/(j+n+1)\) at powers \(2j,2j+2\), giving the PS series after matching the leading coefficient. Under the probability on u at real s in this integral, take an independent copy \(u'\). The squared modulus of its characteristic function is \(E\cos(y(u-u'))\). The bound \(\cos x\le1-x^2/2+x^4/24\), bounded support and \(\log x\le x-1\) give
+\[
+ \log |d_n(s+\mathrm i y)/d_n(s)|
+   \le \tfrac12 y^2((n-1)/s^2-\operatorname{Var}u)+C y^4
+   =-\tfrac12 y^2(\log d_n)''(s)+C y^4
+   \le e_n(s)y^2/s^2+C y^4 .
+\]
+If \(y^2/s^2\le1/2\), take \(v=s(1+2y^2/s^2)\) in PS (4), so \(1-s/v\ge y^2/s^2\). Thus
+\[
+             |d_n(s+\mathrm i y)|\le d_n(v)\exp(C y^2/s^2)
+\]
+using \(y^4\le y^2/s^2\). Repeat the factorization in §3 with this v and apply (4). For \(y^2/s^2>1/2\) in the stated strip, s is bounded and (5) suffices. This improves the vertical penalty without modifying the real pressure input.
