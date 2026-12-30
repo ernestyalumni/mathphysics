@@ -120,3 +120,25 @@ where the sum is over the eight characters. This follows by expanding in ordered
 In fact (5) needs only lower bounds \(l_i\), as follows from retaining the local crude packing price in §4. Give a disagreeing i-bond with actual transverse lengths \(s_j,s_k\) weight exponent \((1-\epsilon)a_i+\epsilon c s_j s_k\). This is allowed by exactly the same maximum of the two witness counts. For the full active set keep the lower bounds \(d_i\) unchanged. For each reduced bond in a proper active subset, choose a missing j. Over its repetitions in j alone the transverse area sums to
 \((\sum s_j)s_k=2m s_k\ge2m\).
 Thus reduced size b costs at most \(q^{2\epsilon c m b}\) in each such subset even when the intervals within an axis have arbitrarily different lengths. Summing the connected counts as before proves the same conclusion. This improvement uses periodic repetition of the entire component, including its indicator on every translated bond.
+
+## 7. A local area criterion for rare thin blocks
+
+In (5) taking minima can charge every block for a few thin intervals. The following refinement of the PI's local inside-block test avoids both minimum side and minimum coarse period conditions, apart from \(L_i\ge2\). Use actual lengths \(s_i(x_i)\) and fix \(0<\epsilon<1\). At a coarse site x define
+\[
+ d_i(x)=(1-\epsilon)[s_j s_k-(s_j+s_k)/2]+\epsilon c s_j s_k,\qquad
+ E_x=2\sum_i d_i(x).
+\]
+The price \(d_i(x)\) does not depend on \(x_i\), so is the same at both ends of an i-bond. The local tree and packing arguments give this full weight, with a uniform floor \(d_*=\epsilon c>0\). For an absolute constant in q and a constant \(C_\epsilon\) depending on the fixed packing choice, the component sum satisfies
+\[
+      W\le C\sum_x (C_\epsilon q)^{E_x}
+                         + C M(C_\epsilon q)^{2\epsilon c m}.         \tag{7}
+\]
+Here W uses the local prices. The first sum tending to zero suffices for absolute degeneracy even in highly inhomogeneous subdivisions.
+
+To prove (7), fix one connected component with b bonds and energy E, the sum of its local prices. If for some i every i-level contains a marked transverse bond of this component, those bonds contribute at least \(\epsilon c \sum s_i=2\epsilon c m\). Otherwise choose one plane perpendicular to each axis on which no transverse bonds of the component are marked. Its indicator is a closed binary cochain by §5. Every line parity vanishes by testing a line in one of the other clean planes. Hence this cochain is a difference of vertex bits. Indeed integrate along paths from a root, using plaquette parity for adjacent coordinate swaps, cancellation of inverse steps and zero periods for the winding steps. The three planes have constant bits and intersect. Choose their common bit zero.
+
+At any site x with bit one, the lines in the three axial directions each reach a zero. Both exits on each line give distinct bonds even on a two-site circle. Thus \(E\ge E_x\). Furthermore some marked bond has base within distance \(b+1\) of x. Follow the positive first direction until reaching zero. At each preceding one-site along that run, the line in the second direction reaches the second clean plane, forcing a transverse marked bond on that first-coordinate level. The levels are distinct, so the run has length at most b.
+
+In the first case there are at most \(M C_1^b\) possible components. In the second, for fixed x, there are at most \(C_1^b\), absorbing the polynomial number of possible root positions in the distance bound into the exponential. Since \(E\ge d_* b\), one has
+\(C_1^b q^E\le 2^{-b}(C_\epsilon q)^E\)
+for \(C_\epsilon=(2C_1)^{1/d_*}\). Sum over b and over the possible x in the second case. This proves (7) without an exponent loss on \(E_x\). For example a bounded number of unit intervals in each direction can coexist with all remaining intervals of length at least \((\log m)^2\). The bounded number of all-unit blocks has positive \(E_x\), and every other term has \(E_x\gtrsim_\epsilon(\log m)^2\), so (7) tends to zero.
