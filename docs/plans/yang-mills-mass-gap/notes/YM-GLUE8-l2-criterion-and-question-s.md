@@ -154,7 +154,10 @@ A set N of sites is active in one copy with probability at most sum over N' in N
 
 ## 3. Question S with theta > 0 in every dimension: decay to a floor of order z, and what stands in the way
 
-**Result of this section.** Question S is not settled for theta > 0 in space dimension d >= 1. Proved: correlations decay exponentially down to a floor of order z (Proposition 3.1), from (G) and the bound (D) for single blocks. Shown by an example: the conditional probability that a redraw at good pins produces bad pins is not controlled by (G) and (D); it can equal theta/(2D) however small z is (3.2).
+> **Superseded on December 25, 2026.** Question S is answered yes for every theta < 1 in every dimension in YM-GLUE8s (`notes/YM-GLUE8s-static-domination-suffices.md`, Theorem 1; paper proof, accepted by an audit of another model family, YM-K31H). The proof is not a uniform conditional bound, in agreement with 3.2 below: places where bad pins are likely are tested, and a fixed fraction of the tests must find bad pins.
+> This section is kept as written on December 24: Proposition 3.1 and the example of 3.2 remain valid, and 3.3 explains why the earlier proof for a frozen bad set does not extend. The expectation of 3.4 turned out right, with constants far worse than the count there suggests.
+
+**Result of this section (state of December 24).** Question S is not settled for theta > 0 in space dimension d >= 1. Proved: correlations decay exponentially down to a floor of order z (Proposition 3.1), from (G) and the bound (D) for single blocks. Shown by an example: the conditional probability that a redraw at good pins produces bad pins is not controlled by (G) and (D); it can equal theta/(2D) however small z is (3.2).
 So a proof cannot go through a uniform conditional bound, and the static argument for a frozen bad set (YM-GLUE8q, Theorem 4) does not extend as it stands (3.3). I expect a positive answer for z below some z_0(theta) (3.4, heuristic).
 
 ### 3.1 A floor
@@ -221,11 +224,13 @@ C a count of paths. The Ising calibration of the earlier resume note (z_0(theta)
 | unconditional (D) | theta = 0 | proved: YM-GLUE5d; section 2 |
 | unconditional (D) | small row diameter, or small sup-norm interaction | proved: YM-GLUE5d; section 2.4 |
 | unconditional (D), chains | theta < 1 | proved: YM-GLUE5e |
-| unconditional (D), d >= 1 | theta < 1 | **open**; floor of order z (Proposition 3.1) |
+| unconditional (D), d >= 1 | theta < 1 | open on December 24; **proved since: YM-GLUE8s, Theorem 1**, for z below a very small z_0(theta) |
 
 *Labels.* Proposition 3.1: **conjectured** (complete paper proof, unreviewed). The example of 3.2: computed by hand; that it satisfies (D) for sets and has a gap is asserted, not written. 3.3: a reasoned negative remark on one method, no theorem. 3.4: heuristic.
 
 ## Resume here
+
+*Update, December 30.* Question S is settled in YM-GLUE8s; nothing in this note needs to be done for it. The frozen case (L3) is Theorem 4 there, without the multiscale step of YM-GLUE8q. The changes C8 and C9 asked in YM-GLUE8r are made in this note (C8: steps 1 to 5 of Theorem 2.2; C9: section 2.3).
 
 *Update, December 24, evening.* Section 3 is written: Question S for theta > 0 stays open; Proposition 3.1 (floor of order z), the example of 3.2 and the table of 3.4 say where it stands. The lemma (L3) of YM-GLUE16 is in a note of its own, YM-GLUE8q (frozen bad set: Theorems 1 and 4 there). To do next for Question S: either prove the estimate of 3.2 in mean (P(bad pins and a differing pin) small against P(a differing pin)) by a method that is not a uniform conditional bound, or find a law with (G), (D) and no gap; the example of 3.2 is the first test for any proposed proof.
 
