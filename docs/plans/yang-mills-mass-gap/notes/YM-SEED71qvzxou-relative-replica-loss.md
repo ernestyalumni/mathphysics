@@ -120,3 +120,34 @@ On \([x_0,0]\) the OT differences between full and restricted integrals cost \(e
 For each **fixed** integer k, a specified face satisfies \(E_\nu B_f^k\le C_k\). Indeed \(B_f^k\le M^k\), and (4) for \(B_f^k\) holds with a constant depending on k by the same exponential comparison. Apply the secant argument to the empirical average of these k-th powers. Its exceptional probability under \(\nu\) is at most \(2\zeta^{-1}e^{-N/M^k}\) at a sufficiently large fixed threshold. This pays the upper bound \(M^k\) since \(tm=o(N/M^k)\). Spatial translation and axis permutation invariance of the signed squared kernel give the same expectation at each face. Hölder now yields a constant depending on k for any specified set of k faces. This does not give an absolute base raised to k uniformly over growing k. The placement average in §4 supplies that different estimate.
 
 The weighted calculation (3) also holds for the ordered fresh-transition family in §1. Under a rotation at a corner without a transition, the two consecutive first-replica rotations cancel or neither is used. The numerator prices and signed density remain invariant, and each denominator rotation at the new transition occurs exactly once there. Integrating in reverse order gives the same Haar factors. In particular a matching admits \(k-f\) witnesses in the odd estimate, still multiplied by the marked-price correction in (1). The fixed-k argument above does not remove that correction uniformly in k.
+
+## 7. Uniform estimates for growing prescribed sets
+
+The PI review suggested scaling the tilt with the number of witnesses. One can instead cap the product of all tilts together and use disjoint translated copies. This gives an estimate at the original scale down to a floor that is exponentially small in t. With \(h_*=\log(2/\zeta),\ V=(2m)^3\), for **every prescribed** ordered family of r fresh transitions as in §1,
+\[
+ \frac{\|\Pi_- A_J\|_2}{\|L\|_2}
+    \le C\sqrt{\zeta}\left[(C_4 t^{-3/2})^r
+                               +r\sqrt{h_*/V}\right].                \tag{8}
+\]
+In particular for every fixed \(\delta>0\) the second term is absorbed by the first uniformly through
+\(r\le(2/3-\delta)\log m/\log t\), by §3. For all r the second term can be replaced by \(C(1+\log m/\log t)\sqrt{h_*/V}\), by applying the bound to the first \(\lceil 2\log m/\log t\rceil\) witnesses whenever r exceeds that number. The first term at this cutoff is \(m^{-3+o(1)}\). The resulting floor is at most \(m^{-1+o(1)}\). This is a statement about one pattern at a time. Do not multiply the floor by all the choices when proving (6).
+
+To prove (8), put
+\[
+ Y_R=\min\!\left(M,\ 8^{-r}
+       \exp\left[\tfrac t2 \sum_{f\in R}
+                         (c_f(X_1)+c_f(Y_1))\right]\right).
+\]
+Choose s disjoint translates of the face set R in the sense of **distinct faces**, not necessarily disjoint vertices. A greedy packing gives \(s\ge V/r^2\) since an already used translate conflicts with at most \(r^2\) translation labels, by matching a pair of faces of equal orientation. Write \(Y_i\) for the s translated quantities. Under either ordinary reference law in §4 the expectation of a product over any subcollection is at most one. This uses OS (1) on twice as many distinct faces as the total spatial count, split between the two replicas when necessary. The factor 8 per spatial face pays both endpoints.
+
+Take \(M=s/h_*>0\). As in §4 the secant bound gives
+\[
+  E_\nu \exp\big(M^{-1}\textstyle\sum_i Y_i\big)
+           \le \exp\big(h_*+(e-1)s/M\big).
+\]
+The signed squared law is invariant under common spatial translations. Jensen therefore gives \(E_\nu Y_R\le Mh_*/s+e-1=e\). In (3) replace the product ratio by \(Y_R/(Y_R\circ\tau)\), which is legitimate for any positive weight. The reciprocal of the minimum is bounded by the sum of the two reciprocals. Average the exponential reciprocal over the transition gauges in reverse order. It gives \(8^r J_0(t/2)^{2r}\), while the constant term is \(M^{-1}\). Thus
+\[
+        \|\Pi_-A_J\|_2^2/\|L\|_2^2
+                \le (\zeta e/2)\big[8^r J_0(t/2)^{2r}+h_*/s\big].
+\]
+This proves (8). In particular the cap does not introduce a factor exponential in r in front of the exceptional term.
