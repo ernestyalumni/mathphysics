@@ -1152,3 +1152,76 @@ In particular every self-adjoint contraction O of the fixed patch satisfies
                         \le C_{P,d}t^{-\eta}.
 \]
 This is a statement about superpositions of individually visible labels at full coupling. A large multiplicity below d escapes it, and it supplies no uniform separation of the vacuum from a state that only differs on growing sets.
+
+## 19. An increasing side length for arbitrary local operators
+
+Here is one quantitative growing-patch version of (70). There are absolute \(c,c'>0\) such that for an integer \(\ell\ge2\) satisfying
+\[
+                  \ell^6\log(2\ell)\le c\log t,                   \tag{77}
+\]
+the right side of (70) can be taken to be
+\[
+         C_d\exp\!\left(-\frac{c'\log t}{\ell^3\log(2\ell)}\right) \tag{78}
+\]
+for every patch contained in a spatial cube of side \(\ell\). Use fixed d. Constants here permit the fixed parameters of the return and of (60) at exponent one. The proof uses a tree at several scales and bounds a circulation variance by the length of its boundary. In particular it does not estimate the volume of a high-dimensional ball by a constant independent of its dimension.
+
+### 19.1. A tree and a list of loops
+
+Enlarge the cube by a constant factor so that it has \(n^3\) interior vertices, n a power of two with \(n\asymp\ell\), and contains the given patch strictly in the interior. Include a shell of boundary sites. As in §18 use all edges incident to the interior for the subsystem. Build one spanning tree of the interior, joining it by one edge from its lowest corner to one shell vertex immediately below it along the first axis. Inside each dyadic cube of vertices use a tree rooted at its coordinatewise lowest corner. Join the eight child trees by connecting each nonlowest child's root one step down in one of the coordinates in which that child occupies the upper half. The new endpoint belongs to the neighboring child with one fewer upper-half coordinate. The result is a tree by induction, and its paths to the root are coordinatewise nonincreasing. Complete it for the purpose of defining the templates by adding a tree of shell edges. On the shell decrement any allowed coordinate while staying on the shell, with a deterministic priority, until reaching the lowest corner. Such a decrement exists away from that corner. If a sole upper coordinate would be lost, first move another coordinate to its lower boundary. All paths to the corner are monotone.
+
+Each remaining subsystem edge determines a loop by the completed tree. The correction to the corresponding x coordinate of §18 is just the shell path between the anchors. In particular for an internal edge the template is identity. The chord \(|x_i-v_i(z)|\) equals the distance of this loop from identity, independent of the basepoint and of frame. In the rooted word one can discard the common stem by conjugation when calculating that distance or the linear circulation.
+
+Let \(b_i\) count the edges of the resulting reduced cycle. For internal edges with endpoints first in the same dyadic cube at side s, \(b_i\le C s\), since their tree paths meet by the time they reach its root. There are at most \(C n^3/s\) such grid edges by counting the child interfaces. At most \(C n^2\) edges meet the shell and they cost at most \(C n\) each. With \(B_\ell=\ell^3\log(2\ell)\) we obtain
+\[
+      k\le C\ell^3,\qquad \sum_{i=1}^k b_i\le C B_\ell .           \tag{79}
+\]
+In addition each cycle meets any grid ball of radius u in at most \(C(1+u)\) edges. Indeed it is composed of a bounded number of monotone paths plus a bounded number of single edges. On a monotone path the sum of the signed coordinates increases by one per step and has range at most \(C(1+u)\) within the ball.
+
+### 19.2. The Gaussian variance sees the boundary
+
+Apply §16 at exponent one to the graph consisting of the subsystem and the added shell tree. Its edge count is \(O(\ell^3)\), allowed by (67) and (77) for all sufficiently large t. It fits in the center of the full four-dimensional comparison box. The chosen completed tree gives its fundamental loops. In the centered Gaussian of §16 the covariance of one color of the i-th loop has diagonal entry at most \(C b_i\).
+
+To prove this, let w be the face filling test of that loop. Its adjoint boundary \(d^*w\) is precisely the signed loop on the edges, with the common stem canceled. The filling is supported well inside the larger cube. By (34)'s torus construction and the multiplier identity there, the variance is
+\[
+           \langle w,\Pi w\rangle
+             = C_{\rm copies}^{-1}
+                     \langle \widetilde{d^*w},\Delta^{-1}
+                                      \widetilde{d^*w}\rangle .     \tag{80}
+\]
+The tildes denote parity extension, \(C_{\rm copies}\) the fixed multiplicity of the extension, and the inverse scalar nearest-neighbor Laplacian is zero at frequency zero. The identity follows by taking the adjoint after extension, which intertwines differences with a common norm factor at each degree.
+
+The scalar Green kernel on this torus is bounded by \(C(1+\mathrm{dist}(x,0))^{-2}\). Indeed the smooth annuli of §11.1 now give \(C u^2(1+u|x|)^{-6}\) before periodization, using \(O(u^{-2-j})\) for j-th multiplier derivatives. Periodization costs a fixed factor for \(u\gtrsim1/R\) in this bound with torus distance, and the final ball costs \(C/R^2\). Summing yields the assertion. The extended boundary consists of boundedly many reflected copies of the monotone pieces. At each edge the sum of Green kernel absolute values over this boundary is bounded by a constant, using the \(C(1+u)\) count on dyadic balls and summing the decaying geometric series. This proves (80)'s bound. It requires no regularity of the chosen filling and makes no estimate on the variance from the area alone.
+
+### 19.3. Template exceptional mass
+
+Set \(L_i^2=\lambda_0 b_i \log t/B_\ell\) for a sufficiently small fixed \(\lambda_0>0\). These are at least one at large t under (77), and \(\sum_i L_i^2\le C\lambda_0\log t\). By (80), the centered Gaussian probability that the norm of one three-color coordinate exceeds \(L_i\) is at most \(C e^{-c_1\lambda_0\log t/B_\ell}\). Conditioning on the ball used in §16 and weighting by the cubic costs a bounded factor, by (67) and the lower bound on the Gaussian mass in that ball. The Haar admixture costs \(e^{-t}\) in total. Since \(\sqrt t\,|1-\exp(w_i/\sqrt t)|\le|w_i|\), (60) and the total variation bound give, under the true diagonal law,
+\[
+ \Pr_\rho\{\exists i:\ |x_i-v_i(z)|>L_i/\sqrt t\}
+             \le C k e^{-c_1\lambda_0\log t/B_\ell}+C t^{-1/2}.     \tag{81}
+\]
+The larger conditional cube in this comparison is used only for the diagonal law. The exterior z used for the template is still the spatial complement in §18, which includes the shell tree. In particular the rare event in (81) is a function of the graph whose law was compared in §16.
+
+Use the same deletion in the two purifications as in (72), now with these individual widths. Writing \(Q=\log t/B_\ell\), we have
+\[
+             \|K-K_0\|_1\le C_d\sqrt{k+1}\,e^{-c_2 Q}
+\]
+with \(c_2>0\) depending on \(\lambda_0\). The kernel vanishes when some coordinate displacement exceeds \(2 L_i/\sqrt t\). The section estimate (75) holds uniformly for \(|1-g_i|\le C_2L_i/\sqrt t\) in each coordinate with any fixed geometric constant \(C_2\), on choosing \(\lambda_0\) sufficiently small first. Indeed the sum of squared speeds meets the logarithmic budget of §17.3 by (79). The patch including outgoing plaquettes has \(O(\ell^3)\) links and is allowed by (67). The constants of this version of (75) depend on d and the chosen geometric constant, independently of \(\ell\).
+
+### 19.4. Two meshes
+
+Use a coarse product partition of mesh \(L_i/\sqrt t\) in each coordinate, with the sphere charts of §18.2. Two coarse cells are neighbors if some pair of points in them meets the support condition of \(K_0\). There are at most \(C^k\) neighbors in each row and column by the volume comparison in each three-dimensional factor. Points from neighboring cells have coordinate distances at most \(C_2 L_i/\sqrt t\) with one absolute \(C_2\). Take the fine partition by subdividing each factor of each coarse cell to mesh comparable to \(\Delta/\sqrt t\), using \(\Delta=e^{-\eta_0 Q}\), for a sufficiently small constant \(\eta_0>0\). Denote by L the projection onto the fine cell indicators, as in §18. By the tensor product variance inequality applied to the individual normalized cell measures, the Poincaré constant on each product cell is at most \(C\Delta^2/t\) with a dimension-independent C. Thus (74) now costs \(C_d\sqrt{k}\Delta\) by (73).
+
+Keep only the neighboring **coarse blocks** of a matrix in the fine projection. This linear operation has trace-norm bound \(C^k\), irrespective of the number of fine cells. In fact, in the orthogonal direct sum over coarse cells, the operator norm of a block matrix is bounded by the norm of the scalar matrix of its block norms. Each block has norm at most the original operator norm, and the absolute row and column counts give \(C^k\). Duality gives the same trace-norm bound. The operation fixes \(LK_0L\).
+
+Apply this operation to LKL and sum absolute fine entries in the surviving blocks. The first bound in §18.3 now gives
+\[
+         C_d\, t^{-3/8} C^k \prod_i(L_i/\Delta)^3,
+\]
+since each fine cell has volume at least \((c\Delta/\sqrt t)^{3k}\) and the translation region has volume at most \(\prod_i(C L_i/\sqrt t)^3\). For the difference \(L(K-K_0)L\) use only the **coarse** trace-norm bound. Consequently
+\[
+ \|K\|_1\le C_d\left\{
+ \sqrt{k}\,e^{-\eta_0 Q}
+ +C^k\sqrt{k+1}\,e^{-c_2 Q}
+ +t^{-3/8} C^k \prod_i (L_i/\Delta)^3\right\}.                     \tag{82}
+\]
+In the last term \(3k\log(1/\Delta)\le C\eta_0\log t\) by (79) and \(k\log\log t=o(\log t)\) by (77). Choose \(\eta_0\) small enough that the term is \(O(t^{-1/4})\). In the middle term \(k/Q\le C\ell^6\log(2\ell)/\log t\), so choose the constant of (77) sufficiently small after fixing the widths. The square-root factors are absorbed by decreasing the exponential rate. This proves (78). In particular the physical result now covers arbitrary bounded measurements on a spatial region growing slowly in lattice units. Its side divided by m still tends to zero.
