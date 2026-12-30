@@ -511,3 +511,49 @@ Use the section matrices of X. Between consecutive compressed copies the seam ne
 Apply the root-count procedure of XB §5 to the derivative numerator. On increasing pieces sum endpoint gains of the clipped y, composed with f for the log-S integral. On decreasing pieces use the opposite gains for the negative variation. Isolate real roots to sufficiently small rational intervals and omit their interiors with an error bounded by their total length times the derivative bound. This bound can be taken polynomial using the preceding derivative comparison and \(|Y_j'|\le4k\). There are only polynomially many retained intervals at each bisection depth, including when roots are multiple. Endpoint logarithms can be bounded by directed arithmetic after binary scaling. Clipping is Lipschitz even at equality, so no threshold equality test or minimum root separation is needed. Refining the arithmetic and omitted lengths to a combined error \(2^{-p-3}\) leaves slack for rational outward rounding to the requested width. This proves (30) by (32). For example taking \(h\asymp t^{1/200}\) in the range of PL (6) and \(d\asymp t^3\) gives log cost \(o(V)\) for fixed precision on the stated returns, conditionally on that short-time bound and with polynomial input bit lengths.
 
 The price of this evaluation can still be prohibitive. The estimates in §§1–8 certify a passing initial interval. Neither the ordinary-ring reduction nor the polynomial method proves that the remaining integral stays below its passing value for the physical sequence.
+
+## 11. Testing only the needed curl directions
+
+The PI proposed using the first-norm bound for the projected test directions instead of the full gradient norm in (21). This gives (1)–(2) for every fixed
+\[
+                      0<\gamma<2/3 .                              \tag{33}
+\]
+Use §8 with \(\alpha<1/12\), choosing \(\rho,\sigma\) as there. We give the boundary convention, projection estimate and changes in the conditional moment argument.
+
+### 11.1. The orthogonal projection in the half box
+
+Let \(\Pi\) denote projection onto curls of edge variations vanishing on the pinned sides and top. Edges on the interior tree impose no additional restriction on curls by the gradient argument of §5. We claim
+\[
+                     \|\Pi w\|_1\le C\log(2R)\|w\|_1 .             \tag{34}
+\]
+Use the rectangular lattice cochain complex with cochains zero on cells lying in the pinned boundary. This is the tensor product of four interval complexes. In a spatial coordinate the degree-zero space has zero values at both endpoints, and in time it has zero value only at R. The degree-one spaces have all edges along the interval. Differentiation along each coordinate is the forward difference, with the usual alternating signs.
+
+Extend a spatial vertex coordinate oddly across the two endpoints to a cycle of length \(4R\). Extend a temporal vertex coordinate evenly across \(-1/2\) and oddly across R to a cycle of length \(4R+2\) (translation by \(2R+1\) negates it). In a coordinate occupied by a cochain direction, use edge midpoints and the opposite reflection parities. Thus the new edge centered at time \(-1/2\) is zero. These componentwise extensions intertwine the coboundaries by the difference formula. They multiply squared norms by \(2^3\cdot4\) in every degree, counting the zero fixed points as zero. The image is the common parity subspace of the corresponding reflected forms. Its orthogonal projection is a group average with the prescribed signs, commuting with differentiation between degrees. Thus the full torus curl projection on extended data gives the extension of the desired curl projection, also by projecting a torus preimage into the prescribed parity. First norms have the same multiplicity factor.
+
+On the torus the projection has multiplier \(d d^*/\sum_i|e^{\mathrm i p_i}-1|^2\) on two-forms away from zero, and zero at zero. This follows by the exterior multiplication and contraction identity for the difference vector. In the ordinary base-vertex Fourier convention its entries have derivatives of order j bounded by \(C_j u^{-j}\) at distance comparable to u from zero. Split into smooth dyadic annuli down to \(u\asymp R^{-1}\). Each inverse Fourier kernel on the infinite lattice is bounded by \(C u^4(1+u|x|)^{-6}\) by integrating up to six times in a largest coordinate. Periodizing does not increase the first norm. The last ball has boundedly many discrete labels and bounded multiplier, so it too costs a bounded first norm. Summing the \(O(\log(2R))\) costs proves (34).
+
+### 11.2. Directional integration by parts
+
+For a face test w use the direction \(u=\Pi w\) in the linear subspace, without normalizing it. Its axial edge variation satisfies \(\|\dot A\|_1\le R\|u\|_1\) by the column sums in (15). On the cutoff (20), the pointwise face error is \(O_F(R^2L/\sqrt t)\). Its directional derivative in first norm is at most \(C_F R\sqrt L\|\dot A\|_1/\sqrt t\) by bounded incidence. Pair the former with u in first norm, and the latter with the scaled face field of maximum norm \(O_F(\sqrt L)\). The log Haar cost is at most \(C_F R\sqrt L\|\dot A\|_1/t\), and the seam costs at most \(Cs\|\dot A\|_1/\sqrt t\). In place of (21) this gives
+\[
+          |\partial_{\Pi w}\mathcal R|
+               \le C_F R^2 L\log(2R)\|w\|_1/\sqrt t .              \tag{35}
+\]
+In (22) the first term on the right is now multiplied by \(\|\Pi w\|_2^2\), and \(Y=\langle w,Z\rangle\). For the loop circulations \(\|w\|_1\) is polynomial in n, so (35) is \(o(R^{-4})\) even with the fixed logarithmic losses. One can divide w by its polynomial first-norm bound before using moments and polarization. For the signed averages multiply their weights by \(r^2\) first. Their second norms stay bounded and (35) is \(o(1)\), which suffices for the high even moments. Cutoff derivatives still cost a polynomial times an arbitrarily small inverse power. These are all the directions required.
+
+In the loop dot product use the linear circulation bound \(C_F(1+n)^2\sqrt L\) by filling on (20), instead of bounding individual edges. The vector Taylor error is \(O_F((1+n)^2R^2 L/\sqrt t)\), so the dot-product error is \(o(R^{-4})\). The reflected reading error is still \(o(R^{-2})\) and the collar cost \(O_F(R^3L/t)+O(R^3t^{-5})\) is still \(o(R^{-8})\). Thus (23) and the conditional covariance proof go through, proving (33). In particular the exponent of t multiplying \(V^{-1/4}\) in the passing interval may approach \(2/3\) from below.
+
+### 11.3. The fifth-order terms of the seam
+
+For (33) and the extension in §12 we must also improve the Taylor remainder in §3. The \(O(t^{-5/2})\) estimate alone would truncate the gain at \(\gamma=1/2\). Take one more order in (6). All sixth derivatives satisfy the same \(C^n\) bound by the same fixed complex neighborhoods. The mixed terms of degree five have bidegrees \((2,3)\) and \((3,2)\), since each argument has degree at least two. In each term the quadratic factor is a dot product by conjugation invariance on that side. The other factor is a homogeneous cubic, with sum of absolute coefficient bounds \(C^n\) including the choice of indices. For instance one can average its tensor over color rotations on that side so the cubic is itself invariant. The new remainder is bounded by \(C^n b^2d^2(b+d)^2\) by Taylor expansion of the integrated mixed fourth derivatives. Its expected absolute value for coupled or independent arguments is \(O(C^n t^{-3})\) by (4) and the filling estimate.
+
+Apply the conditional factorization argument of §8.3 to a quadratic and a cubic, both now evaluated on **scaled** loop logarithms. The cubic has bounded absolute first moment up to a polynomial in n and L on the restricted domain by filling, and has a polynomial global bound from the principal logarithms. Subtract the deterministic constant only from the quadratic. By (23) the covariance of the conditional means costs
+\[
+                O\big((1+n+L)^C R^{-4\rho+2\sigma}\big).
+\]
+The conditional covariance itself costs \(o(R^{-8})\) times a polynomial in n and L, by (24) or its replacement in §12. Bad pins and discarded completions cost an arbitrarily small inverse power as before. The contribution per multi-index in (5) is therefore bounded by
+\[
+ C^n (1+L)^C t^{-5/2} R^{-4\rho+2\sigma}
+                 =o(C^n t^{-2-\gamma})
+\]
+whenever \(\alpha(8\rho-4\sigma)>\gamma\) and \(\gamma<1\), since \(1/2+\gamma/2>\gamma\). This supplies the missing remainder estimate for (33), and will cover §12 as well.
