@@ -1,0 +1,226 @@
+# YM-SEED71qvzxpu. A larger passing interval for one weakened Wilson seam
+
+## Result
+
+Use probability Haar, unit quaternions, the ordinary SU(2) transfer \(T=M D_t M\) at \(t\ge1\) and magnetic half weight M of PS. Take even \(m\ge6\), spatial cube of side \(2m\), \(V=(2m)^3\), with \(c_0 t\le\log m\le C_0t\). Vary all \(k=3V\) electric couplings on **one** temporal seam from 0 to t, leaving every other coupling at t. Write
+\[
+   E_s=M D_s M,\quad Q_s=T^{(m-1)/2} E_s T^{(m-1)/2},\quad
+   Z_j(s)=\operatorname{Tr}Q_s^j,\quad
+   z(s)=\log(1+S(s))=\log(Z_1(s)/\|Q_s\|).
+\]
+Thus \(Z_j(s)\) is the ordinary periodic integral on j repeated length-m segments, each with one changed seam. At s zero the transfer has rank one. At \(s=t\) it is \(T^m\), the physical target.
+
+For fixed \(0<\gamma<1/5\) and all sufficiently large t we obtain
+\[
+ \boxed{\displaystyle
+   0\le z(s)\le C_\gamma V s^4/t^{2+\gamma}
+                                 \qquad(0\le s\le c_\gamma).}       \tag{1}
+\]
+In particular
+\[
+ \boxed{\displaystyle
+        S(s)\le .030 \quad\text{throughout}\quad
+        0\le s\le c'_\gamma\, t^{1/2+\gamma/4} V^{-1/4}.}           \tag{2}
+\]
+The same reasoning works for any fixed positive threshold with the corresponding constant. These bounds use the true Wilson return on the other \(m-1\) steps. The interval in (2) still shrinks exponentially with t, so (2) falls short of the physical seam.
+
+**Conjectured** paper argument. **Source-claims** are the finite transfer, scalar convolution comparison of PS, the argument of R552ch §1 and the conditional box method of PC §§1–2. We include the adaptation to the inhomogeneous seam and the free face of a half box. No all-order pressure expansion, simulation or spectral gap is used. The PI proposed the rank-one anchor, the girth-four estimate \(O(Vs^4)\) and the response along this seam. Parallel readers suggested taking arbitrarily many cyclic rejoins, a joint spatial comparison and a stronger comparison on the core of the half box.
+
+**Evidence.**
+
+~~~sh
+N=docs/plans/yang-mills-mass-gap/notes
+git ls-tree -r --name-only d5907be25 "$N" | grep -E 'YM-(R552ch-|SEED71qvzx(pc-|ps-))'
+~~~
+
+## 1. Spatial control in the actual seam law
+
+Let \(c(U)=1-\operatorname{Re}U=|1-U|^2/2\) and \(J(v)=\int e^{-vc(U)}dU\). Call the ordinary \(Z_1(s)\) probability \(\mu_s\). If face coefficients \(\beta_f\) depend on the orientation and temporal position alone, reducing any of them to \(0\le\beta'_f\le\beta_f\) gives
+\[
+       Z(\beta')/Z(\beta)\le\prod_f J(\beta'_f)/J(\beta_f).         \tag{3}
+\]
+Indeed divide each weight by its own Haar integral and use the R552ch proof along **only the three spatial axes**. Along one such axis of period L the reference crossing convolution D is the same at every step. Couplings within a step may be different. The normalized single-link multipliers \(I_n/I_1\) are nondecreasing in the coefficient, by comparison of the Riccati equations of PS for indices n and 1. They commute with the site projection. Thus each changed crossing step is \(D^{1/2}C_jD^{1/2}\) with a positive contraction \(C_j\), also at zero coupling by restricting to the support. For the transverse multipliers \(M_j\) at the changed couplings, trace Hölder bounds the cyclic integral by
+\[
+              \prod_j\{\operatorname{Tr}[(D^{1/2}M_jD^{1/2})^L]\}^{1/L}.
+\]
+Each factor restores the crossings of this axis and repeats one transverse layer. Repeat on each remaining spatial axis. All previously restored face orientations remain at their reference values since the reference is invariant under each spatial translation. Every face has at least one spatial axis, so the normalized comparison follows.
+
+Consequently for any set of distinct faces F with coupling t, including arbitrary spatial faces on both seam ends,
+\[
+            E_{\mu_s}\exp\{(t/2)\sum_{f\in F}c_f\}
+                           \le 2^{3|F|/2}.                         \tag{4}
+\]
+Here \(J(t/2)/J(t)\le2^{3/2}\) as in OS (1), also seen by scaling the radial integral with density proportional to \(\sqrt{u(2-u)}\) on \(0\le u\le2\). In particular \(\|c_f\|_p\le C_p/t\) for every fixed finite p.
+
+## 2. Cyclic rejoining
+
+Let X,Y be the spatial end arrays of the changed seam, and let \(X',Y'\) be an independent copy. Their density before normalization is
+\[
+           (M T^{m-1}M)(X,Y)D_s(X,Y).
+\]
+Here \(D_s\) includes the site-Haar integral and is strictly positive pointwise. Set
+\[
+  \Delta=\log D_s(X,Y)+\log D_s(X',Y')
+                    -\log D_s(X,Y')-\log D_s(X',Y).
+\]
+In j independent copies, reconnect the Y arguments in the electric kernels by a j-cycle. The expectation of the product of new over old factors is exactly \(Z_j(s)/Z_1(s)^j\). Jensen, for every \(j\ge2\), gives
+\[
+        \log Z_1(s)-j^{-1}\log Z_j(s)\le E\Delta/2 .
+\]
+The top eigenvalue is recovered by taking j-th roots as j tends to infinity. Therefore
+\[
+                            0\le z(s)\le E\Delta/2 .                \tag{5}
+\]
+Any term depending on X alone or Y alone cancels pointwise.
+
+## 3. A local expansion of the seam logarithm
+
+For a spatial edge e from u to v use a separate complex coefficient \(z_e\). In the temporal-link integral for \(D_s/J(s)^k\) the factors are
+\[
+ h_e=\frac{\exp[z_e\,\operatorname{Tr}(X_e g_vY_e^{-1}g_u^{-1})/2]}
+              {\int\exp(z_e\operatorname{Re}U)dU},\qquad z_e=s .
+\]
+The \(g_u\) are independent probability Haar before weighting. For an induced subgraph on sites A let \(Z(A)=E_g\prod_{e\subset A} h_e\). In this section the argument A distinguishes this integral from the repeated ring. Uniformly for real group variables and also for determinant-one complexifications with matrices and inverses of norm at most \(e^2\), one has \(|h_e-1|\le\epsilon\) on a fixed sufficiently small coefficient polydisk.
+
+Separate the connected component at site u of the selected edge set in the expansion in \(h_e-1\). Thus
+\[
+ Z(A)=Z(A\setminus\{u\})+
+   \sum_{F\ni u}E_g\prod_{e\in F}(h_e-1)\ Z(A\setminus V(F)),
+\]
+where F runs over nonempty connected edge sets touching u. There are at most \(6^{2l}\) with l edges, by walking each doubled graph. By induction, division by \(Z(A\setminus\{u\})\) gives a ratio within \(1/2\) of one. Indeed deleting the other vertices of F costs at most \(2^l\) by the preceding steps and \(\sum_{l\ge1}6^{2l}(2\epsilon)^l\le1/2\). Hence the branch of the logarithm from zero is analytic and bounded by \(C|A|\) by adding these site logarithms.
+
+For each Taylor multi-index of total degree n, restrict to its edge support by setting the other coefficients to zero. The log coefficient F vanishes for disconnected support by factorization, and for any support with a leaf by integration at the leaf. Here the latter identity first holds for unit group arguments, which suffices. A nonempty surviving support therefore has \(n\ge4\). There are at most \(V C^n\) such multi-indices including their placements, by the walk count and the number of compositions. Restriction to at most \(n+1\) vertices and Cauchy's estimate give \(|F|\le C^n\). These bounds justify absolute summation for small s. All coefficients are invariant under independent site rotations of X and Y, by Haar invariance.
+
+On a connected support choose a spanning tree and gauge both arguments to identity on the tree. The chords are based loop holonomies of length at most \(2n+1\). Use logarithms \(b_i,d_i\) of these holonomies of length at most \(\pi\), with \(b=\max|b_i|,\ d=\max|d_i|\). As a function of these logarithms, F has bounded derivatives through order five, each at most \(C^n\). This follows from the same complex estimate and Cauchy in fixed coordinate neighborhoods of the real logarithms. Factors polynomial in n are absorbed into \(C^n\). Conjugation acts independently and simultaneously on the chords of each argument. In particular all first derivatives in one argument at its zero vanish for every value of the other argument.
+
+Subtract from F its two restrictions at zero and add back \(F(0,0)\), obtaining \(F_{\rm mix}\). Integrating the second derivatives in each argument and then taking one further Taylor remainder gives
+\[
+ \begin{split}
+       |F_{\rm mix}|&\le C^n b^2d^2,\\
+       F_{\rm mix}&=\sum_{i,j,l,h} c_{ijlh}
+                    (b_i\cdot b_j)(d_l\cdot d_h)
+                         +O(C^n b^2d^2(b+d)),\\
+                  &\hspace{15mm}\sum|c_{ijlh}|\le C^n .             \tag{6}
+ \end{split}
+\]
+The only invariant bilinear scalar on two color vectors is a multiple of the dot product, independently on each side. One can assign zero to the imaginary logarithm at the central element \(-1\) in these dot products on its null set. No branch issue affects an expectation.
+
+For \(n\le L=\lceil\log t\rceil\) the support lifts inside a small spatial box. A loop of length \(O(n)\) is reduced to the empty word using \(O(n^2)\) adjacent perpendicular swaps and immediate cancellations. Each swap changes its product by at most the chord of a spatial face. By (4) and the triangle inequality in \(L^p\), for each fixed p the norms of b and d are at most \(C_p n^3/\sqrt t\). This estimate holds for the actual coupled endpoints and for independent endpoints. It proves the preliminary bound \(z(s)\le C V s^4/t^2\) using just the first line of (6) and (5). Indeed the total tail \(n>L\) is bounded by \(V\sum_{n>L}(Cs)^n\le C V s^4 t^{-5}\) after fixing the upper limit on s sufficiently small. The remainder in the second line of (6) costs \(C^n t^{-5/2}\) per multi-index in mean.
+
+To prove (1), it now suffices to show for these local loops
+\[
+ \left|\operatorname{Cov}_{\mu_s}
+        \big(t\,b_i\cdot b_j,\ t\,d_l\cdot d_h\big)\right|
+                  \le C_\gamma (1+n)^C t^{-\gamma}.                \tag{7}
+\]
+Indeed replacing the second endpoint by an independent copy subtracts the product of the means. No independence in the true seam law has been assumed.
+
+## 4. Conditional half boxes on the two sides of the seam
+
+Choose fixed exponents
+\[
+       0<\alpha<1/40,\qquad 0<\rho<1,\qquad
+          \gamma<8\alpha\rho,\qquad R=\lfloor t^\alpha\rfloor,
+                    \quad r=\lfloor R^\rho\rfloor .
+\]
+Constants and fixed logarithmic powers may depend on them. Use two boxes with coordinates
+\([-R,R]^3\times[0,R]\) centered spatially at the support root. In each box time increases away from the seam into the long cylinder. Its bottom is the seam end. Integrate all temporal links of the seam into \(D_s\) first. Pin the exterior and all links lying in the sides or top of each box. The spatial links at the bottom away from the sides are **free**. Every face touching a free edge except for the seam lies in that box. In particular the spatial bottom faces have their full coupling t because both magnetic halves are present. The boxes are disjoint in the remaining cylinder.
+
+Call pins good if each box has a completion with energy \(E=t\sum c_f\le K R^4\) on its own faces, excluding the seam. Take K sufficiently large and fixed. By (4) and Markov the failure probability is at most \(C e^{-cR^4}\). This is for the prescribed location. No union over V locations is needed.
+
+### 4.1. Reference without the seam
+
+With \(D_s\) temporarily omitted, the two conditional laws factor. Apply the argument of PC §1 in each. Choose a tree on the connected sides and top of diameter \(O(R)\), then connect each remaining vertex in the positive time direction to the top. Gauge the first tree by the pins and the other edges of the tree by integrating one frame at each free site. All non-tree free links then have product Haar before weighting. The site changes preserve every closed-loop reading used below. The deterministic changes of frame on the boundary, if applied outside too, depend only on the pins.
+
+Write \(A_e=\sqrt t\log U_e\) in these coordinates, zero on the tree. The linear reference is the Gaussian in the free chord coordinates with the pinned A fixed and energy \(E_0=\tfrac12\sum|dA|^2\). Each tree loop has length \(O(R)\) and can be sorted within the rectangular box, giving
+\[
+             \max |A_e|\le C R^2\sqrt E\quad\text{or}\quad
+             \max |A_e|\le C R^2\sqrt{E_0}
+\]
+in the corresponding models. On \(\max|A|\le B=C_K R^4\sqrt{\log t}\) the log Haar Jacobian after constant factors is \(O(R^4 B^2/t)\) and
+\[
+                 |E-E_0|\le C R^4 B^3/\sqrt t .
+\]
+Both models give the complement probability at most \(e^{-c R^4\log t}\) on good pins for large enough \(C_K\). Indeed the unit coordinate cube around a good completion in scaled chords gives an integral at least \(e^{-C R^4}\) by bounded incidence. The squared chord norm is at most \(C R^8\) times the respective energy, so the half-energy integral is at most \((C R^4)^{C R^4}\). Use the other half-energy outside the cutoff to pay these bounds. This argument also pays any fixed polynomial weight in t and the Gaussian coordinates there. As in PC the Jacobian is at most one after removing its constant.
+
+Thus on this common core the conditional density relative to the Gaussian is
+\[
+          \exp(O(\eta)),\qquad
+        \eta=R^{16}(\log t)^{3/2}/\sqrt t=o(R^{-4}).                \tag{8}
+\]
+In particular a rare Gaussian event on the core remains rare with a bounded multiplicative loss.
+
+### 4.2. Restoring the seam
+
+The coupling between the two halves must be controlled more accurately than (8). The site-Haar integral \(D_s\) is invariant under independent site changes of frame on the two boundaries. Extend the box gauges by identity outside and the same fixed boundary frames for all completions. The free sites on the bottom have no incident exterior spatial links. Consequently any two core completions in these frames differ on only \(O(R^3)\) bottom links, each by \(O(B/\sqrt t)\). Comparing inside the positive site-Haar integral gives log oscillation
+\[
+                   O(sR^3 B/\sqrt t)=o(R^{-8})                     \tag{9}
+\]
+for every bounded s, since \(R^{15}\sqrt{\log t}/\sqrt t=o(1)\). Off the core the crude log oscillation \(O(sR^3)\) is paid by the two tail estimates. Thus conditional expectations of products of the readings in (7) may use the product of the two **nonlinear** free-bottom laws with error \(o(R^{-8})\) times their conditional absolute first moments plus a superpolynomially small error. This compares the normalized laws, since their core masses are both one up to the tail. The larger error in (8) will be used only for individual conditional means.
+
+## 5. The bottom harmonic mean
+
+Let \(H=E_0^{\rm law}(dA)\) in either box. As in PC §2 the centered Gaussian curvature has covariance the orthogonal projection onto the linear space of curls with the side and top edges fixed at zero, separately in each color. A gradient with zero side and top potential can eliminate all interior tree variations, including the bottom sites. Thus the tree constraint adds no restriction to these curls. We have
+\[
+     \|H\|_2\le C_K R^2,\qquad dH=0,\qquad d^*H=0
+                   \text{ on all free edges}.
+\]
+The norm estimate uses the good completion. In the interior the equations give the componentwise lattice Laplace equation. At the free bottom extend the spatial components evenly by \(H_{ij}(-u-1)=H_{ij}(u)\), and the components with time oddly by \(H_{0i}(-u-2)=-H_{0i}(u)\), setting \(H_{0i}(-1)=0\), with time coordinate u. These are the reflected equations since the missing incoming time term in bottom co-closure is zero and the curl across the new layer compares equal spatial values. In particular the tangential components are harmonic across the bottom.
+
+For any fixed order j of coordinate differences on the central quarter of the reflected box,
+\[
+                         |D^j H|\le C_{K,j} R^{-j}.                \tag{10}
+\]
+Indeed PC (5)'s cutoff argument gives \(\sum |D^j H|^2\le C_{K,j}R^{4-2j}\) on successively smaller interior cubes. Apply the one-dimensional evaluation inequality in its proof in each of the four coordinates, using the estimates up to order \(j+4\). Reflection adds at most a fixed factor in the starting squared norm.
+
+### 5.1. Two independent readings in a common raw frame
+
+The deterministic constant in (10) can be reduced in probability for the bottom values. For each spatial \(ij\) face in the central eighth of the bottom, at spatial base x, we show
+\[
+          |H_{ij}(x,0)|\le C_F r^{-2}\log t                         \tag{11}
+\]
+outside an event of probability \(O_F(t^{-F})\) for every fixed F, including bad pins. H here is the mean in the reference Gaussian computed from the pins. We allow a union over the polynomially many positions in this box.
+
+Reflect the entire ordinary periodic system through the spatial site plane \(x_i\) and its antipodal plane. Conditional on their tangential links the two halves are independent and identically distributed in reflected coordinates. Indeed every face belongs to one half or is fixed and the coupling pattern is reflection invariant. For this argument retain the actual temporal seam links before integration. We will compare two measurements that use only non-seam links. We do not also condition on good pins when invoking independence.
+
+For the positive side take lattice sites with coordinate offsets from \((x,0)\) in the four-dimensional box \([r,2r]^4\), in the local coordinates with time directed inward. Use the \(+i,+j\) oriented plaquette at each site. Transport its imaginary quaternion to \((x,0)\) by a fixed coordinate path of length \(O(r)\) staying in this half and in the box. Multiply by \(\sqrt t\), and take a real signed weighted sum of the vectors, called U. Use the reflected rule in the other half to define \(U'\) in the **same** raw frame. Both are conditionally iid. The word of the reflected plaquette starts in direction \(-i\), so its linear curl is minus the positive \(ij\) curl at reflected base shifted one step back in i.
+
+Choose weights exact on all polynomials of total degree at most J, representing the half sum of evaluations at offsets 0 and \(-e_i\). Require
+\[
+        (r/R)^{J+1}\le C R^{-2},
+                 \qquad \|w\|_1\le C_J,\quad\|w\|_2\le C_J r^{-2}.
+\]
+Here it suffices to take \((1-\rho)(J+1)>2\). For existence use the monomial vector in offsets divided by r. Its Gram matrix under uniform mass on the sampling grid tends to a positive definite fixed matrix by integration on \([1,2]^4\). Apply its inverse to the bounded target moment vector and multiply the resulting polynomial by the grid masses. This gives the two norm bounds. Reflection including the offset shift \(-e_i\) preserves the target half sum.
+
+On good pins in the common tree gauge, each reading is within \(O(r B^2/\sqrt t)\) of its weighted linear curl, after the same rotation at the base, on the core. This uses the four-link Taylor error and the \(O(rB/\sqrt t)\) accumulated transport error on a vector of size \(O(B)\). The resulting error is \(o(R^{-2})\). The linear means are within \(O((r/R)^{J+1})\) of
+\[
+        H_*=\tfrac12(H_{ij}(x,0)+H_{ij}(x-e_i,0))
+               \quad\text{and}\quad -H_* ,
+\]
+respectively, by (10). For the discrete Taylor estimate one may expand successively in each integer variable using forward differences and binomial polynomials through order J, with the remainder a sum bounded by \(C_J r^{J+1}\sup|D^{J+1}H|\). Negative steps have the same bound by backward summation of the forward differences. Terms of total order higher than J can be put into the remainder by decreasing the remaining order at each expansion.
+
+The projected Gaussian covariance bounds each linear variance by \(C_J r^{-4}\). Gaussian tails, (8), (9) and the bound on bad pins therefore give the following simultaneous unconditional conclusion. Outside an event of probability \(O_F(t^{-F})\), U and \(U'\) are within \(a=C_F r^{-2}\log t\) of one vector of norm \(|H_*|\) and its negative. The common rotation can depend on the field.
+
+Use six classes for the signed largest Cartesian coordinate, breaking ties deterministically. If both readings have norm above \(4a\) and agree in class then their sum has norm above \(8a/\sqrt3\), impossible on the preceding event. If \(p_j\) are the conditional class probabilities restricted to \(|U|>4a\), then
+\[
+       \Pr\{|U|>4a\}^2/6\le E\sum_j p_j^2\le O_F(t^{-F}).
+\]
+Thus \(|H_*|\le5a\) up to arbitrarily high polynomial confidence, by starting at twice the required exponent. Repeat using the neighboring site plane through \(x+e_i\), keeping the original box and its H for the comparison. This gives the same bound for the average of \(H_{ij}(x,0)\) and \(H_{ij}(x+e_i,0)\). The mean of the two averages differs from \(H_{ij}(x,0)\) by \(O(R^{-2})\) by the second difference in (10). This proves (11), including the shift of the plaquette anchor under reflection.
+
+## 6. From conditional means to the covariance
+
+In each half the loop logarithm multiplied by \(\sqrt t\) differs on the core from the corresponding linear circulation by \(O((1+n)^2 B^2/\sqrt t)\), up to a common rotation on all loops based at the same root. Hence its dot product with another such vector differs from the linear dot product by
+\(O((1+n)^3 B^3/\sqrt t)=o(R^{-4})\)
+uniformly for \(n\le L\). Linear circulations use at most \(C n^2\) oriented curls with repeats by the sorting argument, all at the bottom near x. Their Gaussian second moments are polynomial in n by (10) and the projection covariance. Their means are bounded by \(C_F(1+n)^2 r^{-2}\log t\) on the stronger event (11).
+
+It follows by (8) that in the nonlinear conditional law without the seam the mean of each reading in (7) differs from a deterministic constant by at most
+\[
+       C_F (1+n)^C\big(r^{-4}\log^2 t+\eta+R^{-4}\big).           \tag{12}
+\]
+That constant is the expectation of the centered linear dot product, determined by the fixed box geometry, tree and loop words. The affine pin values affect only the means of the circulations. The bound on the Gaussian moments and the density ratio, rather than the maximum possible core reading, pay for the term \(\eta\). The conditional absolute first moments on good pins are also polynomial in n.
+
+Subtract these two deterministic constants. Conditional on the exterior of both boxes, the product of centered readings has expectation bounded by the product of (12) plus the error in (9) times a polynomial in n, since the seam-free reference factors. The same argument controls the two individual centered means. Exceptional events cost an arbitrarily small inverse power in expectation by taking F large, as each logarithm is bounded by \(\pi\) and the scaled dot products by \(\pi^2 t\). The events about H used here depend on the pins. Their probability was bounded through the readings, without conditioning the box law on the readings. Thus the covariance in (7) is bounded by
+\[
+             C(1+n)^C \left(r^{-8}\log^4 t+R^{-8}\right),
+\]
+which proves (7) by the strict exponent choice. Summing (6) in (5) proves (1), and choosing the constant in (2) to make its log bound at most \(\log(1.030)\) proves (2).
