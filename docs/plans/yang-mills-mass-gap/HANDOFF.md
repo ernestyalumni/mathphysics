@@ -1,5 +1,9 @@
 # HANDOFF — Yang–Mills program
 
+## December 30 UTC — periodic SU(2) continuation
+
+[Start here for YM-R4C1 and YM-R4C2](R4-CONTINUATION.md). Both are paper deductions in review. The next target is a cutoff-uniform estimate for one winding character at a fixed physical multiple, YM-R4C2 (6a). Positivity of the rate and nontriviality of the continuum limit remain open.
+
 ## December 27. A gap and a string tension on a small twisted torus, proved in Lean; a gap criterion that asks nothing at rare boundary values
 
 **The four statuses are unchanged: nothing here is a statement about $\mathbb R^4$, and the mass gap of the four-dimensional theory is open.** [REVIEW-STATUS.md](REVIEW-STATUS.md) labels every note of this gathering. No person has reviewed any of it.
@@ -228,6 +232,8 @@ At the time of the follow-up, the shared checkout was `master` at 16e44a3 with u
 - 2026-11-15 — Session 3 started. Ernest asked which local models (claw-work llama.cpp profiles, or others) can take which packets. Working note: `notes/local-models.md` (written incrementally; read it first if this session was cut off).
 
 - 2026-11-15 — Codex continuation requested by Ernest: first Mac Mini connection and complete reporting to Fable while its usage renews. Read [CODEX-HANDOFF-2026-11-15.md](CODEX-HANDOFF-2026-11-15.md) and [07-CONTINUATION-ROADMAP.md](07-CONTINUATION-ROADMAP.md). Existing local-model work preserved. Mac discovered and ping succeeds, but TCP/22 refuses; no authenticated LAN connection yet. Added O02/R09 packets, manual stories, Mac bootstrap prompt and portable tracker repair; no provider-backed regeneration.
+
+- 2026-12-30 UTC — [Periodic seed handoff](R4-CONTINUATION.md). Both exact checkers matched. See the continuation note for the open estimate, review limits and replay commands.
 
 ## Codex follow-up, 16 November 2026 UTC
 
