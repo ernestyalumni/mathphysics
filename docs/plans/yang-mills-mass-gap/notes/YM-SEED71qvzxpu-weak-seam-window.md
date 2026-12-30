@@ -920,3 +920,84 @@ The relative entropy of the retained radial law against the truncated Gaussian r
 At any pins the true plaquette density against probability Haar is bounded by \(e^{12t}\). Condition on all links except one incident free link. Its six plaquettes give log-weight oscillation at most \(12t\), and the holonomy map of that link preserves Haar. The reference \(\nu_f\) has density at least \(e^{-Ct}\) by the principal branch, using \(1/6\le\tau^2\le1\) and the exponential-map volume factor at most one in Lie coordinates. These two bounds pass to angles. A discarded part of conditional mass \(\delta>0\), normalized separately, therefore has angle density relative to the reference at most \(e^{Ct}/\delta\). By convexity its charge is at most \(\delta(Ct+\log(1/\delta))\). This is negligible at typical pins by taking the confidence exponent large enough. At exceptional pins use the whole \(Ct\) estimate times their small probability. By invariance at the free base the true angular lifting to the raw matrix agrees with the reference, so these are also bounds for the raw one-face relative entropy. The retained and discarded measures need only be compared on angles before this lifting of the full law.
 
 Conditional independence gives (60) by the chain rule. Dropping exterior data cannot increase relative entropy. Splitting off the marginal term \(D(P_W\|\bigotimes_f\nu_f)\) leaves the mutual information with the exterior, which dominates \(I(W;Y\mid Z)\) by the information chain rule. This also recovers (51) on the improved range.
+
+## 16. Keeping a whole connected spatial patch
+
+For a single radial test §14.4 used all eight signs. With several loops based at one vertex, simultaneously reversing all three colors need not be a symmetry. There is a correction of order \(1/\sqrt t\) in the joint log density that is worth retaining. It depends only on the chosen patch and the geometry of the surrounding box. Keeping it extends the information bound to all the spatial links of a patch, including their relative color information.
+
+More precisely, for each \(0<\gamma<4/3\) there is \(\kappa>0\) such that in (60) we can use one connected spatial graph with at most \(t^\kappa\) edges per box, containing the central site at the central time. W records **all original link matrices** of these graphs. The reference for each graph is specified below. Its distance to other references is immaterial to the information bound. The same separation of the containing boxes is required. In particular this includes solid spatial cubes of side \(c t^{\kappa/3}\) with all internal edges. This statement concerns individual patches and separated families. It has no assertion for a dense covering with a shared exterior.
+
+### 16.1. Linear coordinates and the inverse map
+
+Work in the smaller full cube of §15. Let \(p\ge1\) bound the number of edges of the chosen graph. Take a spanning tree rooted at the central site. Each non-tree edge gives the loop from the root to its tail on the tree, through that edge, and back along the tree. A tree alone has exactly product Haar law by free site rotations, so assume there is at least one loop. Each word has length at most \(2p+1\), has a filling by at most \(C p^2\) plaquettes and stays in the central region, as do the filling faces. Take p small enough compared with R as specified below.
+
+Let E on the linear curl subspace record all these oriented circulation sums via the fillings. The resulting matrix \(G=EE^*\) acts identically and separately in each color. In the quadratic form sense,
+\[
+                   c I\preceq G\preceq C p^5 I .
+\]
+For the lower bound prescribe any circulation vector by varying only the private non-tree edges with those coefficients. The curl costs at most a constant times the Euclidean norm by bounded incidence, and belongs to the allowed curl space by §14.2. Pairing this right inverse against \(E^*\) proves the bound. The upper bound uses the first norms \(C p^2\) of the individual filling tests. The lift \(B=E^*G^{-1}\) satisfies
+\[
+        \|Bv\|_1\le O_L(p^3)|v|,\qquad
+        \|\mathcal B v\|_\infty\le O_L(p^3)|v|,\qquad
+        \|\mathcal B v\|_1\le O_L(R p^3)|v|,                       \tag{63}
+\]
+where \(\mathcal B v\) is the distributed link variation with curl \(Bv\). Use (34), Cauchy over the tests and (53). The column variable \(\dot\Phi\) has the same maximum and first-norm bounds. These maps are independent of all exterior values.
+
+Use \(y=E(dA),\ h=E H\), with the identical filling convention on the affine field. We have \(|h|\le O_L(p^3)h_0\) by the final reflected estimate and a polynomial union, \(h_0=r^{-2}R^\sigma\). Decompose \(Z=Z_\perp+B(y-h)\) as in §14.3. The Gaussian exponent is now \(-\tfrac12(y-h)^*G^{-1}(y-h)\). Take \(a=C_F p^3 L\). The Gaussian outside \(|w|\le a\) costs an arbitrarily small inverse power by a union over at most \(3p\) coordinates of variance at most \(C p^4\). The original typical completions have \(|y|\le a/2\) by filling. Use the retained fibers and restriction of §14.3 with these values. During inversion (63) permits \(O_L(p^6)\) changes in each field value and in the first norm of the curl. Impose \(p^6\le R^\epsilon\), so the derivative estimates of §15.2 still hold with logarithmic losses. In particular a partial column sum changes by at most \(O_L(R^\epsilon)\). Here and below the first and second derivative bounds with respect to y include respectively \(O_L(p^3)\) and \(O_L(p^6)\) from (63).
+
+Write \(w\) for the vector of true scaled logarithms of the rooted loops in the distributed frame. As in (56), on \(|y|\le2a\),
+\[
+ w=y+t^{-1/2}q(y)+e(y),\qquad
+ q_{i,c}\text{ is independent of all }y_{j,c}.
+\]
+The quadratic polynomial q comes from the ordered cross products, now with link fields \(A(0)+\mathcal B y\). With \(B_1=R^{1/2+\epsilon}\), conservative bounds are
+\[
+ \begin{split}
+ |q|&\le O_L(p^3 B_1^2),\quad
+ \|Dq\|\le O_L(p^6 B_1),\quad \|D^2 q\|\le O_L(p^9),\\
+ |e|+\|De\|&\le O_L(p^8 B_1^3/t).
+ \end{split}                                                       \tag{64}
+\]
+Indeed a degree-j product is bounded by the j-th power of \(C p B_1\) with logarithmic factors, times \(t^{(1-j)/2}\) in the scaled logarithm. This follows by summing the exponential series for the word and expanding the logarithm near one. For a derivative replace one link field by (63), sum the choices and allow \(\sqrt p\) for the output list. Higher degrees sum geometrically for the small growth of p below. Thus on \(|w|\le a\) the inverse exists on the selected ball and satisfies
+\[
+ \left|y-w+t^{-1/2}q(w)\right|\le O_L(p^{10}B_1^3/t),\qquad
+ \left|\log|\det D_w y|\right|\le O_L(p^{14}B_1^3/t).
+\]
+For the inverse substitute back once and use (64). For the determinant use \(\operatorname{Tr}Dq=0\) and bound the remaining trace by the dimension times the operator-norm error plus the squared first-order perturbation times the dimension.
+
+### 16.2. A deterministic cubic term
+
+Let \(\mathcal D\) be the four diagonal sign changes of three colors with determinant one, applied simultaneously to all words. These rotations are induced by quaternion conjugation. Write \([f](w)=|\mathcal D|^{-1}\sum_{D\in\mathcal D} f(Dw)\). The centered Gaussian with covariance G and the ball are invariant. Write \(\mathcal T_3(A)\) for the cubic energy coefficient before division by \(\sqrt t\) in §12.1. Let \(q^{[2]}(w)\) be the homogeneous quadratic part of q, obtained by using just \(\mathcal B w\) in the cross products. Set
+\[
+   P_3(w)=\big[\,w^*G^{-1}q^{[2]}(w)-\mathcal T_3(\mathcal B w)\,\big](w),   \tag{65}
+\]
+where the brackets mean averaging the polynomial as a function of its argument. In particular neither the pins nor \(Z_\perp\) enter \(P_3\).
+
+To check the comparison write \(D_0=h_0^2+B_1^4/t\). The log density relative to a fiber-dependent constant times the centered Gaussian is
+\[
+ w^*G^{-1}h -(\mathcal R(w)-\mathcal R(0))
+             +t^{-1/2}w^*G^{-1}q(w)+O_L(p^{20}D_0).              \tag{66}
+\]
+Indeed the inverse remainder in the Gaussian costs \(O_L(p^{13}B_1^3/t)\), the quadratic displacement term costs \(O_L(p^6 B_1^4/t)\), and the mixed term with h is paid by \(2h_0 B_1^2/\sqrt t\le D_0\). Use (47), (63) and the displacement bound for the change in the tilt. The Jacobian fits by (64). The displayed nonconstant terms are \(O_L(p^6)(h_0+B_1^2/\sqrt t)\) in absolute value, by the first derivative estimate for the tilt.
+
+The linear term averages to zero. For the last displayed term, the part of q of degree zero gives a linear term, and the part of degree one pairs two different colors since \(G^{-1}\) is color diagonal and \(q_{i,c}\) excludes every variable of color c. Both vanish on averaging. For the tilt expand at zero through the quadratic terms in w, retaining the homogeneous cubic from the energy exactly. Linear and mixed-color quadratic terms vanish on averaging. Each same-color quadratic term is bounded by (49) and (63), giving \(O_L(p^{12}R^{2+2\epsilon}/t)\) in total by grouping the three entire color vectors. To justify the Taylor error after retaining the cubic, the third derivative of the energy with its quadratic and cubic removed is bounded in each face by \(O_L(B_1/t)\) in link coordinates. Three variations \(\mathcal B w\) then cost \(O_L(p^{18} R B_1/t)\) after summing one first norm and two maximum norms. The third derivatives of the log Haar terms cost at most \(O_L(p^{18}R/t^{3/2})\) by (63), also for the column coordinates. Both fit \(O_L(p^{20}D_0)\). These estimates separate the deterministic part of degree three even when the unknown part of the field has no sign symmetry.
+
+Choose \(\kappa>0\) so small that
+\[
+ 100\kappa<\min\{\alpha\epsilon,
+             \alpha(4\rho-2\sigma)-\gamma/2,
+                  1-\alpha(2+4\epsilon)-\gamma/2\}.                \tag{67}
+\]
+The minimum is positive by (41). For \(p\le t^\kappa\) all the smallness conditions above hold. Exponentiating (66) and averaging the density therefore gives
+\[
+           1+t^{-1/2}P_3(w)+O_L(p^{20}D_0)
+\]
+up to its constant, with error \(o(t^{-\gamma/2})\). Indeed the square of the displayed terms of (66) fits the error. Also \(t^{-1/2}|P_3(w)|=o(1)\) uniformly on the ball, either by this expansion or by (63) in (65). The same comparison holds with \(\exp(P_3(w)/\sqrt t)\) as reference since the squared averaged correction fits the error.
+
+### 16.3. Returning to all link variables
+
+Take as reference the centered G Gaussian restricted to \(|w|\le a\), weighted by \(\exp(P_3(w)/\sqrt t)\) and normalized. Push it to the rooted loop matrices by exponentiation with scale \(1/\sqrt t\). Set tree links to identity and the remaining links to the loop matrices in the chosen orientations. Apply independent Haar site rotations to every vertex of the patch. Finally mix this law with independent product Haar of weight \(e^{-t}\). These choices are independent of the pins. The last mixture only costs \(-\log(1-e^{-t})\) in a forward relative entropy estimate on the retained part.
+
+Indeed every patch assignment is related to its tree-fixed representative by site rotations. Averaging over independent Haar site rotations first or last gives the same law, including after the four simultaneous color rotations. At fixed pins the original patch marginal is invariant under all of these site transformations because the vertices lie in the interior. Consequently one may take the restricted and discarded measures in the distributed coordinates, apply these averages separately, and recover the original law when they are recombined. For the retained part (66) and normalization give the uniform relative comparison on each fiber with the common corrected Gaussian. The relative entropy bound survives mixing over fibers and applying the common map back to link matrices.
+
+At arbitrary pins the original graph marginal has density at most \(e^{12pt}\) against product Haar, by conditioning on the complement of its edges and counting incident faces. The mixed reference has density at least \(e^{-t}\). Thus the discarded part and bad pins have negligible cost by the same argument as in §15.3, increasing the confidence exponent if needed. This proves (60) for the connected graphs. In particular, the estimate need not discard the relative orientation of two loop matrices at a common vertex.
