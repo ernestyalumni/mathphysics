@@ -1001,3 +1001,62 @@ Take as reference the centered G Gaussian restricted to \(|w|\le a\), weighted b
 Indeed every patch assignment is related to its tree-fixed representative by site rotations. Averaging over independent Haar site rotations first or last gives the same law, including after the four simultaneous color rotations. At fixed pins the original patch marginal is invariant under all of these site transformations because the vertices lie in the interior. Consequently one may take the restricted and discarded measures in the distributed coordinates, apply these averages separately, and recover the original law when they are recombined. For the retained part (66) and normalization give the uniform relative comparison on each fiber with the common corrected Gaussian. The relative entropy bound survives mixing over fibers and applying the common map back to link matrices.
 
 At arbitrary pins the original graph marginal has density at most \(e^{12pt}\) against product Haar, by conditioning on the complement of its edges and counting incident faces. The mixed reference has density at least \(e^{-t}\). Thus the discarded part and bad pins have negligible cost by the same argument as in §15.3, increasing the confidence exponent if needed. This proves (60) for the connected graphs. In particular, the estimate need not discard the relative orientation of two loop matrices at a common vertex.
+
+## 17. A constraint on thermally visible states
+
+One can use connected **spacetime** graphs in §16, under the same size and location restrictions. Every face has a spatial direction for the reflection of §5.1, and (42) and the final reflected estimate apply throughout the central part, including to a time index. A connected graph within \(t^\kappa\) steps of the center uses fillings in this region. The distributed coordinates include vertical as well as spatial edges, and the test variation on each private edge still gives an allowed curl by §14.2. The map \(\mathcal B\) preserves individual colors also on vertical links. All transformations lifting the graph to raw matrices are interior site rotations. Thus no other change is needed.
+
+Let \(\varphi_i\) be orthonormal transfer eigenvectors for the nonzero spectrum on raw Haar space, with probabilities \(p_i=\lambda_i(T)^m/Z_m\). Fix \(0<\gamma<4/3\). On a spatial slice take J separated patches as in §16. Include all the incident spatial plaquettes and the temporal plaquettes leading out of the slice in each graph budget, and take the same distant, time-translated patches at the opposite cut. For a bounded complex function f of the original patches, \(|f|\le1\), and fixed right translations \(g_e=\exp\theta_e\) supported on these patches, set
+\[
+       (B\psi)(x)= f(x)\psi(xg),\qquad
+       t\sum_e|\theta_e|^2\le C_*,\qquad
+       b=\operatorname{Tr}(T^m B)/Z_m .
+\]
+Then, with \(\kappa>0\) sufficiently small depending on \(\gamma\),
+\[
+ \boxed{\displaystyle
+       \sum_{i,j}\sqrt{p_i p_j}\,
+        \left|\langle\varphi_i,B\varphi_j\rangle-b\,\delta_{ij}\right|^2
+                            \le C_{\gamma,C_*} J t^{-\gamma}.}     \tag{68}
+\]
+This includes pure multipliers, joint functions of multiple patches, and translations at the fluctuation scale. The translations need not preserve the physical subspace. The sum tests their matrix elements between physical states.
+
+### 17.1. A single insertion
+
+In the full ordinary m-ring, denote by \(S(a)\) the part of the action consisting of the outgoing magnetic half on the selected slice and the outgoing temporal plaquettes, with the selected spatial links replaced there by \(x\exp(a\theta)\). Keep the temporal variables themselves unchanged. Replacing one transfer T by \(BT\) multiplies the path density by
+\[
+                   F_B=f(x)\exp(S(0)-S(1)).
+\]
+In particular \(E F_B=b\). This is an identity under the original ordinary probability, before integrating out temporal rungs. Only faces incident to a changed edge enter the difference.
+
+The moments of this insertion are bounded independently of the number of translations. Each second derivative of a face along the interpolation is bounded by a constant times t times the sum of the squared speeds of its spatial links, by the quaternion product rule. Bounded incidence gives \(\sup_a|S''(a)|\le C C_*\). For each real \(l\ge1\) Taylor expansion therefore gives
+\[
+ l(S(0)-S(1))\le S(0)-S(l)+C C_* l^2 .
+\]
+The expectation of \(\exp(S(0)-S(l))\) is \(\operatorname{Tr}(T^m U_l)/Z_m\) with \(U_l\psi(x)=\psi(x\exp(l\theta))\). This is nonnegative by the integral and at most one by unitarity and positivity of \(T^m\). Hence
+\[
+                         E |F_B|^l\le \exp(C C_*l^2).              \tag{69}
+\]
+The adjoint has multiplier \(\overline{f(xg^{-1})}\) and the inverse translation, so the same estimate holds.
+
+### 17.2. Opposite insertions
+
+Use (60) with \(\gamma<\gamma'<4/3\) to set the box size and graph budget. Let \(\mathcal E\) contain the exterior and boundaries of both groups of cubes. The two interiors are conditionally independent. Each group individually satisfies (60) at exponent \(\gamma'\) with this shared exterior, since one can drop observations outside that group's own cubes. For a complex reading F on one group bounded by D, the conditional mean has variance at most
+\[
+                      C D^2 J t^{-\gamma'} .
+\]
+Indeed center it at the mean under the common graph reference. Its absolute difference from that mean is at most twice D times conditional total variation. Square and use \(2\,{\rm TV}^2\le D_{\rm KL}\), which follows by reducing to the event where the first density exceeds the second and using the binary entropy inequality. Then integrate (60).
+
+Take \(D=t^{(\gamma'-\gamma)/2}\). Truncating the modulus of \(F_B\) at D changes it in \(L^2\) by an arbitrarily small inverse power, using a sufficiently high fixed moment in (69). Conditional expectation is an \(L^2\) contraction. The same variance estimate with right side \(C J t^{-\gamma}\) therefore holds for the full insertion and for the opposite adjoint insertion. By conditional independence and Cauchy their centered product in expectation is bounded in magnitude by this same quantity. On the other hand it equals
+\[
+      Z_m^{-1}\operatorname{Tr}
+                  \big((B-bI)T^{m/2}(B-bI)^*T^{m/2}\big),
+\]
+which is exactly the nonnegative sum in (68).
+
+For example, let \(P_d\) project onto the states of probability at least \(d>0\). Then
+\[
+                 \|P_d(B-bI)P_d\|_{\rm HS}
+                       \le C_{\gamma,C_*}\sqrt{J t^{-\gamma}/d}.
+\]
+The constants are uniform in B in the stated class. This also controls coherent superpositions within that spectral subspace. It allows many small-probability states, and even a second state of fixed probability may agree with the first on all the tested local observations. Thus the estimate supplies a constraint on possible failures of the thermal threshold. It does not bound their total thermal mass.
