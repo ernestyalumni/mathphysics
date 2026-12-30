@@ -359,3 +359,155 @@ For the product we need a separate small dependence estimate. Restrict both boxe
 Indeed in §3 only supports touching a changed edge need be summed, at most \(C^n O(R^3)\) at degree n by rooting at such an edge. For \(n\le L\) each local support loop fills in the bottom and its collar. In-box face chords are \(O_F(\sqrt L/\sqrt t)\) by (20) and the face Taylor bound. All other filling faces are pinned and have the same bound. Thus the log coefficient changes by at most \(C_F C^n L/t\) when varying one argument. This uses the vanishing of its first derivatives at the identity in tree coordinates with the other argument fixed, and the \(O(n^2)\) filling bound on each chord. Apply it to the two arguments in turn. Take the upper limit on s small enough for the remaining sum at \(n>L\). This proves (24).
 
 On the restricted product domain, the actual conditional density relative to the product law obtained by omitting the seam and normalizing each box is within \(\exp(\pm o(R^{-8}))\). Hence the conditional covariance of the two readings is \(o(R^{-8})\) times a polynomial in n. For this assertion, transfer each absolute first moment to the product law with the bounded density ratio, use factorization for the absolute product, and then compare both the product mean and the two individual means. Removing the restriction in the actual law is negligible by the cutoff probabilities. Finally the covariance of the two conditional means is bounded by the square of (23) up to the same negligible errors, since the subtracted Gaussian values are deterministic. This proves (7) by the exponent choices, hence (1)–(2) on the range (19).
+
+## 9. An ordinary-ring quantity across the remaining interval
+
+The following finite comparisons do not assume the local half-box estimates. They use the same actual geometry. The PI identified the signed score on the seam in the vacuum and excited states. We use ordinary repeated rings instead, including to control the error in the **positive variation** of that score's integral.
+
+Fix \(0<b<B<1\), for example \(.015,.030\). Define
+\[
+ u=\log(1+b),\quad v=\log(1+B),\quad
+ Y_j=\log Z_1-j^{-1}\log Z_j,\quad
+ d_j=j^{-1}\log(1+B^j),\quad j\ge2 .
+\]
+Then
+\[
+ \begin{split}
+      Y_j'(s)&=\sum_{e=1}^{k}
+             \big(E_{j,s} c_e-E_{1,s}c_e\big),\\
+          0\le z-Y_j&\le d_j\quad (S\le B).
+ \end{split}                                                        \tag{25}
+\]
+Here \(c_e\) is the actual electric face price on one marked seam and \(E_{j,s}\) is ordinary expectation on the ring with j repeats. Cyclic symmetry cancels the j in the derivative. With \(x_i=\lambda_i(Q_s)/\|Q_s\|\), \(z-Y_j=j^{-1}\log(1+\sum_{i>1} x_i^j)\). This proves the error by \(\sum_{i>1}x_i=S\).
+
+Starting from \(S=0\), a first traversal from b to B requires a signed integral of \(Y_j'\) at least \(v-u-d_j\). In fact \(Y_j\) itself must cross the observed interval \([u,v-d_j]\) if that has positive length. Thus a sufficient test using only ordinary seams is
+\[
+             \int_0^t 1_{\{u\le Y_j\le v-d_j\}}(Y_j')_+\,ds
+                                     < v-u-d_j .                  \tag{26}
+\]
+For the displayed example already \(j=2\) has positive width, since \((1.030)^2>(1.015)^2(1+.030^2)\). In (26) **sum the signed differences first**. Even at a fixed coupling, the positive part of the sum can be much smaller than a sum of absolute values. In the homogeneous spatial geometry the sum uses only the three directional means repeated V times. No monotonicity in s has been assumed.
+
+### 9.1. Error in the derivative on the true guard
+
+The following integration estimate controls repeated excursions into the guard:
+\[
+ \boxed{\displaystyle
+ \int_{\{0\le s\le t:\ S(s)\le B\}} |z'-Y_j'|\,ds
+                \le d_j+\frac{2 B^j}{1+B^j}\ k\log(1/J(t)).}       \tag{27}
+\]
+To see this set \(\kappa=-k(\log J)'\). Since the normalized electric eigenvalues increase, \(Q_s'+\kappa Q_s\succeq0\). Let \(\Lambda_s=\|Q_s\|\). It is nonincreasing because all positive ring integrals \(Z_j\) decrease, and their j-th roots converge to it. Its nonzero top is simple. Indeed with \(A=T^{(m-1)/2},\ D=E_s\), the nonzero eigenvalues of \(A D A\) are those of \(A^2 D\), with multiplicity, by exchanging the two factors \(A D,A\). The latter integral kernel is continuous and strictly positive, so the positive-kernel Perron theorem applies. This avoids requiring pointwise positivity of a fractional power. Alternatively use the positive integral product \(T^{m-1}E_s\) directly for the top.
+
+For \(s>0\) use an eigenbasis at the point and put
+\[
+ r_i=\langle i|(Q_s'+\kappa Q_s)|i\rangle/\Lambda_s,\quad
+ \tau=\sum_{i>1}x_i^j,\quad D_j=z-Y_j .
+\]
+Then \(r_i\ge0,\ r_1\le\kappa\) and
+\[
+            D_j'=\frac{\sum_{i>1}x_i^{j-1}r_i-\tau r_1}{1+\tau}
+                       \ge-\kappa(1-e^{-jD_j}).
+\]
+This follows by differentiating the powered trace and the simple top, so excited multiplicities cause no difficulty. The maps are smooth also through zero by the rank-one starting point and analytic transfer. The negative variation of \(\min(D_j,d_j)\) is at most \(k\log(1/J(t)) B^j/(1+B^j)\). Its positive variation is at most that plus \(d_j\) since it starts at zero. On \(S\le B\) the clipping does not affect the derivative almost everywhere. This proves (27). The Haar integral gives \(\log(1/J(t))=O(\log(2+t))\) by restricting to a ball of radius \((1+t)^{-1/2}\).
+
+### 9.2. Replacing the unknown guard
+
+Let \([x]_{u,v}=\max(u,\min(v,x))\). On the whole interval,
+\[
+             0\le [z]_{u,v}-[Y_j]_{u,v}\le d_j .                  \tag{28}
+\]
+For \(B\le S\le1\), use
+\(Y_j\ge\log(1+S)-j^{-1}\log(1+S^j)\), an increasing lower bound there. For \(S\ge1\), \(Y_j\ge(1-1/j)z\) follows from \(x_i^j\le x_i\), and at 1 the two lower bounds meet. This proves (28) together with (25).
+
+Suppose a differentiable approximation y of \(Y_j\) has at most D monotone pieces and
+\(\|y-Y_j\|_\infty+\int_0^t|y'-Y_j'|\le\delta\).
+The positive variations of \([z]_{u,v}\) and \([y]_{u,v}\) differ by at most
+\[
+         D(d_j+2\delta)+\delta+d_j+
+                         2kB^j\log(1/J(t)).                      \tag{29}
+\]
+Indeed on each increasing piece of y the positive variation of the clipped z is its endpoint gain plus its negative variation. Compare the endpoint gains by (28), with endpoint errors in \([-\delta,d_j+\delta]\). The negative variation there and the positive variation on decreasing pieces are together at most \(\int_{u\le z\le v}|z'-y'|\), paid by (27). The same proof applies to negative variation. This avoids any count of the true crossings, including grazing contacts.
+
+The positive variation of the logarithm of S on its guard is covered as well. Use the increasing map \(f(x)=\log(e^x-1)\) on \([u,v]\) after clipping. The endpoint errors and the adverse variations in the proof cost at most \(2(1+b)/b\) times (29), by the derivative bound for f. Thus (29) controls the actual integral
+\[
+              \int_{\{b\le S\le B\}}\big((\log S)'\big)_+\,ds .
+\]
+It uses the guard throughout, so no clipping convention for a logarithm at zero is needed. A value below \(\log(B/b)\) suffices. A finite interval enclosing the value need not decide an equality case.
+
+## 10. A finite contraction for the whole remaining guard
+
+This section is independent of the box estimates. Additional **Source-claims** are the positive polynomial cubature and deterministic section selection of SEED71qvzx (X), the spatial pivots of SEED71qvze §1 and the rational root-count procedure of SEED71qvzxb (XB) §§4–5. Compare PQ §§1–3. A parallel reader supplied the improved seam norm comparison.
+
+Take fixed rational \(0<b<B<1\), rational \(t\ge1\), precision index \(p\ge1\), and integers \(2\le h<d\le m-1\) with d odd. Set \(F=\log\operatorname{Tr}(T/\|T\|)^h,\ U=2+m+t+p\). There is a deterministic rational interval of width at most \(2^{-p}\) for the last integral of §9.2 including both directions separately if requested. Up to polynomial factors in U and the input bit lengths, the bit cost is bounded by
+\[
+ \exp\!\left\{C\left[d m^2\log U+ F+
+             \frac{h}{d-h}(F+V+p+\log U)\right]\right\}.          \tag{30}
+\]
+Constants may depend on the fixed guards. This counts the transfer entries needed to evaluate the entire guard. It does not imply a useful value or a practical runtime.
+
+### 10.1. A bound on the cost of inserting the seam
+
+Let \(\lambda=\|T\|\), with nonnegative unit top state \(\phi\). Uniformly on \(0\le s\le t\),
+\[
+       \|E_s\|/\langle\phi,E_s\phi\rangle
+                             \le C^V (1+t)^{9/2}.                   \tag{31}
+\]
+Here and below constants in this elementary bound can be taken effective. Put \(u=(1+t)^{-1/2}\); a Haar angle ball of radius u has mass at least \(u^3/16\) by radial integration. The same integral using \(1-\cos x\ge 2x^2/\pi^2\) gives \(J(v)\le16(1+v)^{-3/2}\). Test the ordinary transfer **before** site averaging on the normalized indicator of the product u-ball on all \(3V\) spatial links. Every face price in that kernel is at most \(8u^2\) there. The positive kernel before projection has a unique positive top state invariant by simultaneous site rotations, by simplicity and commutation. Hence the same norm holds after projection, and
+\[
+                   \lambda\ge c^V(1+t)^{-9V/2}.
+\]
+By retaining just the \(V-1\) bonds of a spanning tree in the gauge integral, \(\sup D_s\le J(s)^{V-1}\). By the triangular \(2V-2\) spatial plaquette pivots of SEED71qvze §1,
+\(\int M^2\le J(t)^{2V-2}\). Bounding the kernel by a multiple of \(M\otimes M\) therefore bounds the numerator.
+
+For the denominator we have pointwise
+\[
+              D_t\le C^V
+                \left(\frac{1+s}{1+t}\right)^{3(V-1)/2}D_s .
+\]
+For \(t\le2s\) use monotonicity and enlarge C. Otherwise hold the root gauge fixed. At any gauge array perturb every other site independently in an angle ball of radius \((1+s)^{-1/2}\) around its present value. The mean of each perturbing quaternion is real and at least \(1-1/(2(1+s))\). Hence the expected increase in the price sum is at most \(3V/(1+s)\), since each edge has distinct ends. Jensen and the ball masses bound the supremum of the s-integrand at the fixed root by \(C^V(1+s)^{3(V-1)/2}\) times its integral at that root. Multiply by the remaining weight at \(t-s\) and integrate, retaining a tree at \(t-s\). Finally average the root. Testing the resulting kernel comparison on \(\phi\) proves (31). For example the preceding elementary estimates allow \(C=2^{200}\) in (31).
+
+The same argument with a larger absolute constant applies to the positive polynomial transfers of X §2. Use uniform multiplicative comparisons to the continuous kernels, their respective positive top vectors and the exact cubature isometry. No approximation of an individual eigenvector is required.
+
+### 10.2. Polynomial values and derivatives
+
+For a positive integer w replace the ordinary steps and the seam by the polynomial kernels of X §2 of degree
+\[
+             l=C(1+\lceil t\rceil+w+\lceil\log_2(mj)\rceil)
+\]
+on each local factor. Use its exact rational cubature at degree \(12l\). This is the same grid for all s. In addition to the relative value estimate, a seam factor has log derivative error at most \(C e^{-c l}\) uniformly including s zero. Indeed for \(a=1+\operatorname{Re}U\) the error in replacing \(e^{sa}\) by its degree l sum \(P_l(sa)\) is, in the log derivative, \(-a(sa)^l/(l! P_l(sa))\). Use \(0\le a\le2\) and the large choice of l. Multiplying the \(O(jmV)\) factors therefore changes log values and first derivatives by at most \(\operatorname{poly}(U,j)e^{-cl}\). For the derivative, take expectations of the summed seam score of size at most \(2jk\) and use the uniform density ratio before integration. This works for both j and 1.
+
+Write G for the polynomial ordinary transfer with its scalar, \(E\) for the corresponding seam, \(\nu=\|G\|,\ P=G/\nu\). Write \(m-1=qd+2a\) with q the largest admissible positive odd integer, \(0\le a<d\). Use the X selection on \(K=G^d/\operatorname{Tr}G^d,\ \sigma=\|K\|\), obtaining \(0\preceq A\preceq K\) with trace residual at most \(\tau\). Then
+\[
+ C_1=P^{m-1},\quad \widehat C_1=P^a(A/\sigma)^q P^a,\qquad
+             \|C_1-\widehat C_1\|_1\le q\tau/\sigma
+\]
+by telescoping contractions. Put \(Q=E^{1/2}C_1 E^{1/2}\), and use the same sandwich for its approximation. The norm of Q is at least \(\langle\phi_g,E\phi_g\rangle\) by using \(C_1^{1/2}E C_1^{1/2}\) and the top vector of G. Thus the trace-norm error divided by \(\|Q\|\) is at most
+\[
+                 \xi=(q\tau/\sigma)\,2^{210V}(1+t)^5
+\]
+by (31). Telescoping the j-th power gives a relative trace error at most \(j\xi e^{j\xi}\), also with j replaced by 1. All ordinary normalizing scalars can be omitted since they cancel from the approximation to \(Y_j\).
+
+For a rational choice of tolerance take
+\(\tau=2^{-w-220V}\operatorname{Tr}K^2/[m j (2+\lceil t\rceil)^5]\).
+Use \(\sigma^2\le\operatorname{Tr}K^2\le\sigma\). The selection proof in PQ §2 or X §3 then bounds the log of the rank by
+\[
+           F+O\left(\frac{h}{d-h}(F+V+w+\log U+\log j)
+                            +\log(U+j+w)\right).                  \tag{32}
+\]
+Here \(\log M_h^g\le F+O(1)\) by the relative transfer comparison and \(1/\sigma=M_d^g\le M_h^g\). The actual selection needs neither F nor \(\nu\).
+
+After stripping scalar exponentials and common scales, each trace with and without compression is a polynomial of degree at most \(D_0=j k l\) in s. For the uncompressed polynomial P of either order, \(|P'/P|\le 2jk\) from the local shifted series. A relative value error \(\eta\) throughout \([0,t]\) therefore bounds the derivative of the polynomial difference at s by \(C(1+D_0)^3 jk\eta P(s)\). Indeed use an interval of length \(1/(2jk)\) containing s, on which P is at most \(eP(s)\). On rescaling to \([-1,1]\), the cosine coefficients of the difference polynomial in \(\cos\theta\) are bounded by twice its sup norm, while \(|(\cos(i\arccos x))'|\le i^2\) by the sine sum. This proves the derivative estimate including the endpoints. With \(\eta<1/2\) we also have the corresponding log derivative bound. The two compressed traces are positive on the full real interval.
+
+Consequently the compressed combination y of the two log traces has
+\[
+            \|y-Y_j\|_\infty+\int_0^t |y'-Y_j'|
+                   \le \operatorname{poly}(U,j,w)\,2^{-w}.
+\]
+There is no loss from the length of the shortest monotone piece. If the two compressed polynomials are \(P_1,P_j\), the sign of the derivative is that of \(jP'_1P_j-P_1P'_j\), giving at most \(2D_0+1\) pieces, or a constant function. Choose j and w each a sufficiently large fixed multiple of \(p+\lceil\log_2 U\rceil+1\), with the multiplier allowed to depend on the guards. This makes the explicit bound (29), including the final derivative factor for \(\log S\), at most \(2^{-p-3}\). Equivalently double the precision parameters until the elementary upper bounds just proved meet this tolerance, using the actual polynomial degrees. Only fixed polynomial factors multiply geometrically decreasing terms.
+
+### 10.3. Rational evaluation
+
+Use the section matrices of X. Between consecutive compressed copies the seam needs only the pinned matrix of \(G^{d+a} E G^{d+a}\) up to scalars, since a selected section is a column of \(G^d\). Internal repeated sections use their Gram matrices. The common \(m-1\) ordinary steps per repetition ensure that any stripped, s-independent scaling of the compressed copy cancels. The stripped seam scalar also cancels. Thus exact rational polynomial coefficients can be obtained by interpolation at \(D_0+1\) distinct rational points in \([0,t]\), using cylinders of length \(O(d)\) with a single changed step. The spatial sweep retains \(O(d m^2)\) labels. Primitive alphabets have polynomial sizes in l and the bit costs of signed matrix operations are polynomial in the rank and input sizes by X §§5–6.
+
+Apply the root-count procedure of XB §5 to the derivative numerator. On increasing pieces sum endpoint gains of the clipped y, composed with f for the log-S integral. On decreasing pieces use the opposite gains for the negative variation. Isolate real roots to sufficiently small rational intervals and omit their interiors with an error bounded by their total length times the derivative bound. This bound can be taken polynomial using the preceding derivative comparison and \(|Y_j'|\le4k\). There are only polynomially many retained intervals at each bisection depth, including when roots are multiple. Endpoint logarithms can be bounded by directed arithmetic after binary scaling. Clipping is Lipschitz even at equality, so no threshold equality test or minimum root separation is needed. Refining the arithmetic and omitted lengths to a combined error \(2^{-p-3}\) leaves slack for rational outward rounding to the requested width. This proves (30) by (32). For example taking \(h\asymp t^{1/200}\) in the range of PL (6) and \(d\asymp t^3\) gives log cost \(o(V)\) for fixed precision on the stated returns, conditionally on that short-time bound and with polynomial input bit lengths.
+
+The price of this evaluation can still be prohibitive. The estimates in §§1–8 certify a passing initial interval. Neither the ordinary-ring reduction nor the polynomial method proves that the remaining integral stays below its passing value for the physical sequence.
