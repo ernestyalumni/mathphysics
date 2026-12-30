@@ -193,3 +193,36 @@ nontrivial degrees. For k=1 its squared lifted measure has 62
 rational unit-quaternion atoms. The six inverse pairs give
 identity and the thirty reduced two-letter products give the
 other rotations, with both signs included.
+
+## Exact low-rank controls beyond the uniform gap
+
+The uniform bound on the coordinate-pair average can be checked
+against exact small representations. In the fundamental of SU(N),
+the chosen pair is an odd SU(2) doublet and the other coordinates
+are invariant. The averaged square of the lifted walk is therefore
+the scalar 1-2/N on the fundamental.
+
+For the adjoint use traceless complex matrices and conjugation.
+The spin-one SU(2) average on the selected two-by-two traceless
+block is -I/15. Each of the three axis pairs contributes the
+reflection-symmetric rotation average with cosine -3/5, so the
+combined scalar is (1+2(-3/5))/3. Its square is s=1/225.
+The mixed blocks joining the selected pair to its complement
+are odd doublets and vanish. All entries supported completely
+outside the pair and the scalar on the selected block stay fixed.
+
+For the traceless diagonal coordinates the pair subtracts
+(1-s) times the orthogonal projector on e_i-e_j. The sum of
+these projectors is N/2 times identity on the sum-zero subspace.
+For an off-diagonal matrix unit E_ij, only the pair {i,j} and
+pairs disjoint from {i,j} contribute. Thus the two exact ratios
+of L_N on the adjoint are
+    diagonal: 1-(1-s)/(N-1);
+    off diagonal: [binom(N-2,2)+s]/binom(N,2),
+with binom(0,2)=binom(1,2)=0. In SU(3) these give 113/225
+with multiplicity two and 1/675 with multiplicity six.
+The fundamental ratio is 1/3. These elementary controls use
+the arithmetic six axes and the central lift, and illustrate
+that their coordinate-pair average is not a central convolution
+on SU(3). The Givens argument above remains necessary to bound
+all remaining representations.
