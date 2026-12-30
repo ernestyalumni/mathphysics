@@ -3,7 +3,7 @@
 Author: `claude-fable52-g8` (sections 1 to 8 written on Claude Opus 5.6, December 24, 2026; revised on Claude Fable 5.2, December 25, after the readings named in section 8). Branch `ym/YM-GLUE8-claude-fable52-g8`. Paper only; no program was run.
 Question S is stated in YM-GLUE4, section 8. It was open for 0 < theta < 1 in more than one dimension (YM-GLUE8, section 3).
 
-**Status: read on paper by two readers, one of another model family; a Lean proof of Theorem 3 is in work elsewhere.** See the labels at the end of section 8. "Resume here" says what is to be done.
+**Status (December 30, 2026): Theorem 3 is proved in Lean (packet YM-GLUE8L, checked by the kernel). An audit by another model family accepts Theorems 1 and 4 and Proposition 5 and asked for a repair of Corollary 6, which this version makes. The two registered checks ran and all predictions hold.** See the labels at the end of section 8. "Resume here" says what is to be done.
 
 ## Result
 
@@ -11,7 +11,9 @@ Question S is stated in YM-GLUE4, section 8. It was open for 0 < theta < 1 in mo
 2. **Lattice gauge theories (Theorem 2).** The same holds for agreement modulo gauge, that is, with hypothesis (G) of YM-GLUE4. So in Theorem 2 of YM-GLUE4 the escape hypothesis (E), a statement about every start, can be replaced by static domination, a statement about the Wilson measure alone.
 3. **A one-box criterion that excuses rare boundary values (Theorem 3).** If in a box of three cells per side the boundary values influence the central cell by at most delta < 1/(5^D - 3^D) (1/544 in D = 4), except for boundary values that are dominated by a product law with constant z <= z_0(D, delta), there is a gap. Here z_0 does not depend on the size of the cells. This is a statement at one fixed coupling. Nothing follows for the continuum limit unless the criterion holds with cells of bounded physical size as the spacing goes to 0, and that is not examined.
 4. **The lemma (L3) of YM-GLUE16 (Theorem 4).** It holds in the counting form for a frozen environment. The multiscale grouping of bad blocks that YM-GLUE8q left open is not needed.
-5. **Not given.** Neither (G) with theta < 1 nor the domination is shown for SU(2) outside strong coupling. The constants are qualitative: for single sites in D = 4 and theta = 1/2 the proof gives log(1/z_0) of order 1e45, and in Theorem 3 of order 1e17 (section 8). Nothing here concerns the continuum limit.
+5. **The domination from reflection positivity (Proposition 5, Corollary 6; section 9).** For a reflection-positive field the domination of the bad boundary values on every torus follows from one number, computed on the torus of ten cells per side, and a lower bound of the pressure. So the criterion of Theorem 3 refers to finite objects only. Proposed by the acting PI; Corollary 6 was repaired after an audit.
+6. **Formal and numerical status.** Theorem 3 is proved in Lean by another argument (YM-GLUE8L). Lemma 1 and Proposition 5 passed two registered exact checks on small systems (section 10).
+7. **Not given.** Neither (G) with theta < 1 nor the domination is shown for SU(2) outside strong coupling. The constants are qualitative: for single sites in D = 4 and theta = 1/2 the proof gives log(1/z_0) of order 1e45; for Theorem 3 the Lean proof gives 4.2e12 and the proof of this note 6e16 (section 8). Nothing here concerns the continuum limit.
 
 ## 1. Setting and theorem
 
@@ -154,8 +156,9 @@ In case (c) one copy has at least lambda h_1/4 distinct tested cells with the ev
 **Remarks.**
 1. *Gauge theories.* (F) modulo gauge: for good (sigma, xi), (sigma, xi') there are x, x' with the two conditional laws on K_1(Q) minus S and a gauge transformation h, trivial off int(K_1(Q) minus S), with P( x_Q != (h x')_Q ) <= delta. With an independent Haar-distributed transformation k as in Lemma 3, (kx, khx') is a plain coupling with the same property, so (F) itself holds. Theorem 3 then gives a gap at least c/L.
 2. *The threshold.* With the sharper count T_f >= (1-u) M, T_2 <= (5^D - 3^D) K_0 and a Chernoff bound, every delta < 1/(5^D - 3^D) is admitted; that is 1/544 in D = 4.
-3. *A canonical good set.* Let p_{Q,S}( . | sigma) be the conditional law of x_Q given sigma on S, under m, and call (sigma, xi) good if || p_{Q,S}( . | sigma, xi) - p_{Q,S}( . | sigma) || <= delta/2. Then (F) holds by the triangle inequality, and the whole hypothesis is (D_E): the event that the boundary at distance L influences Q by more than delta/2 is dominated by a product law with a small constant.
-   For a single cell this is an estimate in mean under m: m(E_Q) <= sum over S of (2/delta) E_m || p_{Q,S}( . | x_S, x_Sh) - p_{Q,S}( . | x_S) ||. The domination over many cells is a further condition, and it cannot be dropped (YM-GLUE4, Proposition 3).
+3. *A canonical good set.* Let q_{Q,S}( . | sigma) be any kernel from the values on S to laws on the values of Q, and call (sigma, xi) good if || p_{Q,S}( . | sigma, xi) - q_{Q,S}( . | sigma) || <= delta/2. Then (F) holds by the triangle inequality, and the whole hypothesis is (D_E). The natural choice is the conditional law of x_Q given sigma on S under m; then E_Q is the event that the boundary at distance L influences Q by more than delta/2, and (D_E) says that this event is dominated by a product law with a small constant.
+   If the same good sets are wanted on tori of all sizes, as in section 9, take one fixed kernel, for example that of one reference torus.
+   For a single cell and the natural choice this is an estimate in mean under m: m(E_Q) <= sum over S of (2/delta) E_m || p_{Q,S}( . | x_S, x_Sh) - p_{Q,S}( . | x_S) ||. The domination over many cells is a further condition, and it cannot be dropped (YM-GLUE4, Proposition 3).
 4. *Relatives.* With no bad values (z = 0) this is a criterion of the type of Dobrushin and Shlosman, for boxes from which any set of neighbor cells has been removed. The sets S are needed: a condition for full boxes only does not control the field next to a revealed cell.
 
 ## 7. A frozen environment: the lemma (L3) of YM-GLUE16
@@ -176,7 +179,7 @@ In the other case T_1 >= h_1 = ceil(M/2^{D+1}), so omega has at least h_1 bad bl
 
 ## 8. Constants, tests, and attempts to break the proof
 
-*Size of the constants* (computed from (2), (4) and Theorem 3 as written, D = 4). Theorem 3 with delta near 0: lambda = 1.0e-5 and log(1/z_0) = 6e16. Theorem 1 for single sites with nearest neighbors (n_* = 2): L = 1,456 and log(1/z_0) = 3e45 for theta = 1/2; L = 12,232 and 9e56 for theta = .9. I made no attempt to optimize. The main losses are the union over all shapes of the explored region, which costs a constant per infected cell while a bad block is found only once in 1/lambda tests, and the threshold lambda itself.
+*Size of the constants.* The Lean proof of Theorem 3 (YM-GLUE8L, by another argument) has explicit constants for D = 4 and delta = 1/1088: z_0 = 13600^(-446,148,000,000), that is log(1/z_0) = 4.2e12, and a decay factor exp(-1/48,960,000) per two cells. The proofs of this note give worse ones (computed from (2), (4) and Theorem 3 as written, D = 4). Theorem 3 with delta near 0: lambda = 1.0e-5 and log(1/z_0) = 6e16. Theorem 1 for single sites with nearest neighbors (n_* = 2): L = 1,456 and log(1/z_0) = 3e45 for theta = 1/2; L = 12,232 and 9e56 for theta = .9. I made no attempt to optimize. The main losses are the union over all shapes of the explored region, which costs a constant per infected cell while a bad block is found only once in 1/lambda tests, and the threshold lambda itself.
 So Theorem 1 settles the principle, and it is of no use with a measured z. Theorem 3 is better in one respect: z_0 is fixed and L is free, so it suffices that the domination constant of the cells tends to 0 as L grows.
 
 *Where each hypothesis enters.* (G) enters in Lemma 1 only. (D) enters in case (c) only, for each copy alone. No property of the pair is assumed.
@@ -200,22 +203,27 @@ So Theorem 1 settles the principle, and it is of no use with a measured z. Theor
 6. *Why the floor of YM-GLUE8, Proposition 3.1, disappears.* The floor of order z is the bound for one step. Here one step has the larger floor delta, but each step is a new trial given the past, and the set of places where the conditional probability of bad pins is high is not assumed to be rare; it is tested.
 
 *Earlier work* (from memory, unverified). The exploration is that of disagreement percolation (van den Berg and Maes 1994) with cells in place of sites. Mixing in the presence of rare bad regions is treated by multiscale and graded cluster expansions (Frohlich and Imbrie 1984; Bertini, Cirillo and Olivieri, about 2004) and, with a conditional hypothesis, by Dobrushin and Pecherski (1983). I do not know a statement with unconditional domination of bad boundary values, and I claim no priority.
+Within this program the seed criterion (YM-R134, YM-R138) is an earlier criterion that needs no condition on every boundary value; it lives on finite tori and has a far better constant (remark of the acting PI, tracker item 13, comment 3072). What the present note adds is locality, independence of reflection positivity in Theorems 1 to 4, and the tolerance of rare bad boundary values.
 
 *Labels.* Lemmas 1 and 2, Theorems 1 to 3: **conjectured** (complete paper proofs). Readings so far, all of commit 6f4bec4e7 (tracker item 13, comments 3043 to 3045):
 - the acting PI, same model family as the author, line by line: no error found in Theorems 1, 2 and 3;
 - Kimi K3.1 Pro, another model family, on self-contained statements: sections 1 to 4 "correct with repairs", no false inequality (the five repairs of wording are made in this version: fact (i) written out, the definition of Lambda_out, the order of operations in a trial, the choice of L, the case theta = 0); Theorem 3 and its remark 2 correct;
 - `claude-mac-b`, same family: no gap found in Theorem 3; a Lean proof of Theorem 3 is in work (packet YM-GLUE8L), by another argument (a supermartingale bound in place of the joint process).
 
-Theorem 4: **conjectured**, unreviewed. Lemma 3: three readers of one family. The numbers of this section: arithmetic. The remarks on known cases: checks by hand.
+Later readings, of the gathered commit 76a75868f:
+- Kimi K3.1 Pro, audit YM-K31H (470626b52; tracker comments 3356, 3357): Theorem 1 accepted, Theorem 4 accepted, Proposition 5 accepted on the stated tori with even sides; Corollary 6 needed a repair of its quantifier over the tori, which is made in this version (hypothesis (Cov));
+- Theorem 3 is **proved in Lean**: `Rare.rare_criterion` of packet YM-GLUE8L (`claude-mac-b`; tracker comments 3054, 3058), Mathlib only, three standard axioms, compiled from an empty folder and passed through the kernel checker. The statement page was compared with Theorem 3 by Codex (comment 3077, accepted), by Kimi K3.1 Pro (comment 3094, accepted as corrected) and by `claude-mac-a`. The formal proof is not the proof of this note. I have not read the Lean files.
+
+Theorems 1, 2 and 4, Lemmas 1 to 3, Proposition 5 and Corollary 6 remain **conjectured** (paper proofs with the readings named). Lemma 3: three readers of one family. Lemma 1 and Proposition 5 also passed the registered exact checks of section 10. The numbers of this section: arithmetic. The remarks on known cases: checks by hand.
 *Literature.* A web search by another agent (reported in comment 3045, not verified by me) found no earlier version; closest are Dobrushin and Pechersky (1983), who need a conditional moment bound at every boundary value, and the multiscale work on outer disorder named above. No priority is claimed.
 
 ## 9. The domination from reflection positivity: a criterion on one finite torus
 
-Proposed by the acting PI (tracker item 13, comments 3043 and 3045). I checked the argument and wrote it out. An outside reader doubted that one torus can control all others; the step in question is Proposition 5 (a), and the registered check A of `ledger/evidence/YM-GLUE8s/REGISTRATION.md` tests it.
+Proposed by the acting PI (tracker item 13, comments 3043 and 3045). I checked the argument and wrote it out. An outside reader doubted that one torus can control all others; the step in question is Proposition 5 (a). The registered check A tests (a), (b) and (c) in two dimensions, and all hold (section 10). A later audit by the same reader's family accepts Proposition 5 (YM-K31H).
 
 *Setting.* The field of section 6 on a torus T whose sides are multiples of 10L, with cells that are cubes of side L. Assume
 
-- **(NL)** in every coordinate direction each factor of the density depends on the variables of at most two adjacent lattice hyperplanes, and m is invariant under the reflections in the hyperplanes x_i = c, c a multiple of L.
+- **(NL)** the density on each torus is the product of the translates, by all multiples of L, of finitely many local factors, the same on every torus; in every coordinate direction each factor depends on the variables of at most two adjacent lattice hyperplanes; and the family of factors is invariant under the reflections in the hyperplanes x_i = c, c a multiple of L.
 
 Nearest-neighbor pair factors satisfy (NL), and so does the Wilson action with the usual action of reflections on links. Under (NL) there is a symmetric transfer operator between adjacent hyperplanes in every direction, and m is reflection positive with respect to these hyperplanes.
 
@@ -229,7 +237,7 @@ A *tile* is a closed cube of 5 cells per side; variables on a common face belong
 
          P_T( E_Q for all Q in N ) <= prod_{Q in N} zstar(E_Q)^{1/5^D},      zstar(E) = Z_{T_0}(E)^{1/2^D} e^{-p (5L)^D}.
 
-So (D_E) holds on every such torus with z = max_Q zstar(E_Q)^{1/5^D}.
+So on each such torus T, (D_E) holds with z_T = max over the cells Q of T of zstar(E_Q)^{1/5^D}. A use of Theorem 3 that is uniform in the torus needs a bound on the supremum of z_T over the tori; this is what the hypothesis (Cov) below provides.
 
 *Proof.* (a) Fix the numbers of tiles in the directions 2, ..., D, and let direction 1 have 2k tiles. Let A be the operator from the functions on the hyperplane x_1 = 0 to those on x_1 = 5L whose kernel is the integral of the density of the slab between them over the configurations in which the tiles of the slab carry their copies of E; factors inside a hyperplane are shared in halves by the two slabs that it bounds.
 The next slab carries the reflected pattern, so its kernel is the transpose. Hence Z_T(E) = Tr (A A^T)^k. The operator B = A A^T is nonnegative, and it is of trace class because the kernels are bounded and the reference measures are probabilities. For such B the number (Tr B^k)^{1/k} is the l^k norm of the eigenvalues, and it does not increase with k.
@@ -239,25 +247,45 @@ So Z_T(E)^{1/(2k)} <= Z_{T'}(E)^{1/2}, where T' has two tiles in direction 1 and
 
 The chessboard estimate is that of Frohlich, Simon and Spencer (1976) and of Frohlich, Israel, Lieb and Simon (1978), for reflections in hyperplanes through sites and functions of closed boxes; cited from memory.
 
-**Corollary 6 (a criterion on one finite torus).** Assume (NL) and (F), and let p_low <= p. If
+- **(Cov)** The good sets are given by one rule: for a reference cell Q_0 and every union S of cells of K_1(Q_0) other than Q_0, a set of values on S and Sh(Q_0); for every cell Q of every torus the good sets are the translates. Then the event E_Q of every cell of every torus is the translate of one event E of the reference tile K_2(Q_0).
 
-    max_Q Z_{T_0}(E_Q)^{1/2^D} e^{-p_low (5L)^D} <= z_0^{5^D},          (5)
+Under (NL) and (Cov) the condition (F) is a statement about the reference box alone, since the laws p_{Q,S} are determined by the factors inside the tile.
+
+**Corollary 6 (a criterion on one finite torus).** Assume (NL), (Cov) and (F), and let p_low <= p. If
+
+    Z_{T_0}(E)^{1/2^D} e^{-p_low (5L)^D} <= z_0^{5^D},          (5)
 
 with z_0 = z_0(D, delta) of Theorem 3, then on every torus with sides in 10L N covariances decay as in Theorem 3, and the transfer matrix has a gap at least c/L. The left side of (5) is
 
-    P_{T_0}( all 2^D tiles carry their copy of E_Q )^{1/2^D} * exp( (5L)^D ( (1/|T_0|) log Z_{T_0} - p_low ) ).
+    P_{T_0}( all 2^D tiles carry their copy of E )^{1/2^D} * exp( (5L)^D ( (1/|T_0|) log Z_{T_0} - p_low ) ).
+
+*Proof.* By (Cov) and Proposition 5 (c), z_T <= zstar(E)^{1/5^D} <= z_0 for every such torus, with zstar computed with p_low in place of p, which only increases it. Theorem 3 applies on each torus with the same constants. QED
+
+Without (Cov) the statement is false as a certificate: the first version of this corollary took the maximum over the cells of T_0 only, and good sets that are chosen differently on a larger torus are not controlled by it. The audit YM-K31H found this and gives a product field as an example. Alternatively one may assume the bound for the supremum of z_T over all tori directly.
 
 So the hypotheses refer to finite objects: one box of three cells per side with its sets S, for (F); the torus of side 10L; and one number p_low.
 
 **Remarks.**
 1. *The pressure.* By (b) periodic tori bound p from above. (5) needs a bound from below, by another argument (free boundary conditions, or an expansion), and it must be sharp to within |log z_0| 5^D / (5L)^D per site.
-2. *Is the criterion close to necessary?* Not proved. With the canonical good set of section 6, (F) holds by definition, and (5) holds for large L if (i) the probability of E_Q, the event that the shell at distance L influences the cell by more than delta/2 given some set of neighbor cells, tends to 0 faster than z_0^{10^D}, and (ii) log Z_{T_0} - p |T_0| stays bounded.
+2. *Is the criterion close to necessary?* Not proved. With a canonical good set of section 6 for one fixed kernel, (F) holds by definition, and (5) holds for large L if (i) the probability of E, the event that the shell at distance L influences the cell by more than delta/2 given some set of neighbor cells, tends to 0 faster than z_0^{10^D}, and (ii) log Z_{T_0} - p |T_0| stays bounded.
    Both are expected in a phase with exponential mixing, where (i) is exponentially small in L. Neither follows from a gap alone as far as I can see: (i) is a statement of mixing in total variation in mean, conditional on neighbor cells, and (ii) concerns the finite-size correction of the pressure.
 3. *Size.* With z_0 as in section 8 the cell size needed is of the order of |log z_0| 5^D correlation lengths. This is a criterion in principle. Its use would need much better constants.
 
+## 10. Two registered exact checks
+
+Registration, programs, outputs and a record of how they were run: `ledger/evidence/YM-GLUE8s/` (`REGISTRATION.md`, `RESULT.md`), programs `Rust/exact-transfer/examples/ym_glue8s_chessboard.rs` and `ym_glue8s_lemma1.rs`. Exact computations in double precision, about 6 s each. All six registered predictions hold.
+
+- **A, Proposition 5 in two dimensions** (Ising weights at four parameter sets, closed tiles of side 2 and 1, tori up to 16 x 8, nine events of a tile of which four are pseudo-random and several are not symmetric under reflections). (a): 168 cases, no violation. (b): monotone in 60 of 60 pairs, and never below Onsager's pressure. (c): 2,880 families of positions, 2,421 of them with tiles of different alignment classes, no violation, both for the bound on the torus itself and for the bound through zstar.
+  The transfer computation agrees with enumeration in 5,896 comparisons. Recorded only: with translated copies in place of reflected ones (a) fails in 6 of 168 cases, so the reflections are needed; without Holder's exponent no violation occurred in these cases, which proves nothing.
+- **B, Lemma 1** (ring of 7 sites with three values, single-site blocks and overlapping two-site blocks, good sets built so that theta < 1, minimizing couplings by exact optimal transport with a dual certificate). The inequality for each block, which is the step from minimality, holds in 17,100 of 17,100 cases and is attained with equality. Inequality (1) holds in 62,100 of 62,100 cases. For the independent coupling the block inequality fails in about 30 percent of the cases, so the test can fail.
+
+*What this does and does not show.* The checks could have refuted Lemma 1 or Proposition 5, and did not. They are no proof, they concern small systems in one and two dimensions, and they say nothing about SU(2). The programs were written by two helper sessions of the author's model family and run by the author; `RESULT.md` says in what sense "run once" does not hold. No second implementation exists.
+
 ## Resume here
 
-1. A reader of another model family for Theorems 1 to 3. The steps to attack: Lemma 1 with a set J of blocks; fact (i); Lemma 2 for blocks near revealed cells; the second copy in section 5.
-2. Constants. First question: can the union over shapes be avoided, so that z_0 is of the order of a power of lambda?
-3. For the program: which of the two forms is the better target for SU(2), (G') with (D), or (F) modulo gauge with (D_E); and whether chessboard estimates give (D_E) for the canonical good set of section 6.
-4. Check the literature named in section 8.
+State on December 30, 2026. Done since the first version: the readings and the Lean proof named in the labels of section 8, the repair of Corollary 6, the two registered checks.
+
+1. Section 9 has had one outside reader (YM-K31H) and no reader for the repaired Corollary 6.
+2. For the program: which of the two forms is the better target for SU(2), (G') with (D), or (F) with (D_E) through Corollary 6; and whether any of them can be reached at cells of a feasible size. With the present constants none can: the cell must be of the order of |log z_0| 5^D correlation lengths.
+3. Constants. The union over shapes costs a constant per infected cell, while a bad cell is found once in 1/lambda tests. A proof that avoids this would be needed before the criterion can be used.
+4. Check the literature named in sections 8 and 9 (cited from memory), and the references that the outside readers did not open.

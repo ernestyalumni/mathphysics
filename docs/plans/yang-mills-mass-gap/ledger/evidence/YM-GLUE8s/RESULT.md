@@ -9,7 +9,7 @@ All six predictions hold.
 | Prediction | Outcome | Numbers |
 |---|---|---|
 | 1. Self-test of program A | pass | 5,896 comparisons of transfer against enumeration, largest relative discrepancy 5.4e-14 |
-| 2. (A1), one torus controls all | pass | 168 cases, no violation; 16 are equalities within 1e-12; smallest margin of the others 4.1e-3 in the logarithm |
+| 2. (A1), one torus controls all | pass | 168 cases, no violation; 16 are equalities within 1e-12; smallest margin of the others 4.1e-4 in the logarithm |
 | 3. (A2), pressure | pass | monotone in 60 of 60 pairs; at least Onsager's p on 33 of 33 tori (smallest excess 1.0e-4, on the largest torus) |
 | 4. (A3), chessboard bound with Holder's exponent | pass | 2,880 families (2,421 with mixed alignment classes), no violation; smallest margin .093 in the logarithm; the bound through z*: 2,160 cases, no violation |
 | 5. Lemma 1 for the minimizing coupling | pass | (B1): 17,100 inequalities, no failure, smallest margin -5.6e-17 (equality is attained); (B2): 62,100, no failure, smallest margin 5.2e-3 |
