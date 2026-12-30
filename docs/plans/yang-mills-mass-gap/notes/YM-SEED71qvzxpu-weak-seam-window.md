@@ -1225,3 +1225,51 @@ since each fine cell has volume at least \((c\Delta/\sqrt t)^{3k}\) and the tran
  +t^{-3/8} C^k \prod_i (L_i/\Delta)^3\right\}.                     \tag{82}
 \]
 In the last term \(3k\log(1/\Delta)\le C\eta_0\log t\) by (79) and \(k\log\log t=o(\log t)\) by (77). Choose \(\eta_0\) small enough that the term is \(O(t^{-1/4})\). In the middle term \(k/Q\le C\ell^6\log(2\ell)/\log t\), so choose the constant of (77) sufficiently small after fixing the widths. The square-root factors are absorbed by decreasing the exponential rate. This proves (78). In particular the physical result now covers arbitrary bounded measurements on a spatial region growing slowly in lattice units. Its side divided by m still tends to zero.
+
+## 20. A total square bound without the logarithmic loss
+
+The PI suggested a simpler spatial forest and a bound on the **sum** of squared template errors. Combining it with the two meshes of §19.4 replaces (77)–(78) by
+\[
+ \boxed{\displaystyle
+   \ell^6\le c\log t
+   \quad\Longrightarrow\quad
+   \sup_{\substack{\psi\in{\rm ran}\,P_d\\\|\psi\|=1}}
+  \left\|\operatorname{Tr}_{P^c}
+                  (|\psi\rangle\langle\psi|-\rho)\right\|_1
+       \le C_d\exp\!\left(-c'\frac{\log t}{\ell^3}\right).}        \tag{83}
+\]
+Here \(c,c'>0\) are fixed, \(d>0\) is fixed, and P is an arbitrary patch contained in a spatial cube of side \(\ell\ge2\). No Gaussian estimate on templates or choice of common return path for the shell is needed for this version. The use of (60) in §17 for estimating the translations is unchanged.
+
+### 20.1. The spatial filling
+
+Use a spatial cube with sites \(\{0,\ldots,b\}^3\), \(b\asymp\ell\), containing P strictly in its interior. As before use all edges with an interior endpoint as the enlarged subsystem. Each interior vertex takes its predecessor in direction one as parent, with roots at first coordinate zero. There are \(k\asymp\ell^3\) residual links. Use x and z as in §18.1.
+
+For a residual edge in direction two or three take the width-one rectangle down to first coordinate zero. Its long sides consist entirely of tree links or entirely of shell links, and its base is on the shell. This also works when one endpoint is on a side. In the fixed frame the rectangle thus gives a template depending only on z, with the chord error equal to the chord of the rectangle. For the residual edges in direction one, which run to first coordinate b, use the rectangle going to second coordinate zero, at the given third coordinate and extending from first coordinate zero to b. The side containing the tested edge consists otherwise of tree links. The other three sides lie on the shell, again giving a template.
+
+The first family has area at most b, with at most b uses of a plaquette for each orientation. The second has area at most \(b^2\), with at most b uses at fixed third coordinate by varying the second coordinate. In particular each plaquette occurs \(O(b)\) times in all. By contracting each rectangle one face at a time and using Cauchy,
+\[
+              t\sum_i |x_i-v_i(z)|^2
+                \le C b^3\sum_{f\ {\rm in\ cube}} t c_f .         \tag{84}
+\]
+The right side uses only \(O(b^3)\) spatial faces at a single time. For \(L_*^2=\lambda_*\log t\) with fixed small \(\lambda_*>0\), (4) gives
+\[
+    \Pr_\rho\!\left\{ t\sum_i|x_i-v_i(z)|^2>L_*^2\right\}
+               \le\exp(C b^3-c_1 L_*^2/b^3).                     \tag{85}
+\]
+Thus the purification argument gives \(\|K-K_0\|_1\le C_d\exp(C b^3-c_2 L_*^2/b^3)\) and \(K_0(x,y)=0\) when the Euclidean product distance exceeds \(2L_*/\sqrt t\).
+
+### 20.2. Keeping only nearby blocks
+
+Take the coarse mesh per factor comparable to \(L_*/\sqrt{kt}\). Every coarse cell has product diameter at most \(C L_*/\sqrt t\). As before call coarse cells neighbors when some point pair meets the support condition. There are at most \(C^k\) neighbors per cell. Indeed they lie in a product-distance ball of radius \(C L_*/\sqrt t\). For small radii h the Haar volume of such a ball is at most \((C h/\sqrt{k})^{3k}\). One proof integrates
+\(\exp(3k)\exp(-3k\sum_i |1-g_i|^2/h^2)\)
+over product Haar and uses the one-factor radial integral. Divide by the coarse cell volume lower bound. The neighboring-block projection therefore has trace-norm bound \(C^k\), by §19.4.
+
+Every pair in these neighboring cells corresponds to a translation with \(t\sum|\theta_i|^2\le C L_*^2\). Fix \(\lambda_*\) small enough for the \(t^{-3/8}\) estimate of §17.3. The conjugations by unchanged tree products preserve this speed exactly. Now \(Q_*=\log t/\ell^3\), and take a fine subdivision of mesh comparable to \(\Delta/\sqrt t\), with \(\Delta=e^{-\eta_0 Q_*}\). This is smaller than the coarse mesh for large t in the stated range. Using the estimate on the integral of the absolute kernel in (75) and even the crude product of k one-link ball volume bounds gives
+\[
+ \|K\|_1\le C_d\left(
+       \sqrt{k}\,\Delta+\exp(C b^3-c_2 L_*^2/b^3)
+                   +t^{-3/8}(C L_*/\Delta)^{3k}\right).           \tag{86}
+\]
+The middle term includes the loss \(C^k\) from keeping the nearby coarse blocks. The last term can be bounded by \(t^{-1/4}\) by choosing \(\eta_0\) small, since \(k Q_*\le C\log t\) and \(k\log\log t=o(\log t)\). In the middle term choose the small constant of (83) after fixing \(\lambda_*\), so \(C b^3\le c_2 L_*^2/(2b^3)\). Finally \(\log(k+1)=o(Q_*)\). This gives (83).
+
+Only a lower bound d on the included thermal probabilities is needed. The norm in (83) does not count the states omitted by that cutoff. Even the largest side allowed here is \(O((\log t)^{1/6})\) lattice steps while the spatial period is \(2m\) with \(\log m\asymp t\).
