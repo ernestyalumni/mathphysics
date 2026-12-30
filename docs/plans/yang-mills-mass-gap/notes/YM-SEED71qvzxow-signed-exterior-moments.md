@@ -145,3 +145,47 @@ Here \(S_J\) commutes with the full exchange. Both the entire law \(\nu\) and **
 One can also use smooth positive kernels if exact equality of the ordinary one-slice marginals is relaxed. Approximate h by smooth invariant functions bounded by one, then center and normalize in \(L^2(\pi_*)\). At each m choose a common approximation with squared supremum less than \(e^{1/m^2}\), possible by convergence of the first two moments before normalization. The resulting kernels stay strictly positive and the marked law bound \(2^l\) still holds. The one-dimensional identities are unchanged for the common new pair.
 
 Thus even exact recovery of the normalized odd sector and spatial exponential bounds would leave the comparison with the even sector unpaid in this class. The examples lack Wilson electric locality and the large short-time spectral count. They do not contradict any proposed four-dimensional Wilson threshold.
+
+## 6. A Wilson lower bound on a specified space of states
+
+The PI suggested applying §2 on a linear space of disjoint plaquettes. A direction-normalized noise predictor also treats all squarefree degrees simultaneously. In this section \(f_i=\operatorname{Re}F_i\) for spatial plaquette products \(F_i\). Choose \(M\ge cV\) vertex-disjoint plaquettes, each with a designated link, separated so no action face contains two designated links. A greedy packing suffices since each plaquette excludes only a bounded number of others. Let \(E_d\) be the span in raw Haar space of
+\[
+      \phi\prod_{i\in I}f_i,\qquad I\subseteq\{1,\ldots,M\},\quad
+                    |I|\le d.
+\]
+Write \(P_d\) for its orthogonal projection. For an absolute \(C\ge1\), the true Wilson operator satisfies
+\[
+             T/\lambda \succeq C^{-d} P_d,\qquad
+             \dim E_d=\sum_{j=0}^d {M\choose j},\quad 0\le d\le M.       \tag{5}
+\]
+In particular the rank-two example in §5 fails (5) already for \(d=1\). This is a lower comparison. It does not bound the late excited count from above.
+
+For a unit quaternion x, normalize \(x+t^{-1/2}G_e\) to length one. Its mean is \(a(t)x\), with \(a(t)\) bounded below by a positive constant for \(t\ge1\). Indeed after scaling by \(\sqrt t\), the projection of the normalized result on x is strictly increasing in the shift along x almost surely, and has mean zero at zero shift. Apply this normalization independently to the ambient noisy links of §2. Put \(q_i\) equal to the real part of the resulting plaquette divided by \(a(t)^4\). Independence gives \(E[q_i\mid X]=f_i\) and
+\[
+    \operatorname{Var}(q_i\mid X)
+               \le C\{(1-f_i^2)/t+t^{-2}\}.                          \tag{6}
+\]
+In fact the normalization changes x by at most \(2|G_e|/\sqrt t\) relative to its original value. By telescoping, the unit plaquette perturbation has second and fourth moments bounded by \(C/t,C/t^2\). Its component along the original unit plaquette equals minus half its squared chord. The projection of the real axis perpendicular to that plaquette has norm \(\sqrt{1-f_i^2}\). This proves (6) by testing the variance against the original real coordinate with the same scaling.
+
+On any ordinary periodic ring condition on all links except the designated links in one slice. Write \(\mathcal C\) for this data. The designated links are conditionally independent with densities proportional to \(\exp(r v\cdot x)\) for unit v and \(0\le r\le6t\), separately for each link. A face trace is a unit linear coordinate \(w\cdot x\) with w fixed by the data. For \(b=v\cdot w\),
+\[
+ \begin{split}
+ \operatorname{Var}(w\cdot x\mid\mathcal C)
+     &\ge c\{(1-b^2)/(1+r)+(1+r)^{-2}\},\\
+ E[1-(w\cdot x)^2\mid\mathcal C]
+     &\le C\{1-b^2+(1+r)^{-1}\}.
+ \end{split}                                                       \tag{7}
+\]
+To verify this, \(y=1-v\cdot x\) has density proportional to
+\(e^{-ry}\sqrt{y(2-y)}\) on \([0,2]\). Its integral is comparable to \((1+r)^{-3/2}\) by integration up to \(1/(1+r)\) and exponential integration for \(r\ge1\), with bounded r immediate. Both scaled intervals \((1+r)y\in[1/8,1/4],[1/2,3/4]\) have fixed positive mass, and \(Ey\le C/(1+r)\). Thus the longitudinal variance is at least \(c/(1+r)^2\), and each transverse variance \(E[y(2-y)]/3\) is at least \(c/(1+r)\). Cross covariances vanish by rotation symmetry. This gives the first bound. The second follows by projecting \(x=v+(x-v)\) perpendicular to w and using \(E|x-v|^2=2Ey\).
+
+Consequently at every pin the \(q_i\)'s are independent, have the same means as the \(f_i\)'s and satisfy
+\(\operatorname{Var}(q_i\mid\mathcal C)\le C\operatorname{Var}(f_i\mid\mathcal C)\) by (6)–(7). For any fixed multi-affine polynomial p of degree at most d, expand around these conditional means. Products of distinct sets of centered coordinates are orthogonal, for each of the two conditional laws. Thus
+\[
+                    E[p(q)^2]\le C^d E[p(f)^2].                     \tag{8}
+\]
+Conditional independence of the noises given X gives \(E[p(q)\mid X]=p(f)\). Both statements pass to the stationary slice law by taking the ring length to infinity at fixed box and coupling. All predictors here are bounded at fixed box. The dimension in (5) follows since the independent pivot coordinates vary over open intervals under product Haar, with \(\phi>0\).
+
+For a site-invariant real vector \(\phi h\) the Gaussian feature Cauchy inequality of §2 with predictor \(p(q)\) bounds its normalized quadratic form below by
+\(\langle\phi h,\phi p(f)\rangle^2/(C^d\|\phi p(f)\|^2)\).
+Take the supremum and use gauge projection, since both sides of (5) annihilate the orthogonal complement of the physical sector. Complex vectors follow by real and imaginary parts. This proves (5). In particular \(u_{M+1}\ge C^{-1}\), and the factor beyond \(2^{3r}\) in (4) is at most \(C_1^k\) for \(k\le M+1\) on the matched sequence, without using the longer count of SEED71qvzq. Its stronger low-energy information for smaller k remains useful.
