@@ -1,0 +1,286 @@
+YM-GLUE8s part B: Lemma 1 by exact optimal transport
+registration: ledger/evidence/YM-GLUE8s/REGISTRATION.md, part B, predictions 5 and 6
+ring of 7 sites, values 0, 1, 2; generator SplitMix64, master seed 0x594d474c55453853; the stream seeds are its successive outputs
+300 kept samples for each part and g, 4 cases for each sample; tolerance 1e-7 absolute; margin = right side - left side
+transport: primal-dual (Hungarian) method, integer duals; each solution is accepted only with u + v <= cost, duality gap < 1e-9, marginal error <= 1e-12, flow >= 0
+readings of the registration where it leaves a choice:
+  phi and the six entries of u are uniform and independent;
+  the factor 8 goes to one of the six unordered pairs of values, uniform, equal values included, and keeps psi symmetric;
+  the 9 pins are put in a uniform random order; the arc Lambda starts at a uniform site;
+  s and s' are drawn together and redrawn together until they differ at some site off Lambda;
+  part 2: the fourth case is a second arc of 4 sites with new s, s';
+  a sample with theta = 0 is discarded and counted (eps is not defined); this occurs in part 1, when the good pins are (l,r) and (r,l), which have the same block law;
+  |y - x_0| is the distance on the ring; the median of 300 values is the mean of the two middle ones.
+
+SELF-TEST of the transport solver and of the laws (stream seed 0x4797d49bbc6abd48)
+  by hand: supply (1/2, 1/2, 0), demand (0, 1/2, 1/2), cost |i - j|: optimum 1, solver 1.0
+  enumeration of all vertices, 3 x 3, random integer costs: 3000 problems, largest difference 1.110e-15
+  enumeration of all vertices, 3 x 4, random integer costs: 1000 problems, largest difference 8.882e-16
+  enumeration of all vertices, 4 x 4, random integer costs: 300 problems, largest difference 6.661e-16
+  product laws on 3 points, Hamming cost, against the sum of site distances: 40 problems, largest difference 1.110e-16
+  product laws on 9 points, Hamming cost, against the sum of site distances: 40 problems, largest difference 3.331e-16
+  product laws on 27 points, Hamming cost, against the sum of site distances: 40 problems, largest difference 4.441e-16
+  product laws on 81 points, Hamming cost, against the sum of site distances: 40 problems, largest difference 8.882e-16
+  laws of the model on 3, 9, 27, 81 points: equal laws cost exactly 0 in 100 of 100; largest |cost(p,q) - cost(q,p)| 8.882e-16; TV <= cost <= k TV: holds
+  laws on arcs of 1 to 4 sites against the conditional law from the weight of the whole ring: 400 problems, largest difference 1.221e-15; one site, pins exchanged, equal bit for bit: yes
+  certificates: 4761 solutions, 0 rejected; largest duality gap 5.274e-15, largest marginal error 7.216e-16, largest u + v - cost 0, smallest flow 0.0
+  SELF-TEST: PASS
+
+PART 1: blocks = single sites, b = 1, n_* = 2, cbar = 0.2; arcs of k = [1, 2, 3, 4] sites
+ g = 0.3 (stream seed 0xe141db83c5e6f5c3)
+  samples: drawn 324, kept 300; discarded: fewer than 2 good pins 12, theta >= 0.95 0, theta = 0 12
+  factor 8: in 177 of the 324 draws, in 153 of the 300 kept samples
+  number of good pins of the kept samples (number: samples): 2: 11, 3: 68, 4: 51, 5: 25, 6: 2, 7: 2, 8: 2, 9: 139; fewer than 9 in 161 of 300
+  theta: min 0.020260, median 0.256386, max 0.399459
+  cases 1200; s = s' on both neighbors of Lambda (equal laws, rho = 0 on Lambda) in 136
+  blocks 3000; eta_B > 0 for 1551 (eta_B = 1 for 1061); cases with some beta_B > 0.1: 574; largest beta_B 1.000000
+  largest rho on Lambda 0.967598; largest transport cost 3.629355
+  minimizing coupling:
+    (B1) tested 3000, failures 0, smallest margin 0.000e0 (0.000e0 among the 2643 with left side > 1e-6); margin < 0.05 in 1322 (1130 of them with left side > 1e-6)
+         k = 1: tested 300, failures 0, smallest margin 0.000e0, margin < 0.05 in 109; blocks with eta_B = 0 and left side > 1e-6: 124, left/right at most 1.000000, mean 0.6377
+         k = 2: tested 600, failures 0, smallest margin 0.000e0, margin < 0.05 in 237; blocks with eta_B = 0 and left side > 1e-6: 260, left/right at most 0.999587, mean 0.7214
+         k = 3: tested 900, failures 0, smallest margin 0.000e0, margin < 0.05 in 400; blocks with eta_B = 0 and left side > 1e-6: 355, left/right at most 0.999515, mean 0.7521
+         k = 4: tested 1200, failures 0, smallest margin 0.000e0, margin < 0.05 in 576; blocks with eta_B = 0 and left side > 1e-6: 512, left/right at most 0.998330, mean 0.7769
+    (B2) tested 9000, failures 0, smallest margin 5.175e-3 (2.990e-2 among the 7921 with left side > 1e-6); margin < 0.05 in 19 (6 of them with left side > 1e-6)
+  independent coupling:
+    (B1) tested 3000, failures 1614, smallest margin -6.649e-1 (-6.649e-1 among the 3000 with left side > 1e-6); margin < 0.05 in 1693 (1693 of them with left side > 1e-6)
+    (B2) tested 9000, failures 230, smallest margin -4.840e-1 (-4.840e-1 among the 9000 with left side > 1e-6); margin < 0.05 in 319 (319 of them with left side > 1e-6)
+  second minimizing coupling (the two laws exchanged; recorded only, not in the registration): rho differs from the first by more than 1e-9 in 0 of 1200 cases, at most by 3.331e-16
+    (B1) tested 3000, failures 0, smallest margin 0.000e0 (0.000e0 among the 2643 with left side > 1e-6); margin < 0.05 in 1322 (1130 of them with left side > 1e-6)
+    (B2) tested 9000, failures 0, smallest margin 5.175e-3 (2.990e-2 among the 7921 with left side > 1e-6); margin < 0.05 in 19 (6 of them with left side > 1e-6)
+ g = 0.8 (stream seed 0x9010bc59c95e17fb)
+  samples: drawn 341, kept 300; discarded: fewer than 2 good pins 24, theta >= 0.95 0, theta = 0 17
+  factor 8: in 164 of the 341 draws, in 136 of the 300 kept samples
+  number of good pins of the kept samples (number: samples): 2: 20, 3: 87, 4: 84, 5: 32, 6: 17, 7: 10, 8: 9, 9: 41; fewer than 9 in 259 of 300
+  theta: min 0.026869, median 0.326423, max 0.399014
+  cases 1200; s = s' on both neighbors of Lambda (equal laws, rho = 0 on Lambda) in 113
+  blocks 3000; eta_B > 0 for 2481 (eta_B = 1 for 1665); cases with some beta_B > 0.1: 938; largest beta_B 1.000000
+  largest rho on Lambda 0.968218; largest transport cost 3.690339
+  minimizing coupling:
+    (B1) tested 3000, failures 0, smallest margin 0.000e0 (0.000e0 among the 2688 with left side > 1e-6); margin < 0.05 in 498 (415 of them with left side > 1e-6)
+         k = 1: tested 300, failures 0, smallest margin 0.000e0, margin < 0.05 in 61; blocks with eta_B = 0 and left side > 1e-6: 61, left/right at most 1.000000, mean 0.6475
+         k = 2: tested 600, failures 0, smallest margin 0.000e0, margin < 0.05 in 79; blocks with eta_B = 0 and left side > 1e-6: 74, left/right at most 0.989554, mean 0.7327
+         k = 3: tested 900, failures 0, smallest margin 0.000e0, margin < 0.05 in 137; blocks with eta_B = 0 and left side > 1e-6: 125, left/right at most 0.984829, mean 0.6833
+         k = 4: tested 1200, failures 0, smallest margin 0.000e0, margin < 0.05 in 221; blocks with eta_B = 0 and left side > 1e-6: 168, left/right at most 0.996919, mean 0.7469
+    (B2) tested 9000, failures 0, smallest margin 6.243e-2 (6.340e-2 among the 8063 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+  independent coupling:
+    (B1) tested 3000, failures 729, smallest margin -6.659e-1 (-6.659e-1 among the 3000 with left side > 1e-6); margin < 0.05 in 802 (802 of them with left side > 1e-6)
+    (B2) tested 9000, failures 13, smallest margin -1.930e-1 (-1.930e-1 among the 9000 with left side > 1e-6); margin < 0.05 in 26 (26 of them with left side > 1e-6)
+  second minimizing coupling (the two laws exchanged; recorded only, not in the registration): rho differs from the first by more than 1e-9 in 1 of 1200 cases, at most by 2.139e-4
+    (B1) tested 3000, failures 0, smallest margin 0.000e0 (0.000e0 among the 2688 with left side > 1e-6); margin < 0.05 in 498 (415 of them with left side > 1e-6)
+    (B2) tested 9000, failures 0, smallest margin 6.243e-2 (6.340e-2 among the 8063 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+  EXAMPLE: the first kept sample of part 1 at this g
+    sample: draw 1 of the stream, generator state before it 0x9010bc59c95e17fb
+      phi = [1.185912503513141, 0.6639755856395236, 1.1360340995879652]
+      psi[0] = [1.318142385031752, 0.9133517990787889, 1.5275801219265528]
+      psi[1] = [0.9133517990787889, 1.5483185600022833, 1.7051268838382962]
+      psi[2] = [1.5275801219265528, 1.7051268838382962, 1.1576924856571766]
+      no factor 8
+      pins (left value, right value) in the order of the greedy rule: (2,1) (2,2) (0,2) (2,0) (1,1) (0,0) (1,2) (0,1) (1,0)
+      good pins: (0,0) (0,1) (0,2) (1,0) (1,1) (1,2) (2,0) (2,1) (2,2); c = 0.18569005638252045, theta = 0.3713801127650409
+    case: Lambda = sites [1]; s = 0.22111, s' = 2.00100 (site 0 first, a dot for a site of Lambda)
+      transport cost 0.000000
+      rho (site: value), minimizing coupling:        1: 0.000000
+      rho, second minimizing coupling:               1: 0.000000
+      rho, independent coupling:                     1: 0.633588
+      block [1], pin sites [0, 2]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.000000 <= 0.371380; second minimizing 0.000000 <= 0.371380; independent 0.633588 <= 0.371380 (fails)
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 1: t = 0.25: 0.000000 <= 4.018113; t = 0.5: 0.000000 <= 3.255847; t = 0.9: 0.000000 <= 2.363379
+    case: Lambda = sites [0, 1]; s = ..12012, s' = ..11112 (site 0 first, a dot for a site of Lambda)
+      transport cost 0.000000
+      rho (site: value), minimizing coupling:        0: 0.000000, 1: 0.000000
+      rho, second minimizing coupling:               0: 0.000000, 1: 0.000000
+      rho, independent coupling:                     0: 0.658135, 1: 0.621138
+      block [0], pin sites [6, 1]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.000000 <= 0.000000; second minimizing 0.000000 <= 0.000000; independent 0.658135 <= 0.115339 (fails)
+      block [1], pin sites [0, 2]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.000000 <= 0.000000; second minimizing 0.000000 <= 0.000000; independent 0.621138 <= 0.122209 (fails)
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 0: t = 0.25: 0.000000 <= 1.379469; t = 0.5: 0.000000 <= 0.951468; t = 0.9: 0.000000 <= 0.525152
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 1: t = 0.25: 0.000000 <= 1.470382; t = 0.5: 0.000000 <= 1.085143; t = 0.9: 0.000000 <= 0.672626
+    case: Lambda = sites [4, 5, 6]; s = 0001..., s' = 1121... (site 0 first, a dot for a site of Lambda)
+      transport cost 0.143301
+      rho (site: value), minimizing coupling:        4: 0.001387, 5: 0.013482, 6: 0.128432
+      rho, second minimizing coupling:               4: 0.001387, 5: 0.013482, 6: 0.128432
+      rho, independent coupling:                     4: 0.627508, 5: 0.653616, 6: 0.635009
+      block [4], pin sites [3, 5]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.001387 <= 0.002503; second minimizing 0.001387 <= 0.002503; independent 0.627508 <= 0.121370 (fails)
+      block [5], pin sites [4, 6]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.013482 <= 0.024106; second minimizing 0.013482 <= 0.024106; independent 0.653616 <= 0.234437 (fails)
+      block [6], pin sites [5, 0]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.128432 <= 0.188193; second minimizing 0.128432 <= 0.188193; independent 0.635009 <= 0.307060 (fails)
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 4: t = 0.25: 0.000727 <= 2.160116; t = 0.5: 0.000542 <= 1.560877; t = 0.9: 0.000131 <= 0.935202
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 5: t = 0.25: 0.007068 <= 2.160116; t = 0.5: 0.005266 <= 1.560877; t = 0.9: 0.001271 <= 0.935202
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 6: t = 0.25: 0.067333 <= 2.353924; t = 0.5: 0.050164 <= 1.865790; t = 0.9: 0.012112 <= 1.312977
+    case: Lambda = sites [2, 3, 4, 5]; s = 22....0, s' = 12....1 (site 0 first, a dot for a site of Lambda)
+      transport cost 0.143740
+      rho (site: value), minimizing coupling:        2: 0.000202, 3: 0.001681, 4: 0.013028, 5: 0.128829
+      rho, second minimizing coupling:               2: 0.000202, 3: 0.001681, 4: 0.013028, 5: 0.128829
+      rho, independent coupling:                     2: 0.656333, 3: 0.643837, 4: 0.650176, 5: 0.635535
+      block [2], pin sites [1, 3]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.000202 <= 0.000312; second minimizing 0.000202 <= 0.000312; independent 0.656333 <= 0.119554 (fails)
+      block [3], pin sites [2, 4]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.001681 <= 0.002457; second minimizing 0.001681 <= 0.002457; independent 0.643837 <= 0.242606 (fails)
+      block [4], pin sites [3, 5]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.013028 <= 0.024234; second minimizing 0.013028 <= 0.024234; independent 0.650176 <= 0.237567 (fails)
+      block [5], pin sites [4, 6]: beta(s) = 0.000000, beta(s') = 0.000000, eta = 0.000000
+        (B1) minimizing 0.128829 <= 0.188109; second minimizing 0.128829 <= 0.188109; independent 0.635535 <= 0.306421 (fails)
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 2: t = 0.25: 0.000106 <= 1.470382; t = 0.5: 0.000079 <= 1.085143; t = 0.9: 0.000019 <= 0.672626
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 3: t = 0.25: 0.000881 <= 1.379469; t = 0.5: 0.000657 <= 0.951468; t = 0.9: 0.000159 <= 0.525152
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 4: t = 0.25: 0.006830 <= 1.470382; t = 0.5: 0.005089 <= 1.085143; t = 0.9: 0.001229 <= 0.672626
+      (B2), minimizing, b = 1, n_* = 2, x_0 = 5: t = 0.25: 0.067541 <= 1.664189; t = 0.5: 0.050319 <= 1.390057; t = 0.9: 0.012149 <= 1.050401
+ g = 1.5 (stream seed 0x8dbae1909440b523)
+  samples: drawn 384, kept 300; discarded: fewer than 2 good pins 45, theta >= 0.95 0, theta = 0 39
+  factor 8: in 184 of the 384 draws, in 140 of the 300 kept samples
+  number of good pins of the kept samples (number: samples): 2: 28, 3: 108, 4: 89, 5: 32, 6: 11, 7: 0, 8: 13, 9: 19; fewer than 9 in 281 of 300
+  theta: min 0.031443, median 0.300809, max 0.399610
+  cases 1200; s = s' on both neighbors of Lambda (equal laws, rho = 0 on Lambda) in 129
+  blocks 3000; eta_B > 0 for 2679 (eta_B = 1 for 1860); cases with some beta_B > 0.1: 1025; largest beta_B 1.000000
+  largest rho on Lambda 0.998368; largest transport cost 3.991906
+  minimizing coupling:
+    (B1) tested 3000, failures 0, smallest margin 0.000e0 (0.000e0 among the 2642 with left side > 1e-6); margin < 0.05 in 318 (222 of them with left side > 1e-6)
+         k = 1: tested 300, failures 0, smallest margin 0.000e0, margin < 0.05 in 59; blocks with eta_B = 0 and left side > 1e-6: 54, left/right at most 1.000000, mean 0.6565
+         k = 2: tested 600, failures 0, smallest margin 0.000e0, margin < 0.05 in 46; blocks with eta_B = 0 and left side > 1e-6: 41, left/right at most 0.994967, mean 0.6160
+         k = 3: tested 900, failures 0, smallest margin 0.000e0, margin < 0.05 in 91; blocks with eta_B = 0 and left side > 1e-6: 64, left/right at most 0.997603, mean 0.5790
+         k = 4: tested 1200, failures 0, smallest margin 0.000e0, margin < 0.05 in 122; blocks with eta_B = 0 and left side > 1e-6: 80, left/right at most 0.991304, mean 0.5948
+    (B2) tested 9000, failures 0, smallest margin 9.367e-3 (4.438e-2 among the 7923 with left side > 1e-6); margin < 0.05 in 5 (2 of them with left side > 1e-6)
+  independent coupling:
+    (B1) tested 3000, failures 488, smallest margin -6.575e-1 (-6.575e-1 among the 3000 with left side > 1e-6); margin < 0.05 in 541 (541 of them with left side > 1e-6)
+    (B2) tested 9000, failures 13, smallest margin -3.005e-1 (-3.005e-1 among the 9000 with left side > 1e-6); margin < 0.05 in 17 (17 of them with left side > 1e-6)
+  second minimizing coupling (the two laws exchanged; recorded only, not in the registration): rho differs from the first by more than 1e-9 in 2 of 1200 cases, at most by 8.221e-3
+    (B1) tested 3000, failures 0, smallest margin 0.000e0 (0.000e0 among the 2642 with left side > 1e-6); margin < 0.05 in 318 (222 of them with left side > 1e-6)
+    (B2) tested 9000, failures 0, smallest margin 9.367e-3 (4.438e-2 among the 7923 with left side > 1e-6); margin < 0.05 in 5 (2 of them with left side > 1e-6)
+
+PART 2: blocks = pairs of adjacent sites, b = 2, n_* = 3, cbar = 0.15; arcs of k = [2, 3, 4, 4] sites
+ g = 0.3 (stream seed 0x894a1370bc34b4d7)
+  samples: drawn 415, kept 300; discarded: fewer than 2 good pins 115, theta >= 0.95 0, theta = 0 0
+  factor 8: in 215 of the 415 draws, in 100 of the 300 kept samples
+  number of good pins of the kept samples (number: samples): 2: 49, 3: 20, 4: 69, 5: 23, 6: 3, 7: 0, 8: 2, 9: 134; fewer than 9 in 166 of 300
+  theta: min 0.027110, median 0.224119, max 0.299455
+  cases 1200; s = s' on both neighbors of Lambda (equal laws, rho = 0 on Lambda) in 97
+  blocks 2700; eta_B > 0 for 1454 (eta_B = 1 for 1122); cases with some beta_B > 0.1: 634; largest beta_B 1.000000
+  largest rho on Lambda 0.926167; largest transport cost 3.635472
+  minimizing coupling:
+    (B1) tested 2700, failures 0, smallest margin 0.000e0 (0.000e0 among the 2497 with left side > 1e-6); margin < 0.05 in 1148 (1056 of them with left side > 1e-6)
+         k = 2: tested 300, failures 0, smallest margin 0.000e0, margin < 0.05 in 128; blocks with eta_B = 0 and left side > 1e-6: 139, left/right at most 1.000000, mean 0.7825
+         k = 3: tested 600, failures 0, smallest margin 0.000e0, margin < 0.05 in 247; blocks with eta_B = 0 and left side > 1e-6: 254, left/right at most 0.999883, mean 0.7787
+         k = 4: tested 1800, failures 0, smallest margin 0.000e0, margin < 0.05 in 773; blocks with eta_B = 0 and left side > 1e-6: 761, left/right at most 0.999810, mean 0.7973
+    (B2) tested 11700, failures 0, smallest margin 6.576e-2 (6.576e-2 among the 10736 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+  independent coupling:
+    (B1) tested 2700, failures 1332, smallest margin -1.331e0 (-1.331e0 among the 2700 with left side > 1e-6); margin < 0.05 in 1342 (1342 of them with left side > 1e-6)
+    (B2) tested 11700, failures 88, smallest margin -2.963e-1 (-2.963e-1 among the 11700 with left side > 1e-6); margin < 0.05 in 148 (148 of them with left side > 1e-6)
+  second minimizing coupling (the two laws exchanged; recorded only, not in the registration): rho differs from the first by more than 1e-9 in 0 of 1200 cases, at most by 4.441e-16
+    (B1) tested 2700, failures 0, smallest margin 0.000e0 (0.000e0 among the 2497 with left side > 1e-6); margin < 0.05 in 1148 (1056 of them with left side > 1e-6)
+    (B2) tested 11700, failures 0, smallest margin 6.576e-2 (6.576e-2 among the 10736 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+ g = 0.8 (stream seed 0x25f22020db57a0bb)
+  samples: drawn 505, kept 300; discarded: fewer than 2 good pins 205, theta >= 0.95 0, theta = 0 0
+  factor 8: in 243 of the 505 draws, in 128 of the 300 kept samples
+  number of good pins of the kept samples (number: samples): 2: 151, 3: 26, 4: 69, 5: 17, 6: 7, 7: 0, 8: 2, 9: 28; fewer than 9 in 272 of 300
+  theta: min 0.024439, median 0.236424, max 0.299758
+  cases 1200; s = s' on both neighbors of Lambda (equal laws, rho = 0 on Lambda) in 114
+  blocks 2700; eta_B > 0 for 2380 (eta_B = 1 for 1908); cases with some beta_B > 0.1: 1033; largest beta_B 1.000000
+  largest rho on Lambda 0.940153; largest transport cost 3.701224
+  minimizing coupling:
+    (B1) tested 2700, failures 0, smallest margin -5.551e-17 (-5.551e-17 among the 2446 with left side > 1e-6); margin < 0.05 in 296 (235 of them with left side > 1e-6)
+         k = 2: tested 300, failures 0, smallest margin -5.551e-17, margin < 0.05 in 68; blocks with eta_B = 0 and left side > 1e-6: 54, left/right at most 1.000000, mean 0.7835
+         k = 3: tested 600, failures 0, smallest margin 0.000e0, margin < 0.05 in 52; blocks with eta_B = 0 and left side > 1e-6: 53, left/right at most 0.996276, mean 0.6552
+         k = 4: tested 1800, failures 0, smallest margin 0.000e0, margin < 0.05 in 176; blocks with eta_B = 0 and left side > 1e-6: 159, left/right at most 0.999992, mean 0.7486
+    (B2) tested 11700, failures 0, smallest margin 7.084e-2 (1.399e-1 among the 10542 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+  independent coupling:
+    (B1) tested 2700, failures 459, smallest margin -1.314e0 (-1.314e0 among the 2700 with left side > 1e-6); margin < 0.05 in 482 (482 of them with left side > 1e-6)
+    (B2) tested 11700, failures 10, smallest margin -8.770e-2 (-8.770e-2 among the 11700 with left side > 1e-6); margin < 0.05 in 19 (19 of them with left side > 1e-6)
+  second minimizing coupling (the two laws exchanged; recorded only, not in the registration): rho differs from the first by more than 1e-9 in 3 of 1200 cases, at most by 3.462e-4
+    (B1) tested 2700, failures 0, smallest margin -5.551e-17 (-5.551e-17 among the 2446 with left side > 1e-6); margin < 0.05 in 296 (235 of them with left side > 1e-6)
+    (B2) tested 11700, failures 0, smallest margin 7.084e-2 (1.399e-1 among the 10542 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+  EXAMPLE: the first kept sample of part 2 at this g
+    sample: draw 2 of the stream, generator state before it 0xe41028e54dded64a
+      phi = [0.8820549359795907, 0.9080762040412103, 1.4399263301503056]
+      psi[0] = [2.0919557286776524, 1.9740381929911575, 1.5164386784119102]
+      psi[1] = [1.9740381929911575, 0.6703883655437861, 0.489976794986892]
+      psi[2] = [1.5164386784119102, 0.489976794986892, 0.5620515550513759]
+      no factor 8
+      pins (left value, right value) in the order of the greedy rule: (2,2) (2,0) (1,2) (1,0) (0,1) (1,1) (0,0) (0,2) (2,1)
+      good pins: (1,1) (1,2) (2,1) (2,2); c = 0.06867134440446679, theta = 0.13734268880893358
+    case: Lambda = sites [5, 6]; s = 12022.., s' = 20010.. (site 0 first, a dot for a site of Lambda)
+      transport cost 0.238733
+      rho (site: value), minimizing coupling:        5: 0.201724, 6: 0.037009
+      rho, second minimizing coupling:               5: 0.201724, 6: 0.037009
+      rho, independent coupling:                     5: 0.622089, 6: 0.481979
+      block [5, 6], pin sites [4, 0]: beta(s) = 0.000000, beta(s') = 1.000000, eta = 1.000000
+        (B1) minimizing 0.238733 <= 2.137343; second minimizing 0.238733 <= 2.137343; independent 1.104068 <= 2.137343
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 5: t = 0.25: 0.156213 <= 4.892872; t = 0.5: 0.126965 <= 4.120776; t = 0.9: 0.036323 <= 3.326479
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 6: t = 0.25: 0.028660 <= 4.892872; t = 0.5: 0.023294 <= 4.120776; t = 0.9: 0.006664 <= 3.326479
+    case: Lambda = sites [5, 6, 0]; s = .1220.., s' = .0212.. (site 0 first, a dot for a site of Lambda)
+      transport cost 0.440076
+      rho (site: value), minimizing coupling:        5: 0.194016, 6: 0.007921, 0: 0.238139
+      rho, second minimizing coupling:               5: 0.194016, 6: 0.007921, 0: 0.238139
+      rho, independent coupling:                     5: 0.602071, 6: 0.594838, 0: 0.594773
+      block [5, 6], pin sites [4, 0]: beta(s) = 1.000000, beta(s') = 0.463475, eta = 1.000000
+        (B1) minimizing 0.201937 <= 2.085025; second minimizing 0.201937 <= 2.085025; independent 1.196909 <= 2.109515
+      block [6, 0], pin sites [5, 1]: beta(s) = 0.465403, beta(s') = 1.000000, eta = 1.000000
+        (B1) minimizing 0.246060 <= 2.081995; second minimizing 0.246060 <= 2.081995; independent 1.189610 <= 2.110016
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 5: t = 0.25: 0.150245 <= 5.869622; t = 0.5: 0.122114 <= 5.041416; t = 0.9: 0.034935 <= 4.125094
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 6: t = 0.25: 0.006134 <= 6.045351; t = 0.5: 0.004985 <= 5.402484; t = 0.9: 0.001426 <= 4.775238
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 0: t = 0.25: 0.184413 <= 5.760098; t = 0.5: 0.149885 <= 4.896071; t = 0.9: 0.042880 <= 3.988731
+    case: Lambda = sites [5, 6, 0, 1]; s = ..222.., s' = ..120.. (site 0 first, a dot for a site of Lambda)
+      transport cost 0.335365
+      rho (site: value), minimizing coupling:        5: 0.207131, 6: 0.050130, 0: 0.019208, 1: 0.058897
+      rho, second minimizing coupling:               5: 0.207131, 6: 0.050130, 0: 0.019208, 1: 0.058897
+      rho, independent coupling:                     5: 0.606141, 6: 0.588008, 0: 0.609401, 1: 0.482086
+      block [5, 6], pin sites [4, 0]: beta(s) = 0.538498, beta(s') = 1.000000, eta = 1.000000
+        (B1) minimizing 0.257260 <= 2.069990; second minimizing 0.257260 <= 2.069990; independent 1.194148 <= 2.110520
+      block [6, 0], pin sites [5, 1]: beta(s) = 0.888781, beta(s') = 0.843167, eta = 1.000000
+        (B1) minimizing 0.069337 <= 2.018268; second minimizing 0.069337 <= 2.018268; independent 1.197408 <= 2.074730
+      block [0, 1], pin sites [6, 2]: beta(s) = 0.538498, beta(s') = 0.588627, eta = 1.000000
+        (B1) minimizing 0.078105 <= 2.072114; second minimizing 0.078105 <= 2.072114; independent 1.091487 <= 2.109051
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 5: t = 0.25: 0.160400 <= 6.587914; t = 0.5: 0.130368 <= 5.557360; t = 0.9: 0.037297 <= 4.428961
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 6: t = 0.25: 0.038820 <= 7.022101; t = 0.5: 0.031552 <= 6.323125; t = 0.9: 0.009026 <= 5.573853
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 0: t = 0.25: 0.014874 <= 7.022101; t = 0.5: 0.012089 <= 6.323125; t = 0.9: 0.003459 <= 5.573853
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 1: t = 0.25: 0.045610 <= 6.587914; t = 0.5: 0.037070 <= 5.557360; t = 0.9: 0.010605 <= 4.428961
+    case: Lambda = sites [1, 2, 3, 4]; s = 2....01, s' = 2....22 (site 0 first, a dot for a site of Lambda)
+      transport cost 0.268420
+      rho (site: value), minimizing coupling:        1: 0.002277, 2: 0.011197, 3: 0.048254, 4: 0.206692
+      rho, second minimizing coupling:               1: 0.002277, 2: 0.011197, 3: 0.048254, 4: 0.206692
+      rho, independent coupling:                     1: 0.500386, 2: 0.606911, 3: 0.588585, 4: 0.605921
+      block [1, 2], pin sites [0, 3]: beta(s) = 0.586752, beta(s') = 0.538498, eta = 1.000000
+        (B1) minimizing 0.013473 <= 2.003314; second minimizing 0.013473 <= 2.003314; independent 1.107297 <= 2.040419
+      block [2, 3], pin sites [1, 4]: beta(s) = 0.820663, beta(s') = 0.888781, eta = 1.000000
+        (B1) minimizing 0.059451 <= 2.014350; second minimizing 0.059451 <= 2.014350; independent 1.195496 <= 2.075972
+      block [3, 4], pin sites [2, 5]: beta(s) = 1.000000, beta(s') = 0.538498, eta = 1.000000
+        (B1) minimizing 0.254946 <= 2.069440; second minimizing 0.254946 <= 2.069440; independent 1.194507 <= 2.110349
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 1: t = 0.25: 0.001763 <= 6.458685; t = 0.5: 0.001433 <= 5.355011; t = 0.9: 0.000410 <= 4.181587
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 2: t = 0.25: 0.008671 <= 6.912577; t = 0.5: 0.007047 <= 6.177779; t = 0.9: 0.002016 <= 5.437490
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 3: t = 0.25: 0.037368 <= 7.022101; t = 0.5: 0.030371 <= 6.323125; t = 0.9: 0.008689 <= 5.573853
+      (B2), minimizing, b = 2, n_* = 3, x_0 = 4: t = 0.25: 0.160061 <= 6.697438; t = 0.5: 0.130093 <= 5.702705; t = 0.9: 0.037218 <= 4.565324
+ g = 1.5 (stream seed 0x405f74e255437e1d)
+  samples: drawn 680, kept 300; discarded: fewer than 2 good pins 380, theta >= 0.95 0, theta = 0 0
+  factor 8: in 367 of the 680 draws, in 182 of the 300 kept samples
+  number of good pins of the kept samples (number: samples): 2: 153, 3: 40, 4: 73, 5: 8, 6: 4, 7: 0, 8: 5, 9: 17; fewer than 9 in 283 of 300
+  theta: min 0.005123, median 0.235306, max 0.299943
+  cases 1200; s = s' on both neighbors of Lambda (equal laws, rho = 0 on Lambda) in 113
+  blocks 2700; eta_B > 0 for 2481 (eta_B = 1 for 1912); cases with some beta_B > 0.1: 1061; largest beta_B 1.000000
+  largest rho on Lambda 0.997689; largest transport cost 3.972787
+  minimizing coupling:
+    (B1) tested 2700, failures 0, smallest margin -5.551e-17 (-5.551e-17 among the 2463 with left side > 1e-6); margin < 0.05 in 233 (172 of them with left side > 1e-6)
+         k = 2: tested 300, failures 0, smallest margin -5.551e-17, margin < 0.05 in 57; blocks with eta_B = 0 and left side > 1e-6: 34, left/right at most 1.000000, mean 0.6948
+         k = 3: tested 600, failures 0, smallest margin 0.000e0, margin < 0.05 in 34; blocks with eta_B = 0 and left side > 1e-6: 31, left/right at most 0.999985, mean 0.5958
+         k = 4: tested 1800, failures 0, smallest margin 0.000e0, margin < 0.05 in 142; blocks with eta_B = 0 and left side > 1e-6: 103, left/right at most 0.997835, mean 0.6005
+    (B2) tested 11700, failures 0, smallest margin 5.496e-2 (1.191e-1 among the 10560 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+  independent coupling:
+    (B1) tested 2700, failures 395, smallest margin -1.300e0 (-1.300e0 among the 2700 with left side > 1e-6); margin < 0.05 in 447 (447 of them with left side > 1e-6)
+    (B2) tested 11700, failures 2, smallest margin -1.118e-2 (-1.118e-2 among the 11700 with left side > 1e-6); margin < 0.05 in 5 (5 of them with left side > 1e-6)
+  second minimizing coupling (the two laws exchanged; recorded only, not in the registration): rho differs from the first by more than 1e-9 in 4 of 1200 cases, at most by 3.490e-4
+    (B1) tested 2700, failures 0, smallest margin -5.551e-17 (-5.551e-17 among the 2463 with left side > 1e-6); margin < 0.05 in 233 (172 of them with left side > 1e-6)
+    (B2) tested 11700, failures 0, smallest margin 5.496e-2 (1.191e-1 among the 10560 with left side > 1e-6); margin < 0.05 in 0 (0 of them with left side > 1e-6)
+
+TOTALS
+  transport solutions in the main run: 51828 (7200 of them for the second minimizing coupling; all certified: yes); largest u + v - cost 0; smallest flow 0.0; most augmentations in one problem 193, most dual changes 4
+  total variation cross-checks (part 1: pairs of block laws, and cases with k = 1): 18404; largest |sum of rho over Lambda - transport cost| 2.665e-15; smallest rho(x) - TV(site laws at x) -1.554e-15; largest |cost(p,q) - cost(q,p)| 1.776e-15
+  (B1), minimizing coupling: left side > 1e-6 in 15379 of 17100; margin < 0.05 in 3815 (3230 of them with left side > 1e-6); smallest margin with left side > 1e-6: -5.551e-17
+  (B1), minimizing coupling, blocks with eta_B = 0 and left side > 1e-6: 3506; left/right at most 1.000000, mean 0.7401
+  good set smaller than all 9 pins in 1422 of 1800 kept samples; samples discarded for theta = 0: part 1 68, part 2 0
+  second minimizing coupling (recorded only): rho differs from the first in 10 of 7200 cases; (B1) tested 17100, failures 0, smallest margin -5.551e-17; (B2) tested 62100, failures 0, smallest margin 5.175e-3
+
+SOLVER: largest duality gap 1.071e-14, largest marginal error 2.663e-15, TV cross-check largest error 2.220e-16
+PREDICTION 5 (minimizing coupling): PASS; (B1) tested 17100, failures 0, smallest margin -5.551e-17; (B2) tested 62100, failures 0, smallest margin 5.175e-3
+PREDICTION 6 (independent coupling fails somewhere): part 1 (B1) failures 2831 of 9000; part 2 (B1) failures 2186 of 8100; PASS
+run time 5.79 s

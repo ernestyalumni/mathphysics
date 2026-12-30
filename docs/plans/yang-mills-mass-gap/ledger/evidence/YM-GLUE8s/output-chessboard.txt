@@ -1,0 +1,803 @@
+YM-GLUE8s part A: the chessboard step in two dimensions, Ising model, exact transfer
+Registration: docs/plans/yang-mills-mass-gap/ledger/evidence/YM-GLUE8s/REGISTRATION.md, part A
+Weight exp(K sum over bonds of s s' + h sum of s) on the torus n_1 x n_2 (a side of length 2 has two
+bonds between its two sites). Site (i, j) of a closed tile of side a is bit i + (a + 1) j of the tile
+configuration, bit 1 for spin +; i runs along the first direction, j along the second.
+Tile (I, J) of the aligned tiling has its corner at (a I, a J); its reflected copy reverses i for odd I
+and j for odd J; a translated copy is the event itself.
+Generator: SplitMix64, uniform numbers from the top 53 bits. Seeds 1, 2, 3 (E4, E5, E6), 4 (F3),
+5 (positions for (A3)). Seeds 6 and 7 are not registered: extra families of the self-test and of the
+additional check on the torus 6 x 4.
+Tolerance of every comparison: 1e-10 on the difference of logarithms.
+
+READINGS OF THE REGISTRATION, where it leaves a choice
+  1. Relative tolerance 1e-10: x <= y holds if log x <= log y + 1e-10. Prediction 3 has no registered
+     tolerance; the same one is used.
+  2. (A1): for T = T_0 the two sides are the same number; T_0 is printed and is not counted as a case.
+  3. (A2): the pairs are all pairs of registered tori of the same a with one side equal and the other
+     longer; the comparison with p and the place of the smallest excess are made for each a.
+  4. (A3): the first inequality (P <= bound 1) is tested for every family. The second (bound 1 <= bound 2)
+     does not depend on the family and is tested for every torus and event with h = 0; P <= bound 2 is
+     also tested for every family with h = 0.
+  5. Families: see POSITIONS below. A batch with fewer than 10 mixed families would be drawn again.
+  6. Recorded only: translated copies replace the reflected ones in Z_T(E) and in Z_T0(E); the exponent k
+     replaces k/a^2 in both bounds.
+  7. The self-test also covers a = 1 (tori 4 x 4, 4 x 2, 2 x 2). No registered position lies on 4 x 4, so
+     it draws 40 extra families for each event and parameter set (seed 6).
+  8. An empty pattern (Z_T(E) = 0) or a family with P = 0 has no finite margin: such cases are counted
+     and left out of the smallest margins.
+
+EVENTS (random tables in hexadecimal: digit n holds the configurations 4n, ..., 4n + 3, lowest bit first)
+  E1: 93 of 512 configurations
+  E2: 128 of 512 configurations
+  E3: 2 of 512 configurations
+  E4: 157 of 512 configurations, table 00180b3140488822e60828194088c0075a6026d631291403411952522821122922e980a0f000801c18090f242048c20006346005fc1e0a0a4c54a02ea9902282
+  E5: 254 of 512 configurations, table 03dafd03bb6259ea9c83e34f44391a6efc11c9535e348ebdd2f21239aa471cb6d51dbdcc8e7f0b6cb6f7229e6af2c70dc2dd1c48ab45d429029231c20da72b00
+  E6: 54 of 512 configurations, table 80000000000800000880040402200010009001400085010400202000040021a00010840008000201001002002040044200100000124120900102028000800601
+  F1: 4 of 16 configurations
+  F2: 4 of 16 configurations
+  F3: 2 of 16 configurations, table 0110
+
+SELF-TEST: enumeration of all configurations against the transfer
+  torus 4 x 4, a = 2 (65536 configurations):
+    Z_T: 4 comparisons, largest relative discrepancy 2.322e-15
+    Z_T(E), reflected and translated copies: 48 comparisons, largest relative discrepancy 9.663e-16
+    probabilities of (A3), 960 extra families, each with six choices of the cut: 5760 comparisons, largest relative discrepancy 5.418e-14
+  torus 4 x 4, a = 1 (65536 configurations):
+    Z_T: 4 comparisons, largest relative discrepancy 2.322e-15
+    Z_T(E), reflected and translated copies: 24 comparisons, largest relative discrepancy 2.749e-16
+  torus 4 x 2, a = 1 (256 configurations):
+    Z_T: 4 comparisons, largest relative discrepancy 6.093e-16
+    Z_T(E), reflected and translated copies: 24 comparisons, largest relative discrepancy 4.441e-16
+  torus 2 x 2, a = 1 (16 configurations):
+    Z_T: 4 comparisons, largest relative discrepancy 3.358e-16
+    Z_T(E), reflected and translated copies: 24 comparisons, largest relative discrepancy 2.220e-16
+  passed: 5896 comparisons, largest relative discrepancy 5.418e-14
+
+POSITIONS FOR (A3): seed 5; order of the draws: parameter set, torus (8 x 4, 12 x 4, 16 x 4), event, family.
+  A family: a greedy random packing of half-open tiles, each position uniform among those still disjoint
+  from the earlier ones; k uniform between 1 and the size of the packing; the first k positions.
+  2880 families, 16362 positions, 2421 mixed families (at least 27 of 40 in every batch; 10 required; 0 batches redrawn), FNV-1a digest of the positions c11f4f0c43763c0a
+
+PARAMETERS K = 0.3, h = 0
+  Onsager's p = 0.790559070951263 (midpoint rule, 2000 x 2000); 0.790559070951263 (one angle integrated in closed form)
+  the same from Kaufman's formula on the torus 256 x 256: 0.790559070951263
+
+  a = 2, K = 0.3, h = 0; T_0 = 4 x 4
+    torus      (1/|T|) log Z_T     minus p
+    4 x 4      0.799095207857      8.536137e-3
+    8 x 4      0.794628411893      4.069341e-3
+    12 x 4     0.794483043752      3.923973e-3
+    16 x 4     0.794476327705      3.917257e-3
+    8 x 8      0.790770789034      2.117181e-4
+    16 x 8     0.790659827723      1.007568e-4
+    (A2) monotone when a side grows: 10 of 10 pairs, smallest decrease 6.716047e-6 (K = 0.3, h = 0, 12 x 4 -> 16 x 4)
+    (A2) at least p: 6 of 6 tori, smallest excess 1.007568e-4 on 16 x 8; the largest torus is 16 x 8
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       1.573222350533     1.573222350533  T_0
+      E1  8 x 4       1.520892913376     1.573222350533  5.232944e-2
+      E1  12 x 4      1.518020947448     1.573222350533  5.520140e-2
+      E1  16 x 4      1.517755734937     1.573222350533  5.546662e-2
+      E1  8 x 8       1.482538912718     1.573222350533  9.068344e-2
+      E1  16 x 8      1.481034044504     1.573222350533  9.218831e-2
+      E2  4 x 4       2.786121971211     2.786121971211  T_0
+      E2  8 x 4       2.780621560855     2.786121971211  5.500410e-3
+      E2  12 x 4      2.780576491101     2.786121971211  5.545480e-3
+      E2  16 x 4      2.780575944356     2.786121971211  5.546027e-3
+      E2  8 x 8       2.775726415146     2.786121971211  1.039556e-2
+      E2  16 x 8      2.775693327422     2.786121971211  1.042864e-2
+      E3  4 x 4       2.573286795140     2.573286795140  T_0
+      E3  8 x 4       2.486643397570     2.573286795140  8.664340e-2
+      E3  12 x 4      2.457762265047     2.573286795140  1.155245e-1
+      E3  16 x 4      2.443321698785     2.573286795140  1.299651e-1
+      E3  8 x 8       2.443321698785     2.573286795140  1.299651e-1
+      E3  16 x 8      2.421660849392     2.573286795140  1.516259e-1
+      E4  4 x 4       2.386399525064     2.386399525064  T_0
+      E4  8 x 4       2.269117239834     2.386399525064  1.172823e-1
+      E4  12 x 4      2.248072642698     2.386399525064  1.383269e-1
+      E4  16 x 4      2.241722975152     2.386399525064  1.446765e-1
+      E4  8 x 8       2.195387784634     2.386399525064  1.910117e-1
+      E4  16 x 8      2.179545426623     2.386399525064  2.068541e-1
+      E5  4 x 4       2.613513221136     2.613513221136  T_0
+      E5  8 x 4       2.536837115492     2.613513221136  7.667611e-2
+      E5  12 x 4      2.531468802282     2.613513221136  8.204442e-2
+      E5  16 x 4      2.530916579559     2.613513221136  8.259664e-2
+      E5  8 x 8       2.463782400654     2.613513221136  1.497308e-1
+      E5  16 x 8      2.457117220665     2.613513221136  1.563960e-1
+      E6  4 x 4       1.770840433383     1.770840433383  T_0
+      E6  8 x 4       1.605489053931     1.770840433383  1.653514e-1
+      E6  12 x 4      1.573245702972     1.770840433383  1.975947e-1
+      E6  16 x 4      1.563307393674     1.770840433383  2.075330e-1
+      E6  8 x 8       1.509087318750     1.770840433383  2.617531e-1
+      E6  16 x 8      1.476067702319     1.770840433383  2.947727e-1
+    (A1), reflected copies: holds in 30 of 30 cases, smallest difference 5.500410e-3 (K = 0.3, h = 0, a = 2, E2, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases 5.500410e-3; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       1.573222350533     1.573222350533  T_0
+      E1  8 x 4       1.520892913376     1.573222350533  5.232944e-2
+      E1  12 x 4      1.518020947448     1.573222350533  5.520140e-2
+      E1  16 x 4      1.517755734937     1.573222350533  5.546662e-2
+      E1  8 x 8       1.482538912718     1.573222350533  9.068344e-2
+      E1  16 x 8      1.481034044504     1.573222350533  9.218831e-2
+      E2  4 x 4                 -inf               -inf  T_0
+      E2  8 x 4                 -inf               -inf  empty on T
+      E2  12 x 4                -inf               -inf  empty on T
+      E2  16 x 4                -inf               -inf  empty on T
+      E2  8 x 8                 -inf               -inf  empty on T
+      E2  16 x 8                -inf               -inf  empty on T
+      E3  4 x 4       2.573286795140     2.573286795140  T_0
+      E3  8 x 4       2.486643397570     2.573286795140  8.664340e-2
+      E3  12 x 4      2.457762265047     2.573286795140  1.155245e-1
+      E3  16 x 4      2.443321698785     2.573286795140  1.299651e-1
+      E3  8 x 8       2.443321698785     2.573286795140  1.299651e-1
+      E3  16 x 8      2.421660849392     2.573286795140  1.516259e-1
+      E4  4 x 4       1.880506874754     1.880506874754  T_0
+      E4  8 x 4       1.852189730398     1.880506874754  2.831714e-2
+      E4  12 x 4      1.848671059064     1.880506874754  3.183582e-2
+      E4  16 x 4      1.848135772470     1.880506874754  3.237110e-2
+      E4  8 x 8       1.821982805739     1.880506874754  5.852407e-2
+      E4  16 x 8      1.823522732547     1.880506874754  5.698414e-2
+      E5  4 x 4       2.384858504951     2.384858504951  T_0
+      E5  8 x 4       2.375433914414     2.384858504951  9.424591e-3
+      E5  12 x 4      2.374973247879     2.384858504951  9.885257e-3
+      E5  16 x 4      2.374948392469     2.384858504951  9.910112e-3
+      E5  8 x 8       2.356949641366     2.384858504951  2.790886e-2
+      E5  16 x 8      2.355989758032     2.384858504951  2.886875e-2
+      E6  4 x 4       0.824540761662     0.824540761662  T_0
+      E6  8 x 4       0.728827311520     0.824540761662  9.571345e-2
+      E6  12 x 4      0.707266079619     0.824540761662  1.172747e-1
+      E6  16 x 4      0.699538278705     0.824540761662  1.250025e-1
+      E6  8 x 8       0.740490244290     0.824540761662  8.405052e-2
+      E6  16 x 8      0.742601938505     0.824540761662  8.193882e-2
+    recorded only: (A1) with translated copies: holds in 30 of 30 cases, smallest difference 9.424591e-3 (K = 0.3, h = 0, a = 2, E5, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases 9.424591e-3; 5 cases with an empty pattern
+    (A3): P = P_T(the translate of E holds in the closed tile at every position of the family);
+      bound 1 = (Z_T(E)/Z_T)^(k/(a^2 #tiles)), bound 2 = (z*)^(k/a^2), z* = Z_T0(E)^(1/4) exp(-p a^2);
+      margin = log(bound) - log(P), the smallest over the families with P > 0;
+      chain = log z* - (1/#tiles) log(Z_T(E)/Z_T), so that log(bound 2/bound 1) = (k/a^2) chain.
+      torus    event  families  mixed  k       P = 0  margin 1       margin 2       chain
+      8 x 4    E1     40        29     1..8    0      1.911386e0     1.928537e0     6.860680e-2
+      8 x 4    E2     40        34     1..8    17     1.424547e0     1.429991e0     2.177777e-2
+      8 x 4    E3     40        29     1..7    0      1.813140e0     1.838870e0     1.029208e-1
+      8 x 4    E4     40        29     1..8    0      1.153391e0     1.186781e0     1.335596e-1
+      8 x 4    E5     40        28     1..7    0      6.859333e-1    7.091716e-1    9.295347e-2
+      8 x 4    E6     40        34     1..8    0      2.114272e0     2.159679e0     1.816287e-1
+      12 x 4   E1     40        33     1..10   0      1.909464e0     1.927188e0     7.089729e-2
+      12 x 4   E2     40        32     1..11   12     1.415160e0     1.420470e0     2.124137e-2
+      12 x 4   E3     40        28     1..12   0      1.829211e0     1.862016e0     1.312204e-1
+      12 x 4   E4     40        34     1..10   0      1.147529e0     1.186035e0     1.540228e-1
+      12 x 4   E5     40        33     1..11   0      6.818411e-1    7.062762e-1    9.774031e-2
+      12 x 4   E6     40        34     1..10   0      2.097986e0     2.151308e0     2.132906e-1
+      16 x 4   E1     40        34     1..14   0      1.909310e0     1.927094e0     7.113564e-2
+      16 x 4   E2     40        40     2..14   25     2.845379e0     2.855987e0     2.121505e-2
+      16 x 4   E3     40        37     1..16   0      1.827251e0     1.863660e0     1.456341e-1
+      16 x 4   E4     40        37     1..14   0      1.145898e0     1.185984e0     1.603456e-1
+      16 x 4   E5     40        33     1..15   0      6.815069e-1    7.060733e-1    9.826567e-2
+      16 x 4   E6     40        36     1..15   0      2.094925e0     2.150725e0     2.232021e-1
+    recorded only, (A3): violations and smallest margin of P <= bound, for three other bounds:
+      translated = bound 1 with translated copies in Z_T(E) (empty: the translated pattern has no configuration);
+      exponent k = bound 1 with the exponent k/#tiles; single = the same on the single-class families;
+      (z*)^k = bound 2 with the exponent k.
+      torus    event  translated                              exponent k                single     (z*)^k
+      8 x 4    E1      0 of 40 ( 0 empty), 1.911386e0      0 of 40, -3.552714e-15   0 of 11   0 of 40, 5.488544e-1
+      8 x 4    E2     23 of 40 (23 empty), none            0 of 40, 1.126128e0      0 of 6    0 of 40, 1.147906e0
+      8 x 4    E3      0 of 40 ( 0 empty), 1.813140e0      0 of 40, 6.050341e-1     0 of 11   0 of 40, 1.325479e0
+      8 x 4    E4      0 of 40 ( 0 empty), 1.049159e0      0 of 40, 4.713435e-1     0 of 11   0 of 40, 6.049031e-1
+      8 x 4    E5      0 of 40 ( 0 empty), 6.455825e-1     0 of 40, 2.046759e-1     0 of 12   0 of 40, 2.976293e-1
+      8 x 4    E6      0 of 40 ( 0 empty), 1.895106e0      0 of 40, 9.345031e-1     0 of 6    0 of 40, 1.116132e0
+      12 x 4   E1      0 of 40 ( 0 empty), 1.909464e0      0 of 40, 6.645301e-1     0 of 7    0 of 40, 7.354274e-1
+      12 x 4   E2     28 of 40 (28 empty), none            0 of 40, 1.117143e0      0 of 8    0 of 40, 1.138385e0
+      12 x 4   E3      0 of 40 ( 0 empty), 1.829211e0      0 of 40, 0.000000e0      0 of 12   0 of 40, 1.420304e0
+      12 x 4   E4      0 of 40 ( 0 empty), 1.047679e0      0 of 40, 4.501348e-1     0 of 6    0 of 40, 6.041576e-1
+      12 x 4   E5      0 of 40 ( 0 empty), 6.427172e-1     0 of 40, 1.969935e-1     0 of 7    0 of 40, 2.947339e-1
+      12 x 4   E6      0 of 40 ( 0 empty), 1.881491e0      0 of 40, 8.944707e-1     0 of 6    0 of 40, 1.107761e0
+      16 x 4   E1      0 of 40 ( 0 empty), 1.909310e0      0 of 40, 6.641978e-1     0 of 6    0 of 40, 7.353334e-1
+      16 x 4   E2     15 of 40 (15 empty), none            0 of 40, 2.249385e0      0 of 0    0 of 40, 2.291816e0
+      16 x 4   E3      0 of 40 ( 0 empty), 1.827251e0      0 of 40, 7.105427e-15    0 of 3    0 of 40, 1.421948e0
+      16 x 4   E4      0 of 40 ( 0 empty), 1.047501e0      0 of 40, 4.437611e-1     0 of 3    0 of 40, 6.041066e-1
+      16 x 4   E5      0 of 40 ( 0 empty), 6.425148e-1     0 of 40, 1.962653e-1     0 of 7    0 of 40, 2.945310e-1
+      16 x 4   E6      0 of 40 ( 0 empty), 1.878982e0      0 of 40, 8.839763e-1     0 of 4    0 of 40, 1.107178e0
+
+  a = 1, K = 0.3, h = 0; T_0 = 2 x 2
+    torus      (1/|T|) log Z_T     minus p
+    2 x 2      0.883259462072      9.270039e-2
+    4 x 2      0.839884082233      4.932501e-2
+    4 x 4      0.799095207857      8.536137e-3
+    8 x 4      0.794628411893      4.069341e-3
+    8 x 8      0.790770789034      2.117181e-4
+    (A2) monotone when a side grows: 5 of 5 pairs, smallest decrease 3.857623e-3 (K = 0.3, h = 0, 8 x 4 -> 8 x 8)
+    (A2) at least p: 5 of 5 tori, smallest excess 2.117181e-4 on 8 x 8; the largest torus is 8 x 8
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2       0.346573590280     0.346573590280  T_0
+      F1  4 x 2       0.346573590280     0.346573590280  0.000000e0
+      F1  4 x 4       0.346573590280     0.346573590280  -5.551115e-17
+      F1  8 x 4       0.346573590280     0.346573590280  -5.551115e-17
+      F1  8 x 8       0.346573590280     0.346573590280  -5.551115e-17
+      F2  2 x 2       0.346573590280     0.346573590280  T_0
+      F2  4 x 2       0.259930192710     0.346573590280  8.664340e-2
+      F2  4 x 4       0.155306665612     0.346573590280  1.912669e-1
+      F2  8 x 4       0.111984966827     0.346573590280  2.345886e-1
+      F2  8 x 8       0.063974133785     0.346573590280  2.825995e-1
+      F3  2 x 2       0.173286795140     0.173286795140  T_0
+      F3  4 x 2       0.086643397570     0.173286795140  8.664340e-2
+      F3  4 x 4       0.086643397570     0.173286795140  8.664340e-2
+      F3  8 x 4       0.043321698785     0.173286795140  1.299651e-1
+      F3  8 x 8       0.043321698785     0.173286795140  1.299651e-1
+    (A1), reflected copies: holds in 12 of 12 cases, smallest difference -5.551115e-17 (K = 0.3, h = 0, a = 1, F1, torus 4 x 4); 4 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2                 -inf               -inf  T_0
+      F1  4 x 2                 -inf               -inf  empty on T
+      F1  4 x 4                 -inf               -inf  empty on T
+      F1  8 x 4                 -inf               -inf  empty on T
+      F1  8 x 8                 -inf               -inf  empty on T
+      F2  2 x 2       0.346573590280     0.346573590280  T_0
+      F2  4 x 2       0.259930192710     0.346573590280  8.664340e-2
+      F2  4 x 4       0.155306665612     0.346573590280  1.912669e-1
+      F2  8 x 4       0.111984966827     0.346573590280  2.345886e-1
+      F2  8 x 8       0.063974133785     0.346573590280  2.825995e-1
+      F3  2 x 2                 -inf               -inf  T_0
+      F3  4 x 2                 -inf               -inf  empty on T
+      F3  4 x 4                 -inf               -inf  empty on T
+      F3  8 x 4                 -inf               -inf  empty on T
+      F3  8 x 8                 -inf               -inf  empty on T
+    recorded only: (A1) with translated copies: holds in 12 of 12 cases, smallest difference 8.664340e-2 (K = 0.3, h = 0, a = 1, F2, torus 4 x 2); 0 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 8 cases with an empty pattern
+
+PARAMETERS K = 0.6, h = 0
+  Onsager's p = 1.210132388288412 (midpoint rule, 2000 x 2000); 1.210132388288412 (one angle integrated in closed form)
+  the same from Kaufman's formula on the torus 256 x 256: 1.210132388288412
+
+  a = 2, K = 0.6, h = 0; T_0 = 4 x 4
+    torus      (1/|T|) log Z_T     minus p
+    4 x 4      1.253533305272      4.340092e-2
+    8 x 4      1.232008729041      2.187634e-2
+    12 x 4     1.224968355922      1.483597e-2
+    16 x 4     1.221535063466      1.140268e-2
+    8 x 8      1.220963263400      1.083088e-2
+    16 x 8     1.215548533461      5.416145e-3
+    (A2) monotone when a side grows: 10 of 10 pairs, smallest decrease 3.433292e-3 (K = 0.6, h = 0, 12 x 4 -> 16 x 4)
+    (A2) at least p: 6 of 6 tori, smallest excess 5.416145e-3 on 16 x 8; the largest torus is 16 x 8
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       1.769426202256     1.769426202256  T_0
+      E1  8 x 4       1.669318302718     1.769426202256  1.001079e-1
+      E1  12 x 4      1.651357163534     1.769426202256  1.180690e-1
+      E1  16 x 4      1.645925410242     1.769426202256  1.235008e-1
+      E1  8 x 8       1.565881255408     1.769426202256  2.035449e-1
+      E1  16 x 8      1.549239073958     1.769426202256  2.201871e-1
+      E2  4 x 4       3.934340885030     3.934340885030  T_0
+      E2  8 x 4       3.866159785024     3.934340885030  6.818110e-2
+      E2  12 x 4      3.852071059642     3.934340885030  8.226983e-2
+      E2  16 x 4      3.848156679918     3.934340885030  8.618421e-2
+      E2  8 x 8       3.816456512814     3.934340885030  1.178844e-1
+      E2  16 x 8      3.800228608967     3.934340885030  1.341123e-1
+      E3  4 x 4       4.973286795140     4.973286795140  T_0
+      E3  8 x 4       4.886643397570     4.973286795140  8.664340e-2
+      E3  12 x 4      4.857762265047     4.973286795140  1.155245e-1
+      E3  16 x 4      4.843321698785     4.973286795140  1.299651e-1
+      E3  8 x 8       4.843321698785     4.973286795140  1.299651e-1
+      E3  16 x 8      4.821660849392     4.973286795140  1.516259e-1
+      E4  4 x 4       3.920811828646     3.920811828646  T_0
+      E4  8 x 4       3.833837246170     3.920811828646  8.697458e-2
+      E4  12 x 4      3.808526316307     3.920811828646  1.122855e-1
+      E4  16 x 4      3.797391206747     3.920811828646  1.234206e-1
+      E4  8 x 8       3.763704005175     3.920811828646  1.571078e-1
+      E4  16 x 8      3.724274030572     3.920811828646  1.965378e-1
+      E5  4 x 4       4.008846699049     4.008846699049  T_0
+      E5  8 x 4       3.882326326013     4.008846699049  1.265204e-1
+      E5  12 x 4      3.850482407298     4.008846699049  1.583643e-1
+      E5  16 x 4      3.839413902692     4.008846699049  1.694328e-1
+      E5  8 x 8       3.783346279122     4.008846699049  2.255004e-1
+      E5  16 x 8      3.746892055906     4.008846699049  2.619546e-1
+      E6  4 x 4       2.869762376424     2.869762376424  T_0
+      E6  8 x 4       2.704882606864     2.869762376424  1.648798e-1
+      E6  12 x 4      2.660169130566     2.869762376424  2.095932e-1
+      E6  16 x 4      2.641377176591     2.869762376424  2.283852e-1
+      E6  8 x 8       2.661563221311     2.869762376424  2.081992e-1
+      E6  16 x 8      2.609036077034     2.869762376424  2.607263e-1
+    (A1), reflected copies: holds in 30 of 30 cases, smallest difference 6.818110e-2 (K = 0.6, h = 0, a = 2, E2, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases 6.818110e-2; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       1.769426202256     1.769426202256  T_0
+      E1  8 x 4       1.669318302718     1.769426202256  1.001079e-1
+      E1  12 x 4      1.651357163534     1.769426202256  1.180690e-1
+      E1  16 x 4      1.645925410242     1.769426202256  1.235008e-1
+      E1  8 x 8       1.565881255408     1.769426202256  2.035449e-1
+      E1  16 x 8      1.549239073958     1.769426202256  2.201871e-1
+      E2  4 x 4                 -inf               -inf  T_0
+      E2  8 x 4                 -inf               -inf  empty on T
+      E2  12 x 4                -inf               -inf  empty on T
+      E2  16 x 4                -inf               -inf  empty on T
+      E2  8 x 8                 -inf               -inf  empty on T
+      E2  16 x 8                -inf               -inf  empty on T
+      E3  4 x 4       4.973286795140     4.973286795140  T_0
+      E3  8 x 4       4.886643397570     4.973286795140  8.664340e-2
+      E3  12 x 4      4.857762265047     4.973286795140  1.155245e-1
+      E3  16 x 4      4.843321698785     4.973286795140  1.299651e-1
+      E3  8 x 8       4.843321698785     4.973286795140  1.299651e-1
+      E3  16 x 8      4.821660849392     4.973286795140  1.516259e-1
+      E4  4 x 4       2.475777604546     2.475777604546  T_0
+      E4  8 x 4       2.708552029286     2.475777604546  -2.327744e-1  VIOLATION
+      E4  12 x 4      2.635307678552     2.475777604546  -1.595301e-1  VIOLATION
+      E4  16 x 4      2.658381615863     2.475777604546  -1.826040e-1  VIOLATION
+      E4  8 x 8       2.669174342700     2.475777604546  -1.933967e-1  VIOLATION
+      E4  16 x 8      2.663731921190     2.475777604546  -1.879543e-1  VIOLATION
+      E5  4 x 4       3.237042218408     3.237042218408  T_0
+      E5  8 x 4       3.217361376427     3.237042218408  1.968084e-2
+      E5  12 x 4      3.212012061604     3.237042218408  2.503016e-2
+      E5  16 x 4      3.211330284156     3.237042218408  2.571193e-2
+      E5  8 x 8       3.193791805355     3.237042218408  4.325041e-2
+      E5  16 x 8      3.187744242829     3.237042218408  4.929798e-2
+      E6  4 x 4       1.378378325264     1.378378325264  T_0
+      E6  8 x 4       1.290729005657     1.378378325264  8.764932e-2
+      E6  12 x 4      1.262833499584     1.378378325264  1.155448e-1
+      E6  16 x 4      1.249363482491     1.378378325264  1.290148e-1
+      E6  8 x 8       1.253038101249     1.378378325264  1.253402e-1
+      E6  16 x 8      1.297451778611     1.378378325264  8.092655e-2
+    recorded only: (A1) with translated copies: holds in 25 of 30 cases, smallest difference -2.327744e-1 (K = 0.6, h = 0, a = 2, E4, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases -2.327744e-1; 5 cases with an empty pattern
+    (A3): P = P_T(the translate of E holds in the closed tile at every position of the family);
+      bound 1 = (Z_T(E)/Z_T)^(k/(a^2 #tiles)), bound 2 = (z*)^(k/a^2), z* = Z_T0(E)^(1/4) exp(-p a^2);
+      margin = log(bound) - log(P), the smallest over the families with P > 0;
+      chain = log z* - (1/#tiles) log(Z_T(E)/Z_T), so that log(bound 2/bound 1) = (k/a^2) chain.
+      torus    event  families  mixed  k       P = 0  margin 1       margin 2       chain
+      8 x 4    E1     40        31     1..8    0      4.215124e0     4.262027e0     1.876133e-1
+      8 x 4    E2     40        32     1..8    18     3.971011e0     4.009933e0     1.556865e-1
+      8 x 4    E3     40        32     1..8    0      9.315007e-2    1.366873e-1    1.741488e-1
+      8 x 4    E4     40        27     1..6    0      3.072104e0     3.115724e0     1.744799e-1
+      8 x 4    E5     40        31     1..8    0      2.692323e0     2.745830e0     2.140257e-1
+      8 x 4    E6     40        33     1..7    0      5.252966e0     5.316062e0     2.523851e-1
+      12 x 4   E1     40        35     1..11   0      4.199673e0     4.244027e0     1.774129e-1
+      12 x 4   E2     40        34     1..11   18     3.884991e0     3.920394e0     1.416137e-1
+      12 x 4   E3     40        31     1..10   0      9.670628e-2    1.404234e-1    1.748684e-1
+      12 x 4   E4     40        34     1..11   0      3.058390e0     3.101298e0     1.716294e-1
+      12 x 4   E5     40        34     1..10   0      2.665259e0     2.719686e0     2.177082e-1
+      12 x 4   E6     40        32     1..11   0      5.148264e0     5.215498e0     2.689371e-1
+      16 x 4   E1     40        33     1..14   0      4.184659e0     4.226937e0     1.691115e-1
+      16 x 4   E2     40        35     1..14   21     3.807945e0     3.840894e0     1.317949e-1
+      16 x 4   E3     40        35     1..14   0      1.001521e-1    1.440460e-1    1.755758e-1
+      16 x 4   E4     40        37     1..14   0      3.045300e0     3.087558e0     1.690313e-1
+      16 x 4   E5     40        37     1..13   0      2.641303e0     2.695064e0     2.150435e-1
+      16 x 4   E6     40        37     1..14   0      5.058598e0     5.127097e0     2.739959e-1
+    recorded only, (A3): violations and smallest margin of P <= bound, for three other bounds:
+      translated = bound 1 with translated copies in Z_T(E) (empty: the translated pattern has no configuration);
+      exponent k = bound 1 with the exponent k/#tiles; single = the same on the single-class families;
+      (z*)^k = bound 2 with the exponent k.
+      torus    event  translated                              exponent k                single     (z*)^k
+      8 x 4    E1      0 of 40 ( 0 empty), 4.215124e0      0 of 40, 7.448418e-1     0 of 9    0 of 40, 1.958700e0
+      8 x 4    E2     22 of 40 (22 empty), none            0 of 40, 3.174605e0      0 of 8    0 of 40, 3.330291e0
+      8 x 4    E3      0 of 40 ( 0 empty), 9.315007e-2     0 of 40, 0.000000e0      0 of 8    0 of 40, 2.362552e-1
+      8 x 4    E4      0 of 40 ( 0 empty), 2.790783e0      0 of 40, 2.251456e0      0 of 13   0 of 40, 2.425936e0
+      8 x 4    E5      0 of 40 ( 0 empty), 2.526082e0      0 of 40, 1.908042e0      0 of 9    0 of 40, 2.122067e0
+      8 x 4    E6      0 of 40 ( 0 empty), 4.899427e0      0 of 40, 3.585602e0      0 of 7    0 of 40, 3.837987e0
+      12 x 4   E1      0 of 40 ( 0 empty), 4.199673e0      0 of 40, 1.763286e0      0 of 5    0 of 40, 1.940699e0
+      12 x 4   E2     22 of 40 (22 empty), none            0 of 40, 3.099139e0      0 of 6    0 of 40, 3.240753e0
+      12 x 4   E3      0 of 40 ( 0 empty), 9.670628e-2     0 of 40, 6.512291e-2     0 of 9    0 of 40, 2.399913e-1
+      12 x 4   E4      0 of 40 ( 0 empty), 2.765086e0      0 of 40, 2.239880e0      0 of 6    0 of 40, 2.411509e0
+      12 x 4   E5      0 of 40 ( 0 empty), 2.505642e0      0 of 40, 1.878216e0      0 of 6    0 of 40, 2.095924e0
+      12 x 4   E6      0 of 40 ( 0 empty), 4.798930e0      0 of 40, 3.468486e0      0 of 8    0 of 40, 3.737423e0
+      16 x 4   E1      0 of 40 ( 0 empty), 4.184659e0      0 of 40, 1.754498e0      0 of 7    0 of 40, 1.923610e0
+      16 x 4   E2     19 of 40 (19 empty), none            0 of 40, 3.029458e0      0 of 5    0 of 40, 3.161253e0
+      16 x 4   E3      0 of 40 ( 0 empty), 1.001521e-1     0 of 40, 6.803817e-2     0 of 5    0 of 40, 2.436140e-1
+      16 x 4   E4      0 of 40 ( 0 empty), 2.760548e0      0 of 40, 2.228738e0      0 of 3    0 of 40, 2.397770e0
+      16 x 4   E5      0 of 40 ( 0 empty), 2.484282e0      0 of 40, 1.856258e0      0 of 3    0 of 40, 2.071302e0
+      16 x 4   E6      0 of 40 ( 0 empty), 4.710595e0      0 of 40, 3.375026e0      0 of 3    0 of 40, 3.649022e0
+
+  a = 1, K = 0.6, h = 0; T_0 = 2 x 2
+    torus      (1/|T|) log Z_T     minus p
+    2 x 2      1.385352446882      1.752201e-1
+    4 x 2      1.302656948927      9.252456e-2
+    4 x 4      1.253533305272      4.340092e-2
+    8 x 4      1.232008729041      2.187634e-2
+    8 x 8      1.220963263400      1.083088e-2
+    (A2) monotone when a side grows: 5 of 5 pairs, smallest decrease 1.104547e-2 (K = 0.6, h = 0, 8 x 4 -> 8 x 8)
+    (A2) at least p: 5 of 5 tori, smallest excess 1.083088e-2 on 8 x 8; the largest torus is 8 x 8
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2       0.346573590280     0.346573590280  T_0
+      F1  4 x 2       0.346573590280     0.346573590280  0.000000e0
+      F1  4 x 4       0.346573590280     0.346573590280  0.000000e0
+      F1  8 x 4       0.346573590280     0.346573590280  0.000000e0
+      F1  8 x 8       0.346573590280     0.346573590280  0.000000e0
+      F2  2 x 2       0.346573590280     0.346573590280  T_0
+      F2  4 x 2       0.259930192710     0.346573590280  8.664340e-2
+      F2  4 x 4       0.155306665612     0.346573590280  1.912669e-1
+      F2  8 x 4       0.111984966827     0.346573590280  2.345886e-1
+      F2  8 x 8       0.063974133785     0.346573590280  2.825995e-1
+      F3  2 x 2       0.173286795140     0.173286795140  T_0
+      F3  4 x 2       0.086643397570     0.173286795140  8.664340e-2
+      F3  4 x 4       0.086643397570     0.173286795140  8.664340e-2
+      F3  8 x 4       0.043321698785     0.173286795140  1.299651e-1
+      F3  8 x 8       0.043321698785     0.173286795140  1.299651e-1
+    (A1), reflected copies: holds in 12 of 12 cases, smallest difference 0.000000e0 (K = 0.6, h = 0, a = 1, F1, torus 4 x 2); 4 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2                 -inf               -inf  T_0
+      F1  4 x 2                 -inf               -inf  empty on T
+      F1  4 x 4                 -inf               -inf  empty on T
+      F1  8 x 4                 -inf               -inf  empty on T
+      F1  8 x 8                 -inf               -inf  empty on T
+      F2  2 x 2       0.346573590280     0.346573590280  T_0
+      F2  4 x 2       0.259930192710     0.346573590280  8.664340e-2
+      F2  4 x 4       0.155306665612     0.346573590280  1.912669e-1
+      F2  8 x 4       0.111984966827     0.346573590280  2.345886e-1
+      F2  8 x 8       0.063974133785     0.346573590280  2.825995e-1
+      F3  2 x 2                 -inf               -inf  T_0
+      F3  4 x 2                 -inf               -inf  empty on T
+      F3  4 x 4                 -inf               -inf  empty on T
+      F3  8 x 4                 -inf               -inf  empty on T
+      F3  8 x 8                 -inf               -inf  empty on T
+    recorded only: (A1) with translated copies: holds in 12 of 12 cases, smallest difference 8.664340e-2 (K = 0.6, h = 0, a = 1, F2, torus 4 x 2); 0 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 8 cases with an empty pattern
+
+PARAMETERS K = -0.4, h = 0
+  Onsager's p = 0.879363820774948 (midpoint rule, 2000 x 2000); 0.879363820774948 (one angle integrated in closed form)
+  the same from Kaufman's formula on the torus 256 x 256: 0.879363820774948
+
+  a = 2, K = -0.4, h = 0; T_0 = 4 x 4
+    torus      (1/|T|) log Z_T     minus p
+    4 x 4      0.910068313990      3.070449e-2
+    8 x 4      0.895841449623      1.647763e-2
+    12 x 4     0.893665268442      1.430145e-2
+    16 x 4     0.893224035010      1.386021e-2
+    8 x 8      0.884365449382      5.001629e-3
+    16 x 8     0.881842097661      2.478277e-3
+    (A2) monotone when a side grows: 10 of 10 pairs, smallest decrease 4.412334e-4 (K = -0.4, h = 0, 12 x 4 -> 16 x 4)
+    (A2) at least p: 6 of 6 tori, smallest excess 2.478277e-3 on 16 x 8; the largest torus is 16 x 8
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       2.815018822905     2.815018822905  T_0
+      E1  8 x 4       2.751718092814     2.815018822905  6.330073e-2
+      E1  12 x 4      2.740569346313     2.815018822905  7.444948e-2
+      E1  16 x 4      2.737924504342     2.815018822905  7.709432e-2
+      E1  8 x 8       2.671104912034     2.815018822905  1.439139e-1
+      E1  16 x 8      2.655844823411     2.815018822905  1.591740e-1
+      E2  4 x 4       3.075679338453     3.075679338453  T_0
+      E2  8 x 4       3.056006248797     3.075679338453  1.967309e-2
+      E2  12 x 4      3.055272123433     3.075679338453  2.040722e-2
+      E2  16 x 4      3.055234028483     3.075679338453  2.044531e-2
+      E2  8 x 8       3.039564658854     3.075679338453  3.611468e-2
+      E2  16 x 8      3.039005729400     3.075679338453  3.667361e-2
+      E3  4 x 4      -3.026713204860    -3.026713204860  T_0
+      E3  8 x 4      -3.113356602430    -3.026713204860  8.664340e-2
+      E3  12 x 4     -3.142237734953    -3.026713204860  1.155245e-1
+      E3  16 x 4     -3.156678301215    -3.026713204860  1.299651e-1
+      E3  8 x 8      -3.156678301215    -3.026713204860  1.299651e-1
+      E3  16 x 8     -3.178339150608    -3.026713204860  1.516259e-1
+      E4  4 x 4       3.271371939026     3.271371939026  T_0
+      E4  8 x 4       3.262752990496     3.271371939026  8.618949e-3
+      E4  12 x 4      3.262706676099     3.271371939026  8.665263e-3
+      E4  16 x 4      3.262706252120     3.271371939026  8.665687e-3
+      E4  8 x 8       3.259007944785     3.271371939026  1.236399e-2
+      E4  16 x 8      3.258993488439     3.271371939026  1.237845e-2
+      E5  4 x 4       3.364675425186     3.364675425186  T_0
+      E5  8 x 4       3.330795861293     3.364675425186  3.387956e-2
+      E5  12 x 4      3.329102346687     3.364675425186  3.557308e-2
+      E5  16 x 4      3.328971708597     3.364675425186  3.570372e-2
+      E5  8 x 8       3.320874105417     3.364675425186  4.380132e-2
+      E5  16 x 8      3.320852896789     3.364675425186  4.382253e-2
+      E6  4 x 4       3.254676916753     3.254676916753  T_0
+      E6  8 x 4       3.221608344449     3.254676916753  3.306857e-2
+      E6  12 x 4      3.220216822987     3.254676916753  3.446009e-2
+      E6  16 x 4      3.220131245806     3.254676916753  3.454567e-2
+      E6  8 x 8       3.220048820043     3.254676916753  3.462810e-2
+      E6  16 x 8      3.220044348954     3.254676916753  3.463257e-2
+    (A1), reflected copies: holds in 30 of 30 cases, smallest difference 8.618949e-3 (K = -0.4, h = 0, a = 2, E4, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases 8.618949e-3; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       2.815018822905     2.815018822905  T_0
+      E1  8 x 4       2.751718092814     2.815018822905  6.330073e-2
+      E1  12 x 4      2.740569346313     2.815018822905  7.444948e-2
+      E1  16 x 4      2.737924504342     2.815018822905  7.709432e-2
+      E1  8 x 8       2.671104912034     2.815018822905  1.439139e-1
+      E1  16 x 8      2.655844823411     2.815018822905  1.591740e-1
+      E2  4 x 4                 -inf               -inf  T_0
+      E2  8 x 4                 -inf               -inf  empty on T
+      E2  12 x 4                -inf               -inf  empty on T
+      E2  16 x 4                -inf               -inf  empty on T
+      E2  8 x 8                 -inf               -inf  empty on T
+      E2  16 x 8                -inf               -inf  empty on T
+      E3  4 x 4      -3.026713204860    -3.026713204860  T_0
+      E3  8 x 4      -3.113356602430    -3.026713204860  8.664340e-2
+      E3  12 x 4     -3.142237734953    -3.026713204860  1.155245e-1
+      E3  16 x 4     -3.156678301215    -3.026713204860  1.299651e-1
+      E3  8 x 8      -3.156678301215    -3.026713204860  1.299651e-1
+      E3  16 x 8     -3.178339150608    -3.026713204860  1.516259e-1
+      E4  4 x 4       3.208256727762     3.208256727762  T_0
+      E4  8 x 4       3.204268359695     3.208256727762  3.988368e-3
+      E4  12 x 4      3.204256395125     3.208256727762  4.000333e-3
+      E4  16 x 4      3.204256335522     3.208256727762  4.000392e-3
+      E4  8 x 8       3.202485792402     3.208256727762  5.770935e-3
+      E4  16 x 8      3.202483600359     3.208256727762  5.773127e-3
+      E5  4 x 4       3.312795628598     3.312795628598  T_0
+      E5  8 x 4       3.300649681130     3.312795628598  1.214595e-2
+      E5  12 x 4      3.300439219497     3.312795628598  1.235641e-2
+      E5  16 x 4      3.300433488166     3.312795628598  1.236214e-2
+      E5  8 x 8       3.294306908978     3.312795628598  1.848872e-2
+      E5  16 x 8      3.294303633778     3.312795628598  1.849199e-2
+      E6  4 x 4       3.200832896893     3.200832896893  T_0
+      E6  8 x 4       3.200000690294     3.200832896893  8.322066e-4
+      E6  12 x 4      3.200000000765     3.200832896893  8.328961e-4
+      E6  16 x 4      3.200000000001     3.200832896893  8.328969e-4
+      E6  8 x 8       3.200000690192     3.200832896893  8.322067e-4
+      E6  16 x 8      3.200000000001     3.200832896893  8.328969e-4
+    recorded only: (A1) with translated copies: holds in 30 of 30 cases, smallest difference 8.322066e-4 (K = -0.4, h = 0, a = 2, E6, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases 8.322066e-4; 5 cases with an empty pattern
+    (A3): P = P_T(the translate of E holds in the closed tile at every position of the family);
+      bound 1 = (Z_T(E)/Z_T)^(k/(a^2 #tiles)), bound 2 = (z*)^(k/a^2), z* = Z_T0(E)^(1/4) exp(-p a^2);
+      margin = log(bound) - log(P), the smallest over the families with P > 0;
+      chain = log z* - (1/#tiles) log(Z_T(E)/Z_T), so that log(bound 2/bound 1) = (k/a^2) chain.
+      torus    event  families  mixed  k       P = 0  margin 1       margin 2       chain
+      8 x 4    E1     40        28     1..8    0      1.776078e0     1.808380e0     1.292112e-1
+      8 x 4    E2     40        32     1..7    13     1.861975e0     1.883370e0     8.558361e-2
+      8 x 4    E3     40        30     1..8    0      1.037786e1     1.041600e1     1.525539e-1
+      8 x 4    E4     40        27     1..8    0      9.038967e-1    9.225290e-1    7.452946e-2
+      8 x 4    E5     40        30     1..8    0      5.992063e-1    6.241538e-1    9.979008e-2
+      8 x 4    E6     40        30     1..8    0      1.144021e0     1.168766e0     9.897909e-2
+      12 x 4   E1     40        35     1..11   0      1.722089e0     1.755003e0     1.316553e-1
+      12 x 4   E2     40        36     1..11   17     1.771993e0     1.791396e0     7.761301e-2
+      12 x 4   E3     40        36     1..10   0      1.034806e1     1.039124e1     1.727303e-1
+      12 x 4   E4     40        33     1..10   0      9.229789e-1    9.394467e-1    6.587105e-2
+      12 x 4   E5     40        33     1..12   0      6.038276e-1    6.270223e-1    9.277887e-2
+      12 x 4   E6     40        34     1..11   0      1.190450e0     1.213367e0     9.166588e-2
+      16 x 4   E1     40        37     1..13   0      1.704945e0     1.738079e0     1.325352e-1
+      16 x 4   E2     40        39     1..14   25     1.743966e0     1.762938e0     7.588617e-2
+      16 x 4   E3     40        35     1..14   0      1.033672e1     1.038308e1     1.854060e-1
+      16 x 4   E4     40        35     1..15   0      9.290324e-1    9.450591e-1    6.410654e-2
+      16 x 4   E5     40        36     1..14   0      6.051822e-1    6.279684e-1    9.114457e-2
+      16 x 4   E6     40        36     1..15   0      1.205956e0     1.228453e0     8.998653e-2
+    recorded only, (A3): violations and smallest margin of P <= bound, for three other bounds:
+      translated = bound 1 with translated copies in Z_T(E) (empty: the translated pattern has no configuration);
+      exponent k = bound 1 with the exponent k/#tiles; single = the same on the single-class families;
+      (z*)^k = bound 2 with the exponent k.
+      torus    event  translated                              exponent k                single     (z*)^k
+      8 x 4    E1      0 of 40 ( 0 empty), 1.776078e0      0 of 40, 1.152342e0      0 of 12   0 of 40, 1.281553e0
+      8 x 4    E2     27 of 40 (27 empty), none            0 of 40, 1.466455e0      0 of 8    0 of 40, 1.552038e0
+      8 x 4    E3      0 of 40 ( 0 empty), 1.037786e1      0 of 40, 0.000000e0      0 of 10   0 of 40, 1.220431e0
+      8 x 4    E4      0 of 40 ( 0 empty), 8.892755e-1     0 of 40, 6.634371e-1     0 of 13   0 of 40, 7.379665e-1
+      8 x 4    E5      0 of 40 ( 0 empty), 5.916698e-1     0 of 40, 4.097788e-1     0 of 10   0 of 40, 5.095689e-1
+      8 x 4    E6      0 of 40 ( 0 empty), 1.138619e0      0 of 40, 8.727028e-1     0 of 10   0 of 40, 9.716819e-1
+      12 x 4   E1      0 of 40 ( 0 empty), 1.722089e0      0 of 40, 1.096520e0      0 of 5    0 of 40, 1.228176e0
+      12 x 4   E2     23 of 40 (23 empty), none            0 of 40, 1.382451e0      0 of 4    0 of 40, 1.460064e0
+      12 x 4   E3      0 of 40 ( 0 empty), 1.034806e1      0 of 40, 5.310388e0      0 of 4    0 of 40, 5.483118e0
+      12 x 4   E4      0 of 40 ( 0 empty), 9.083664e-1     0 of 40, 6.890131e-1     0 of 7    0 of 40, 7.548842e-1
+      12 x 4   E5      0 of 40 ( 0 empty), 5.966618e-1     0 of 40, 4.196586e-1     0 of 7    0 of 40, 5.124374e-1
+      12 x 4   E6      0 of 40 ( 0 empty), 1.185396e0      0 of 40, 9.246172e-1     0 of 6    0 of 40, 1.016283e0
+      16 x 4   E1      0 of 40 ( 0 empty), 1.704945e0      0 of 40, 1.078716e0      0 of 3    0 of 40, 1.211252e0
+      16 x 4   E2     15 of 40 (15 empty), none            0 of 40, 1.355720e0      0 of 1    0 of 40, 1.431606e0
+      16 x 4   E3      0 of 40 ( 0 empty), 1.033672e1      0 of 40, 5.289543e0      0 of 5    0 of 40, 5.474949e0
+      16 x 4   E4      0 of 40 ( 0 empty), 9.144200e-1     0 of 40, 6.963900e-1     0 of 5    0 of 40, 7.604966e-1
+      16 x 4   E5      0 of 40 ( 0 empty), 5.980477e-1     0 of 40, 4.222389e-1     0 of 4    0 of 40, 5.133835e-1
+      16 x 4   E6      0 of 40 ( 0 empty), 1.200923e0      0 of 40, 9.413826e-1     0 of 4    0 of 40, 1.031369e0
+
+  a = 1, K = -0.4, h = 0; T_0 = 2 x 2
+    torus      (1/|T|) log Z_T     minus p
+    2 x 2      1.028318502765      1.489547e-1
+    4 x 2      0.964233247235      8.486943e-2
+    4 x 4      0.910068313990      3.070449e-2
+    8 x 4      0.895841449623      1.647763e-2
+    8 x 8      0.884365449382      5.001629e-3
+    (A2) monotone when a side grows: 5 of 5 pairs, smallest decrease 1.147600e-2 (K = -0.4, h = 0, 8 x 4 -> 8 x 8)
+    (A2) at least p: 5 of 5 tori, smallest excess 5.001629e-3 on 8 x 8; the largest torus is 8 x 8
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2       0.346573590280     0.346573590280  T_0
+      F1  4 x 2       0.346573590280     0.346573590280  0.000000e0
+      F1  4 x 4       0.346573590280     0.346573590280  0.000000e0
+      F1  8 x 4       0.346573590280     0.346573590280  0.000000e0
+      F1  8 x 8       0.346573590280     0.346573590280  0.000000e0
+      F2  2 x 2       0.346573590280     0.346573590280  T_0
+      F2  4 x 2       0.259930192710     0.346573590280  8.664340e-2
+      F2  4 x 4       0.155306665612     0.346573590280  1.912669e-1
+      F2  8 x 4       0.111984966827     0.346573590280  2.345886e-1
+      F2  8 x 8       0.063974133785     0.346573590280  2.825995e-1
+      F3  2 x 2       0.173286795140     0.173286795140  T_0
+      F3  4 x 2       0.086643397570     0.173286795140  8.664340e-2
+      F3  4 x 4       0.086643397570     0.173286795140  8.664340e-2
+      F3  8 x 4       0.043321698785     0.173286795140  1.299651e-1
+      F3  8 x 8       0.043321698785     0.173286795140  1.299651e-1
+    (A1), reflected copies: holds in 12 of 12 cases, smallest difference 0.000000e0 (K = -0.4, h = 0, a = 1, F1, torus 4 x 2); 4 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2                 -inf               -inf  T_0
+      F1  4 x 2                 -inf               -inf  empty on T
+      F1  4 x 4                 -inf               -inf  empty on T
+      F1  8 x 4                 -inf               -inf  empty on T
+      F1  8 x 8                 -inf               -inf  empty on T
+      F2  2 x 2       0.346573590280     0.346573590280  T_0
+      F2  4 x 2       0.259930192710     0.346573590280  8.664340e-2
+      F2  4 x 4       0.155306665612     0.346573590280  1.912669e-1
+      F2  8 x 4       0.111984966827     0.346573590280  2.345886e-1
+      F2  8 x 8       0.063974133785     0.346573590280  2.825995e-1
+      F3  2 x 2                 -inf               -inf  T_0
+      F3  4 x 2                 -inf               -inf  empty on T
+      F3  4 x 4                 -inf               -inf  empty on T
+      F3  8 x 4                 -inf               -inf  empty on T
+      F3  8 x 8                 -inf               -inf  empty on T
+    recorded only: (A1) with translated copies: holds in 12 of 12 cases, smallest difference 8.664340e-2 (K = -0.4, h = 0, a = 1, F2, torus 4 x 2); 0 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 8 cases with an empty pattern
+
+PARAMETERS K = 0.3, h = 0.2
+  h is not zero: the comparisons with p are not made
+
+  a = 2, K = 0.3, h = 0.2; T_0 = 4 x 4
+    torus      (1/|T|) log Z_T     minus p
+    4 x 4      0.887484529171      not tested
+    8 x 4      0.886861771742      not tested
+    12 x 4     0.886859746503      not tested
+    16 x 4     0.886859735982      not tested
+    8 x 8      0.886374358752      not tested
+    16 x 8     0.886373367898      not tested
+    (A2) monotone when a side grows: 10 of 10 pairs, smallest decrease 1.052067e-8 (K = 0.3, h = 0.2, 12 x 4 -> 16 x 4)
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       1.589352953118     1.589352953118  T_0
+      E1  8 x 4       1.518701881068     1.589352953118  7.065107e-2
+      E1  12 x 4      1.513566066018     1.589352953118  7.578689e-2
+      E1  16 x 4      1.512946677706     1.589352953118  7.640628e-2
+      E1  8 x 8       1.467522017845     1.589352953118  1.218309e-1
+      E1  16 x 8      1.464905847155     1.589352953118  1.244471e-1
+      E2  4 x 4       3.005742484797     3.005742484797  T_0
+      E2  8 x 4       3.003859627069     3.005742484797  1.882858e-3
+      E2  12 x 4      3.003855016712     3.005742484797  1.887468e-3
+      E2  16 x 4      3.003854999799     3.005742484797  1.887485e-3
+      E2  8 x 8       3.002184783444     3.005742484797  3.557701e-3
+      E2  16 x 8      3.002181492861     3.005742484797  3.560992e-3
+      E3  4 x 4       3.200415044604     3.200415044604  T_0
+      E3  8 x 4       3.200000345096     3.200415044604  4.146995e-4
+      E3  12 x 4      3.200000000382     3.200415044604  4.150442e-4
+      E3  16 x 4      3.200000000000     3.200415044604  4.150446e-4
+      E3  8 x 8       3.200000000000     3.200415044604  4.150446e-4
+      E3  16 x 8      3.200000000000     3.200415044604  4.150446e-4
+      E4  4 x 4       2.926762821937     2.926762821937  T_0
+      E4  8 x 4       2.840224076270     2.926762821937  8.653875e-2
+      E4  12 x 4      2.815905593245     2.926762821937  1.108572e-1
+      E4  16 x 4      2.805584868930     2.926762821937  1.211780e-1
+      E4  8 x 8       2.782263404660     2.926762821937  1.444994e-1
+      E4  16 x 8      2.760427979560     2.926762821937  1.663348e-1
+      E5  4 x 4       2.854508413801     2.854508413801  T_0
+      E5  8 x 4       2.808174565486     2.854508413801  4.633385e-2
+      E5  12 x 4      2.805529220266     2.854508413801  4.897919e-2
+      E5  16 x 4      2.805275067359     2.854508413801  4.923335e-2
+      E5  8 x 8       2.778185351194     2.854508413801  7.632306e-2
+      E5  16 x 8      2.776960433443     2.854508413801  7.754798e-2
+      E6  4 x 4       2.199357811370     2.199357811370  T_0
+      E6  8 x 4       2.064331669618     2.199357811370  1.350261e-1
+      E6  12 x 4      2.029306074456     2.199357811370  1.700517e-1
+      E6  16 x 4      2.015718538909     2.199357811370  1.836393e-1
+      E6  8 x 8       2.011669215045     2.199357811370  1.876886e-1
+      E6  16 x 8      1.980358001318     2.199357811370  2.189998e-1
+    (A1), reflected copies: holds in 30 of 30 cases, smallest difference 4.146995e-4 (K = 0.3, h = 0.2, a = 2, E3, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases 4.146995e-4; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      E1  4 x 4       1.589352953118     1.589352953118  T_0
+      E1  8 x 4       1.518701881068     1.589352953118  7.065107e-2
+      E1  12 x 4      1.513566066018     1.589352953118  7.578689e-2
+      E1  16 x 4      1.512946677706     1.589352953118  7.640628e-2
+      E1  8 x 8       1.467522017845     1.589352953118  1.218309e-1
+      E1  16 x 8      1.464905847155     1.589352953118  1.244471e-1
+      E2  4 x 4                 -inf               -inf  T_0
+      E2  8 x 4                 -inf               -inf  empty on T
+      E2  12 x 4                -inf               -inf  empty on T
+      E2  16 x 4                -inf               -inf  empty on T
+      E2  8 x 8                 -inf               -inf  empty on T
+      E2  16 x 8                -inf               -inf  empty on T
+      E3  4 x 4       3.200415044604     3.200415044604  T_0
+      E3  8 x 4       3.200000345096     3.200415044604  4.146995e-4
+      E3  12 x 4      3.200000000382     3.200415044604  4.150442e-4
+      E3  16 x 4      3.200000000000     3.200415044604  4.150446e-4
+      E3  8 x 8       3.200000000000     3.200415044604  4.150446e-4
+      E3  16 x 8      3.200000000000     3.200415044604  4.150446e-4
+      E4  4 x 4       2.150767074549     2.150767074549  T_0
+      E4  8 x 4       2.159842327972     2.150767074549  -9.075253e-3  VIOLATION
+      E4  12 x 4      2.145974646433     2.150767074549  4.792428e-3
+      E4  16 x 4      2.146422300148     2.150767074549  4.344774e-3
+      E4  8 x 8       2.125320227872     2.150767074549  2.544685e-2
+      E4  16 x 8      2.132698291422     2.150767074549  1.806878e-2
+      E5  4 x 4       2.444611693918     2.444611693918  T_0
+      E5  8 x 4       2.422335446633     2.444611693918  2.227625e-2
+      E5  12 x 4      2.421289917856     2.444611693918  2.332178e-2
+      E5  16 x 4      2.421222003508     2.444611693918  2.338969e-2
+      E5  8 x 8       2.423241473061     2.444611693918  2.137022e-2
+      E5  16 x 8      2.421107939028     2.444611693918  2.350375e-2
+      E6  4 x 4       1.198196744052     1.198196744052  T_0
+      E6  8 x 4       1.112272277763     1.198196744052  8.592447e-2
+      E6  12 x 4      1.091820795487     1.198196744052  1.063759e-1
+      E6  16 x 4      1.084419071561     1.198196744052  1.137777e-1
+      E6  8 x 8       1.051176292883     1.198196744052  1.470205e-1
+      E6  16 x 8      1.032284090793     1.198196744052  1.659127e-1
+    recorded only: (A1) with translated copies: holds in 29 of 30 cases, smallest difference -9.075253e-3 (K = 0.3, h = 0.2, a = 2, E4, torus 8 x 4); 0 equalities within 1e-12, smallest difference of the other cases -9.075253e-3; 5 cases with an empty pattern
+    (A3): P = P_T(the translate of E holds in the closed tile at every position of the family);
+      bound 1 = (Z_T(E)/Z_T)^(k/(a^2 #tiles)), bound 2 = (z*)^(k/a^2), z* = Z_T0(E)^(1/4) exp(-p a^2);
+      margin = log(bound) - log(P), the smallest over the families with P > 0;
+      chain = log z* - (1/#tiles) log(Z_T(E)/Z_T), so that log(bound 2/bound 1) = (k/a^2) chain.
+      torus    event  families  mixed  k       P = 0  margin 1       margin 2       chain
+      8 x 4    E1     40        31     1..7    0      4.328327e0     not tested     not tested
+      8 x 4    E2     40        31     1..8    16     2.030606e0     not tested     not tested
+      8 x 4    E3     40        33     1..7    0      8.359761e-1    not tested     not tested
+      8 x 4    E4     40        33     1..8    0      1.194786e0     not tested     not tested
+      8 x 4    E5     40        33     1..8    0      1.163681e0     not tested     not tested
+      8 x 4    E6     40        32     1..7    0      2.528623e0     not tested     not tested
+      12 x 4   E1     40        35     1..11   0      4.330027e0     not tested     not tested
+      12 x 4   E2     40        35     1..12   22     2.030426e0     not tested     not tested
+      12 x 4   E3     40        37     1..11   0      8.360998e-1    not tested     not tested
+      12 x 4   E4     40        35     1..10   0      1.188591e0     not tested     not tested
+      12 x 4   E5     40        34     1..11   0      1.162933e0     not tested     not tested
+      12 x 4   E6     40        34     1..12   0      2.519515e0     not tested     not tested
+      16 x 4   E1     40        36     1..14   0      4.329896e0     not tested     not tested
+      16 x 4   E2     40        39     2..14   20     4.055801e0     not tested     not tested
+      16 x 4   E3     40        37     1..14   0      8.361008e-1    not tested     not tested
+      16 x 4   E4     40        35     1..14   0      1.186010e0     not tested     not tested
+      16 x 4   E5     40        37     1..16   0      1.162869e0     not tested     not tested
+      16 x 4   E6     40        38     1..13   0      2.516115e0     not tested     not tested
+    recorded only, (A3): violations and smallest margin of P <= bound, for three other bounds:
+      translated = bound 1 with translated copies in Z_T(E) (empty: the translated pattern has no configuration);
+      exponent k = bound 1 with the exponent k/#tiles; single = the same on the single-class families;
+      (z*)^k = bound 2 with the exponent k.
+      torus    event  translated                              exponent k                single     (z*)^k
+      8 x 4    E1      0 of 40 ( 0 empty), 4.328327e0      0 of 40, 1.655059e0      0 of 9   not tested
+      8 x 4    E2     24 of 40 (24 empty), none            0 of 40, 1.622916e0      0 of 9   not tested
+      8 x 4    E3      0 of 40 ( 0 empty), 8.359761e-1     0 of 40, 2.884137e-1     0 of 7   not tested
+      8 x 4    E4      0 of 40 ( 0 empty), 1.024691e0      0 of 40, 6.643692e-1     0 of 7   not tested
+      8 x 4    E5      0 of 40 ( 0 empty), 1.067222e0      0 of 40, 6.092271e-1     0 of 7   not tested
+      8 x 4    E6      0 of 40 ( 0 empty), 2.290608e0      0 of 40, 1.416287e0      0 of 8   not tested
+      12 x 4   E1      0 of 40 ( 0 empty), 4.330027e0      0 of 40, 2.804623e0      0 of 5   not tested
+      12 x 4   E2     18 of 40 (18 empty), none            0 of 40, 1.622738e0      0 of 5   not tested
+      12 x 4   E3      0 of 40 ( 0 empty), 8.360998e-1     0 of 40, 3.474390e-1     0 of 3   not tested
+      12 x 4   E4      0 of 40 ( 0 empty), 1.021108e0      0 of 40, 6.399407e-1     0 of 5   not tested
+      12 x 4   E5      0 of 40 ( 0 empty), 1.066873e0      0 of 40, 6.065005e-1     0 of 6   not tested
+      12 x 4   E6      0 of 40 ( 0 empty), 2.285143e0      0 of 40, 1.380915e0      0 of 6   not tested
+      16 x 4   E1      0 of 40 ( 0 empty), 4.329896e0      0 of 40, 2.757180e0      0 of 4   not tested
+      16 x 4   E2     20 of 40 (20 empty), none            0 of 40, 3.240425e0      0 of 1   not tested
+      16 x 4   E3      0 of 40 ( 0 empty), 8.361008e-1     0 of 40, 5.755216e-1     0 of 3   not tested
+      16 x 4   E4      0 of 40 ( 0 empty), 1.021219e0      0 of 40, 6.296191e-1     0 of 5   not tested
+      16 x 4   E5      0 of 40 ( 0 empty), 1.066855e0      0 of 40, 6.062457e-1     0 of 3   not tested
+      16 x 4   E6      0 of 40 ( 0 empty), 2.283290e0      0 of 40, 1.367325e0      0 of 2   not tested
+
+  a = 1, K = 0.3, h = 0.2; T_0 = 2 x 2
+    torus      (1/|T|) log Z_T     minus p
+    2 x 2      0.936288820184      not tested
+    4 x 2      0.907738144629      not tested
+    4 x 4      0.887484529171      not tested
+    8 x 4      0.886861771742      not tested
+    8 x 8      0.886374358752      not tested
+    (A2) monotone when a side grows: 5 of 5 pairs, smallest decrease 4.874130e-4 (K = 0.3, h = 0.2, 8 x 4 -> 8 x 8)
+    (A1), reflected copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2       0.356507626200     0.356507626200  T_0
+      F1  4 x 2       0.356507626200     0.356507626200  0.000000e0
+      F1  4 x 4       0.356507626200     0.356507626200  -5.551115e-17
+      F1  8 x 4       0.356507626200     0.356507626200  -5.551115e-17
+      F1  8 x 8       0.356507626200     0.356507626200  -5.551115e-17
+      F2  2 x 2       0.446573590280     0.446573590280  T_0
+      F2  4 x 2       0.359930192710     0.446573590280  8.664340e-2
+      F2  4 x 4       0.255306665612     0.446573590280  1.912669e-1
+      F2  8 x 4       0.211984966827     0.446573590280  2.345886e-1
+      F2  8 x 8       0.163974133785     0.446573590280  2.825995e-1
+      F3  2 x 2       0.073286795140     0.073286795140  T_0
+      F3  4 x 2      -0.013356602430     0.073286795140  8.664340e-2
+      F3  4 x 4      -0.013356602430     0.073286795140  8.664340e-2
+      F3  8 x 4      -0.056678301215     0.073286795140  1.299651e-1
+      F3  8 x 8      -0.056678301215     0.073286795140  1.299651e-1
+    (A1), reflected copies: holds in 12 of 12 cases, smallest difference -5.551115e-17 (K = 0.3, h = 0.2, a = 1, F1, torus 4 x 4); 4 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 0 cases with an empty pattern
+    recorded only: (A1) with translated copies: event, torus, (1/#tiles) log Z_T(E), (1/4) log Z_T0(E), difference
+      F1  2 x 2                 -inf               -inf  T_0
+      F1  4 x 2                 -inf               -inf  empty on T
+      F1  4 x 4                 -inf               -inf  empty on T
+      F1  8 x 4                 -inf               -inf  empty on T
+      F1  8 x 8                 -inf               -inf  empty on T
+      F2  2 x 2       0.446573590280     0.446573590280  T_0
+      F2  4 x 2       0.359930192710     0.446573590280  8.664340e-2
+      F2  4 x 4       0.255306665612     0.446573590280  1.912669e-1
+      F2  8 x 4       0.211984966827     0.446573590280  2.345886e-1
+      F2  8 x 8       0.163974133785     0.446573590280  2.825995e-1
+      F3  2 x 2                 -inf               -inf  T_0
+      F3  4 x 2                 -inf               -inf  empty on T
+      F3  4 x 4                 -inf               -inf  empty on T
+      F3  8 x 4                 -inf               -inf  empty on T
+      F3  8 x 8                 -inf               -inf  empty on T
+    recorded only: (A1) with translated copies: holds in 12 of 12 cases, smallest difference 8.664340e-2 (K = 0.3, h = 0.2, a = 1, F2, torus 4 x 2); 0 equalities within 1e-12, smallest difference of the other cases 8.664340e-2; 8 cases with an empty pattern
+
+ADDITIONAL CHECKS OF THE PROGRAM (not registered)
+  Onsager's p, two-dimensional midpoint rule against the one-dimensional reduction: 3 comparisons, largest relative discrepancy 1.835e-16
+  Onsager's p against Kaufman's formula on the torus 256 x 256 (less log 2 per torus for K = 0.6): 3 comparisons, largest relative discrepancy 7.575e-16
+  Z_T at h = 0 against Kaufman's formula, every torus and 4 x 8: 39 comparisons, largest relative discrepancy 1.011e-13
+  Z_T(all configurations) through the slab kernels against Z_T, every torus: 44 comparisons, largest relative discrepancy 2.887e-15
+  Z_T and Z_T(E) on 4 x 8 (rows of 8) against 8 x 4 (rows of 4) with the transposed event: 80 comparisons, largest relative discrepancy 9.599e-14
+  pair-of-rows transfer against slab kernels: Z_T and Z_T(E), both kinds of copies, tori n x 4: 208 comparisons, largest relative discrepancy 2.097e-14
+  (A3) sums of two families per batch with the ring cut at another row: 144 comparisons, largest relative discrepancy 1.185e-14
+  Z_T(E) on 8 x 8 against the transposed event, for the events that differ from their transpose: 32 comparisons, largest relative discrepancy 6.833e-14
+  torus 6 x 4, enumeration of 16,777,216 configurations: Z_T, 48 probabilities for a = 2, and Z_T(F) for a = 1, per parameter set: 220 comparisons, largest relative discrepancy 1.425e-14
+
+SUMMARY
+SELFTEST: PASS (largest relative discrepancy 5.418e-14, 5896 comparisons)
+PREDICTION 2 (A1): PASS, cases 168, violations 0, smallest margin -5.551115e-17 (K = 0.3, h = 0, a = 1, F1, torus 4 x 4); 16 cases are equalities within 1e-12 (6 of them with a negative margin, inside the tolerance); smallest margin of the other cases 4.146995e-4 (K = 0.3, h = 0.2, a = 2, E3, torus 8 x 4); cases with an empty pattern (Z_T(E) = 0): 0
+PREDICTION 3 (A2): PASS, monotone in 60 of 60 pairs (smallest decrease 1.052067e-8, K = 0.3, h = 0.2, 12 x 4 -> 16 x 4); at least p on 33 of 33 tori (smallest excess 1.007568e-4, K = 0.3, torus 16 x 8); smallest excess on the largest torus in 6 of 6 lists
+PREDICTION 4 (A3): PASS, cases 2880 (bound 1) and 2160 (bound 2, h = 0), violations 0 and 0, smallest margin 9.315007e-2 (bound 1; K = 0.6, h = 0, torus 8 x 4, E3, family 0, positions (5,3)) and 1.366873e-1 (bound 2; K = 0.6, h = 0, torus 8 x 4, E3, family 0, positions (5,3)); bound 1 <= bound 2 in 54 of 54 torus/event cases (smallest 2.121505e-2); mixed-class families 2421 of 2880 (at least 27 of 40 in every batch); P = 0 in 224 families
+RECORDED ONLY: translated copies: (A1) violations 6 of 168; (A3) violations 256 of 2880. Exponent k instead of k/a^2: violations 0 of 2880.
+  recorded details: translated (A1): 52 cases with an empty pattern, smallest margin -2.327744e-1 (K = 0.6, h = 0, a = 2, E4, torus 8 x 4); translated (A3): 256 violations with an empty pattern on T, smallest margin 9.315007e-2; bound 1 <= bound 2 with translated copies: violations 3 of 54.
+  recorded details: exponent k: smallest margin -3.552714e-15 (K = 0.3, h = 0, torus 8 x 4, E1, family 15, positions (6,2) (6,0) (2,0) (4,2) (2,2) (0,0) (4,0) (0,2)); on single-class families violations 0 of 459 (smallest margin -3.552714e-15); on mixed-class families violations 0 of 2421 (smallest margin 0.000000e0; K = 0.3, h = 0, torus 12 x 4, E3, family 33, positions (5,3) (7,1) (9,3) (3,1) (1,3) (7,3) (1,1) (5,1) (11,0) (3,3) (11,2) (9,1)); P <= (z*)^k, h = 0: violations 0 of 2160 (smallest margin 2.362552e-1).
+ADDITIONAL CHECKS (not registered): PASS (largest relative discrepancy 1.011e-13)
+run time 6.0 s
