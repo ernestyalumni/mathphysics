@@ -435,3 +435,108 @@ For completeness the selection need not sample from the infinite boundary expans
 There is a small issue in extending those selections to the infinite tail. For very small \(s_i\) the weights could be very large. Before the deterministic choice discard every kept index with finite-vector \(s_i<e^{-C'v_b\log t}\). There are at most \(e^{C v_b\log t}\) original indices under the dimension cutoff, by counting all link matrix coefficients. Choose \(C'\) sufficiently large in terms of this bound, (18) and K. By (19) this additional omission costs at most a fixed small fraction of the target in (20). The resulting norm of \(F_b\) is at most \(e^{C'v_b\log t}\), since \(s\le L_b\le1\). For any boundary pair the norm in (20) before squaring is at most \(L_b(1+\|F_b\|)\) by the Hilbert–Schmidt product estimate. Under the full probability the omitted boundary pairs have mass at most \(e^{-c t^2\log t}\) by §8.2, absorbing this factor and giving the required conclusion with slack by starting at K increased by one. The local operator \(T_b\) and its magnetic multipliers are still the exact continuous ones.
 
 **Resume here.** The filters in §8 select complete interior spin-network indices using local data. The estimate controls the full thermal multiplicity through repeated use of that filter. Determining the actual normalized trace of the interacting block transfer, including the boundary tensors, is the next separate problem. No smallness of that trace follows from the rank bound.
+
+
+## 9. A finite prescription for the local data
+
+Assume t rational. There is a finite transfer satisfying (1), with the local rank and total rank bounds of §8, for which the **local tensor description** can be constructed in bit cost polynomial in m and the input length of t. The polynomial depends on a and the scaling bounds. A spatial block has \(m^{O(1)}\) retained local dimension and the indices between spatial neighbors have combined size \(\exp[O(t^{2/3}\log t)]=m^{o(1)}\) per adjacent pair. This statement concerns the construction of the data. It gives no such cost for the eigenvalues of the whole array.
+
+### 9.1. First approximate the unfiltered transfer
+
+For \(c=t\) on electric faces and \(c=t/2\) on each spatial half use
+\[
+                 p_c(u)=
+           \frac{\sum_{j=0}^{d}[c(1+u)]^j/j!}
+                {\sum_{j=0}^{d}(2c)^j/j!},
+                \qquad d=\lceil t^2\rceil .
+\]
+The argument u is the real quaternion part of a face product. These functions are positive and at most one. Their relative errors against \(e^{-c(1-u)}\) are bounded by \(\eta=e^{-c' t^2\log t}\) uniformly for large t by the exponential series tail. The single-link electric convolution is positive semidefinite because all powers of the defining normalized character have nonnegative character coefficients. Let \(T_*\) denote the resulting transfer. It preserves the same plane symmetries.
+
+On one step the kernel is within factors \(e^{\pm CV\eta}\) of the original pointwise. The norm ratio is between the same bounds by taking nonnegative functions in the Rayleigh quotients. In particular \(\log(1+S_m)\) changes by \(O(mV\eta)\). For the full list, the pointwise comparison on the half-time kernels gives
+\[
+       \|T_*^{m/2}-T^{m/2}\|_2
+            \le(e^{CmV\eta}-1)\sqrt{\operatorname{Tr}T^m}.
+\]
+Squaring and using Hilbert–Schmidt Hölder gives relative trace-norm error \(O(mV\eta)\) for the powered operators. Both estimates are smaller than any specified inverse power of m. This comparison precedes the insertion of possibly large local weights.
+
+### 9.2. Local estimates with finite labels
+
+Use §8 with \(T_*\) in place of T. The slopes of the logarithms of the replaced face factors are bounded by \(c\) in u by differentiating their finite sums. The comparisons for (18) hold with fixed enlarged constants by termwise multiplicative control of the raw Rayleigh quotient and projected diagonal. In §8.4, for the comparison of the ordinary erased integral with the ordinary full integral, first use the uniform comparison to true weights in each, then PU (3). Taking p-th roots adds at most \(e^{CV\eta}\) to the bound as a multiplicative factor, uniformly in p. All other steps in (21) go through with the following finite substitutions.
+
+* Expand a crossing half face in normalized characters and then matrix entries as in §8.2. The coefficients on normalized characters are nonnegative, rational and sum to one by evaluation at identity. Dimensions are at most \(d+1\). Use a uniform distribution over the nonzero individual matrix terms. There are polynomially many per face and the sum of absolute coefficients is polynomial in t, so \(\sum_\nu |c_\nu|\pi(\nu)^{-2}\) is still polynomial.
+* The range of \(D_b^{1/2}\) has degree at most d in each link representation, writing degree for dimension minus one. This follows from the finite electric polynomial and commutation with partial site averaging. Multiplication by \(M_b\) and \(u_\alpha\) adds at most \(4d\) per link since each incident spatial square occurs once. One may include all dimensions at most \(10d+1\) in the local selection, with no tail error. The individual factor \(P_i\) is taken as in §8.1, leaving boundary end factors free.
+* Consequently the \(G_i,s_i\) of §8.3 are finite data. Their total \(\tau=\sum_i s_i\le L_b\), and \(\|G_i\|\le s_i\) exactly as before. Indices with \(s_i=0\) have zero vector.
+
+### 9.3. Deterministic choices by prefix sums
+
+Write \(G=\sum_i G_i\). Start with the zero vector E. At the next draw, if \(\tau>0\), choose \(s_i>0\) satisfying
+\[
+                 \operatorname{Re}\langle E,\tau G_i-s_iG\rangle
+                                      \le0.                        \tag{22}
+\]
+Update \(E\leftarrow E+\tau G_i/s_i-G\). The expressions on the left sum to zero before a choice, and the zero-weight indices contribute zero. The squared norm of the updated E grows by at most \(4\tau^2\). After J choices the average error is at most \(2\tau/\sqrt J\). Use \(F_b=J^{-1}\sum_{\rm draws}(\tau/s_i)P_i\). In the zero case use zero. Choose \(J=2^{C_K v_b}\) with large fixed integer \(C_K\) as in §8.3, so (20) holds.
+
+For each local index i give the link dimensions first and then, in a fixed order, the intermediate dimensions coupling the six ends at each interior site to the singlet. Successively fix a prefix of this list. At each step choose a continuation with positive sum of the \(s_i\)'s and nonpositive partial sum of (22). Such a continuation exists by the same summation argument. There are only polynomially many possible next labels in t. The procedure requires sums over prefixes, not a table of all indices.
+
+### 9.4. Exact local trace arithmetic
+
+Here are details justifying the prefix operations. For an index set I specified by a prefix, use \(P_I=\sum_{i\in I}P_i\) and
+\[
+        R_{I,\alpha\beta}=M_b\bar u_\alpha P_I u_\beta M_b .
+\]
+Suppress the stars on the polynomial factors. The required numbers are
+\[
+ \sum_{i\in I}s_i=\mathbb E_\alpha\operatorname{Tr}(R_{I,\alpha\alpha}D_b),
+ \quad
+ \left\langle\sum_{i\in I}G_i,\sum_{j\in J'} G_j\right\rangle
+      =\mathbb E_{\alpha,\beta}\operatorname{Tr}
+              (R_{I,\alpha\beta}^*D_b R_{J',\alpha\beta}D_b).
+                                                                    \tag{23}
+\]
+In (23) the inner product is conjugate-linear in the first entry. These formulas follow by cycling the square roots. They cover the full sum, individual previous choices and each candidate prefix in (22).
+
+Each trace is a contraction on a fixed number of copies of the spatial block with bounded local incidence. We give a rational implementation argument.
+
+1. Use the symmetric power of the defining two-dimensional representation in the unnormalized monomial basis. Its polynomial matrix entries and the diagonal binomial metric or its inverse are rational over the complex numbers with rational real and imaginary parts. Matrix entries of the normalized basis differ by ratios of square roots of binomial coefficients. In (23) each choice of a boundary monomial occurs paired with its conjugate. These normalization constants therefore enter squared and are rational. On each closed face the ratios also telescope. Polynomial character coefficients can be obtained by the ordinary recursion for multiplication by the defining character, or by the polynomial identity for SU(2) characters. All these finite operations involve dimensions \(O(d)\).
+2. An edge kernel at prescribed dimension n is \(n\operatorname{Tr}_n(x y^{-1})\). The projections selecting the intermediate labels are rational matrices as well. On the tensor of at most six end factors use the quadratic Casimir for each nested partial tensor product. With imaginary quaternion generators the negative sum of their squares has eigenvalue \(l(l+2)\) in degree l, as follows from the symmetric power representation. Lagrange interpolation on degrees from 0 to the sum of the incident degrees selects a prescribed intermediate label. These nested Casimirs commute by the invariance of each earlier Casimir under simultaneous rotations. Impose degree zero on the final interior tensor. Unspecified labels are summed by the identity in their allowed decomposition. Boundary ends have no such projection. This realizes each prefix using edge and vertex tensors of dimensions polynomial in t. Even if an edge dimension is not yet fixed, its single shared value is summed locally at the two ends.
+3. Alternatively viewed as link integrals, every variable in these contractions occurs in a bounded number of polynomial factors of degree polynomial in t. Haar integration of quaternion monomials gives zero for an odd exponent in any coordinate. For even powers \(2k_i\) the moment is \(\prod_i(1/2)_{k_i}/(2)_{\sum k_i}\), obtained by normalizing a four-dimensional standard Gaussian by its independent radius. This evaluates the local integrals by rational arithmetic. Vertex integrations in \(D_b\) have the same form. The polynomial factors, edge end spaces and integration tables have polynomial bit length in t and the input length of t. For instance binomial coefficients and factorials have that property, and the Casimir interpolation uses a polynomial number of factors with integer eigenvalue differences. A common denominator for the entries of an individual local tensor can be obtained by multiplying its polynomially many denominators.
+4. Sweep a spatial coordinate, keeping the bounded number of adjacent layers touched by a local factor. A prefix places constraints on the existing edge and vertex labels and introduces no long bonds. The number of indices cut is \(O(v_b^{2/3})\), each of polynomial size in t. Even enumerating all boundary monomials of the two copies costs \(\exp[O(v_b^{2/3}\log t)]\). A common denominator for a partial contraction divides the product of the included tensor denominators, and the number of terms has logarithm \(O(v_b\log(2+t))\). Thus the bit lengths per contraction stay polynomial. Ratios in previous selections can be kept with a product of at most J extra denominators when evaluating (22). There are \(J=e^{O(t)}=m^{O(1)}\) selections per block and only a polynomial number of prefix operations per selection and previous label. This gives the asserted polynomial bit bound.
+
+### 9.5. Retained transfer
+
+Keep the selected local spaces with their boundary factors. One may represent the positive spectrum using \(F T_*\) on their product instead of introducing square roots of the rational weights. On positive retained weights it is similar to \(F^{1/2}T_*F^{1/2}\). A local rational basis of each selected subspace follows by column selection on its rational projectors. Equivalently couple each fixed internal label successively using rational invariant subspaces and the induced positive metrics. In detail, for a fixed list the local space is a product of rank-one interior invariant factors and open boundary factors. Select one nonzero rational vector at each interior rank-one projection, retaining its scalar norm in the metric. There is no need to construct the tensor matrix of all unselected lists. Distinct lists are orthogonal. The remaining transfer entries are given by the same polynomial face and electric tensors. Boundary-site projections and crossing face labels involve \(O(v_b^{2/3})\) links per block. A bounded number of neighboring blocks can meet a face. One may copy its summation index along a bounded tree of neighboring blocks, so the size estimate on shared indices is unchanged. Once the label lists and boundary choices are fixed, the construction of each local tensor uses the same sweep as in §9.4.
+
+Taking the accuracy in §8.4 with a increased by two leaves room for §9.1 and the triangle inequality for sorted lists. This proves the stated finite version for the true Wilson target.
+
+**Resume here.** This construction bounds the size of a local description. It has not been implemented. The whole block network still has exponentially many states. A proof controlling its normalized spectrum at physical sizes would be a distinct result.
+
+## 10. Keeping the original state at a cut
+
+The same estimate yields an approximation of the thermal density on the original space. This is useful when the physical observable has no simple expression in the selected labels.
+
+Write \(A=MD^{1/2}\), so \(T=AA^*\), and put \(B=A^*A,\ B_F=A^*F A\). Section 8.4 gives
+\[
+       \|B_F-B\|_m\le\epsilon\|B\|_m,\qquad
+       \epsilon\le m^{-a-2},\qquad Z_m=\|B\|_m^m .
+\]
+Leave one cut unfiltered. The positive operator on that cut is
+\[
+          L=A B_F^{m-1} A^*=T(FT)^{m-1}.
+\]
+In the power telescope use Schatten exponent \(2m\) for each outer factor and m for each of the \(m-1\) interior factors. Since \(\|A\|_{2m}^2=\|B\|_m\), this gives
+\[
+   \frac{\|L-T^m\|_1}{Z_m}
+      \le\epsilon\sum_{j=0}^{m-2}(1+\epsilon)^j
+      =(1+\epsilon)^{m-1}-1.                                      \tag{24}
+\]
+Normalization at the cut costs at most twice this bound in trace norm, by the trace inequality and positivity of L. The two outer factors return the state to the original space. The argument does not identify individual eigenvectors of the compressed transfer.
+
+More generally choose a subset I of the m cuts and a contraction \(J_i\) on each chosen cut, in cyclic order. At these cuts use \(A^*J_i A\) in both traces. At all other cuts compare \(B_F\) to B. This compares the physical trace with insertions to the trace with the same insertions and F on every unused cut. By Hölder, \(\|A^*J_i A\|_m\le\|B\|_m\). Telescoping the unused cuts gives absolute error at most
+\[
+                    [(1+\epsilon)^{m-|I|}-1]Z_m .
+\]
+This bound is uniform over the chosen contractions. With the ordinary partition functions in the respective denominators, the error is \(O(m\epsilon)\) by (1) with the slack of §8.4. The original normalized inserted trace has modulus at most one, again by Hölder.
+
+For §9 apply these arguments first to the starred factors. For (24) add the trace-norm comparison of §9.1. For the inserted traces put \(\delta=e^{CV\eta}-1\) as in §9.1. Before filtering, the self-adjoint difference has kernel bounded in modulus by \(\delta T(x,y)\) on the raw space with the site averages included. Since m is even, its m-th Schatten power is its cyclic trace of length m. Taking absolute values in this integral yields \(\|T_*-T\|_m\le\delta\|T\|_m\). A second telescope, with operator norm at most one for each insertion, costs at most \([(1+\delta)^m-1]Z_m\). Both comparisons retain the prescribed inverse-power accuracy. No estimate here charges a large filter norm against a kernel truncation error.
+
+**Resume here.** With the cut left open the approximation controls cyclic correlations of bounded insertions, including projections with arbitrary multiplicities. An inserted operator may itself be expensive to represent. The missing estimate for the physical count is a bound on the trace outside the leading eigenstate after the interacting blocks are joined.
