@@ -308,6 +308,12 @@ To retain genuine sectors the second Codex reviewer proposed averaging over imag
 
 Restrict (15)'s powered trace comparison to the joint blocks on that common space. The sum of the block trace norms is the full trace norm. Therefore one can sort within every momentum and center sector separately and **add** the absolute eigenvalue-list errors with the same total bound. No extra factor counting sectors is needed. In the identity example the mixture allows center sheets and translated subdivisions. It differs from imposing the same single assignment without the mixture.
 
+The reviewer also suggested an alternative when a **single** assignment g must be kept. On the closed span of the feature rows, plane differences act trivially because the gauge-averaged rows are invariant under site rotations. This span contains the support of every \(B_g\), including singular pins. Let \(\Pi_\alpha\) be the simultaneous projections for the center and momentum labels there. With \(A_g\) the row map to \(L^2(\nu_g)\), form separate positive operators
+\[
+                  T_{g,\alpha}=A_g\Pi_\alpha A_g^* .
+\]
+For center alone the kernel for character \(\chi\) is the restriction of \(8^{-1}\sum_C\chi(C)T(x,Cy)\), where C runs over the eight plane choices. This kernel may have signs. The operator has the nonzero spectrum of \(\Pi_\alpha B_g\Pi_\alpha\). To compare **all** these operators, replace \(B_g\) by its block diagonal part \(\sum_\alpha \Pi_\alpha B_g\Pi_\alpha\) before taking powers. The block diagonal map is an average of unitary conjugations by independent block signs. It fixes B and contracts the Schatten norm of \(B_g-B\). Hence (15) still applies, and the power telescope proves the same total error on the sector lists. These operators on one pin space need not have orthogonal ranges. They are separate representations of the sectors, with no assertion that their powers sum to \(T_g^m\).
+
 ### 7.6. What the imposed products reveal
 
 There is an independent powered check suggested by the second reviewer. Write \(s=2mb\delta_l\). Each of the three terms in
