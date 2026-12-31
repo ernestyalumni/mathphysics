@@ -461,3 +461,80 @@ There is also a uniform estimate on the number of individual bits conveyed. Use 
 The error term is absolute. With the singlet data, one candidate suffices with probability at least \(1-\delta_n\) by (16). This gives a distinction in the actual thermal law even when the true masses of seven sectors are arbitrarily small.
 
 **Resume here.** The full spatial parity law is reduced in total variation to an unknown distribution on eight bits. The transverse singlet data distinguish sectors through (20), but neither (22) nor the additional information in (24) fixes the eight weights. A viable comparison must keep the dependence of those singlet results on the signs. In particular, an independent replacement of the singlet results given the transverse star signs would lose the inference in (24) if that replacement also destroys their dependence on the hidden entering signs.
+
+
+## 12. How long a record one column needs
+
+The length scale in §10 has a converse for the specified observations. Take an open longitudinal path of n edges on a single column, \(1\le n<2m\). At its \(n-1\) internal vertices observe the transverse star singlet and center sign. Let \(\widehat X\) be any prediction in \(\{-1,1\}\) of the electric sign of the first edge. Uniformly over all decision rules,
+\[
+        \left|\mathbb P_\rho(\widehat X=X_1)-\tfrac12\right|
+                  \le Cn\exp(-c\sqrt{t\log t}).                    \tag{25}
+\]
+The first edge sign is the baseline sign if the path starts at the edge entering layer 0. For the upper bound on the required length by §10, take the measured window inside the path, dropping a bounded number of layers at the ends. Thus at the level of the logarithm of the required length, the order \(\sqrt{t\log t}\) is sharp up to constants. This comparison is for the single column record. An observation of another complete cross-sectional plane would give different information.
+
+### 12.1. An interval estimate
+
+Write \(X_i\) for the longitudinal edge flips along the path. For this proof replace each transverse projector \(Q_i\) between edges i and \(i+1\) by its longitudinal pair singlet version. The transverse sign there equals \(X_iX_{i+1}\) on the physical space. All these operators commute, and all preserve that space. Thus this replacement is valid for the joint law. Now the entire test is on the row itself.
+
+For an interval I of l consecutive edges let \(Q(I)\) be the product of the \(l-1\) internal pair singlet projections. For any contraction B acting only on the other row edges,
+\[
+       |\operatorname{Tr}\rho X_{\min I}Q(I) B|
+              \le C^l t^{-3(l-1)/2} e^{-ct/l}.                    \tag{26}
+\]
+To prove this, integrate over independent Haar gauge rotations \(g_1,\ldots,g_{l-1}\), with \(g_0=g_l=1\). The product inside the integral is a unitary pullback \(U_F\) on I followed by B. Its edge maps are
+\(x_i\mapsto z_i g_{i-1}x_i g_i^{-1}\)
+in the numbering local to I, where \(z_1=-1\) and the other \(z_i=1\). The trace for fixed rotations is unchanged under independent conjugation of each \(g_j\), by applying full site gauges at the internal vertices. These sites have no incident other row edges, so B commutes with those full gauges.
+
+A useful care here is that relative angles of consecutive g's in a fixed coordinate system do not lower-bound the displacement of an arbitrary x. For a uniform bound at fixed g use their conjugacy angles \(\theta_i\in[0,\pi]\), with endpoint angles zero. The bi-invariant spherical distance moved by \(x_i\) is at least \(|\theta_{i-1}-\theta_i|\) for \(i>1\) and at least \(\pi-\theta_1\) for the first edge. This yields the factor \(e^{-ct/l}\) but alone would charge only one real dimension per internal vertex. We retain all three dimensions by doing part of the integration before Cauchy, as follows.
+
+For each edge in I use its private positive-direction-2 face as in (18). Write \(E(x)\) for the sum of its l prices, and let
+\[
+                 D_g(x)=t\sum_{i=1}^l |(Fx)_i-x_i|^2.
+\]
+All these multiplication operators commute with B. Also (18) gives \(D_g(x)\le4(E(x)+E(Fx))\). For fixed x, integrate over g. Set \(P_i=x_1\cdots x_i\), \(h_i=P_i g_i P_i^{-1}\). The internal h's are still independent Haar, with endpoints 1. Then
+\[
+               D_g(x)=t\sum_{i=1}^l |z_i h_{i-1}-h_i|^2.
+\]
+The sum is at least \(4t/l\) by the path from \(-1\) to \(+1\) and Cauchy. For every fixed \(u>0\)
+\[
+       \int e^{-u D_g(x)}\,dg
+             \le e^{-2ut/l}\big(C_u t^{-3/2}\big)^{l-1}.          \tag{27}
+\]
+Indeed use half the exponent for the distance and drop the last edge in the remaining half before integrating. Each step has the normalized three-sphere Gaussian integral bounded by \(C_u t^{-3/2}\), also seen from the density of \(1-\operatorname{Re}x\) in PU §1. The inverse map at fixed g satisfies the same bound with \(g_i^{-1}\).
+
+For details of the order of integration, write \(\Omega=\sqrt\rho\) as a unit purification, with an untouched reference factor. View it as a vector-valued function of the private face links, so B acts on its other factors. Let \(\Omega(x)\) denote that function, where x here contains just the links in those faces. The absolute trace after integrating g is bounded by
+\[
+             \int dx\,dg\,\|\Omega(x)\|\,\|\Omega(Fx)\|.
+\]
+The map on those links is Haar preserving at each fixed g. Insert the factor
+\(\exp[vE(x)+vE(Fx)-vD_g(x)/4]\ge1\)
+with \(v=1/4\). Cauchy in the joint measure gives two squared integrals. The first is
+\[
+            \int dx\,\|\Omega(x)\|^2 e^{2vE(x)}
+                  \int dg\, e^{-vD_g(x)/4}.
+\]
+The second is of the same form after changing variables to \(Fx\), with the inverse map. Use (5) for the outer weighted norm and (27) for the inner integral in both cases. This proves (26), including \(l=1\).
+
+### 12.2. A telescoping sum over intervals
+
+Let \(f(q,x)\) be a bounded function of the n longitudinal signs x and the internal singlet bits q, with \(|f|\le1\) and \(f(q,-x)=-f(q,x)\). For a prediction in (25) use \(f(q,x)=x_1\widehat X(q,(x_ix_{i+1})_i)\). A randomized prediction can be averaged over its auxiliary randomness. Expand exactly
+\[
+              f(q,x)=\sum_{S\subseteq\{1,\ldots,n-1\}}
+                                  q_S f_S(x),
+       \qquad q_S=\prod_{i\in S}q_i ,
+\]
+by binary finite differences at zero. Regard S as the adjacencies retained between consecutive edges. Its components are intervals, including singleton edges.
+
+For each S write \(2 f_S(x)=f_S(x)-f_S(-x)\) as a telescoping sum by reversing all the signs from left to right, an entire component at a time. For a component \(I=[r,s]\) its contribution, before multiplying by \(q_S\), is the value at the prefix reversal through \(r-1\) minus the value at the prefix reversal through s. This difference is odd under reversal of just I. Crucially, the two prefix lengths are fixed by I alone.
+
+Group by I, summing over all S having this component. The internal adjacencies of I belong to S, the existing adjacencies immediately to its left and right do not, and every other adjacency is unrestricted. Hence the sum over those other adjacencies is precisely evaluation of f at their true q's. Take the finite difference in all \(l-1\) internal adjacencies, set the bordering adjacencies to zero, and subtract the two prefix evaluations. What remains multiplying \(q(I)\) is bounded by \(2^l\), is odd under reversal of I, and uses no q whose longitudinal pair straddles the boundary. This is a polynomial identity on the whole binary cube. It does not condition on the actual bordering projectors being zero.
+
+On the range of \(Q(I)\) all longitudinal signs in I agree, because each internal singlet forces their pair product to be positive. The odd difference therefore equals \(X_r\) times an operator of norm at most \(2^l\) on the other row edges, obtained by evaluating at all positive signs in I. Use (26). There are at most n intervals of each length, so
+\[
+          |\mathbb E_\rho f|\le C n\sum_{l=1}^n
+                          C^l t^{-3(l-1)/2}e^{-ct/l}
+                 \le C'n\exp[-c'\sqrt{t\log t}] .
+\]
+For the last step separate \(l=1\), retain a summable geometric factor for the rest, then use \(l\log t+t/l\ge2\sqrt{t\log t}\) with changed constants. This proves (25).
+
+**Resume here.** The optimal scale of a one-column test is an estimate on the information in that record. The parity across the whole plane is the unknown quantity in the charged sector. Its prediction from a long enough record is accurate even if the sector has substantial weight. The distinct question is the probability that this prediction is negative. The total excited weight also includes the invariant sector.
