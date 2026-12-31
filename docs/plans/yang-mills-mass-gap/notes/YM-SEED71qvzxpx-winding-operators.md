@@ -288,3 +288,105 @@ After multiplication by \(\sqrt{w_+w_-}\) use Cauchy again. This proves (14). Ev
 There is a concrete sufficient follow-up at fixed power separation. If, for some E as above with \(n\ge m^\eta\), its sector fidelity is at least \(\exp(-m^{\eta-\delta})\) for fixed \(0<\delta<\eta\), then \(w_-\) tends to zero faster than every inverse power. No per-state visibility cutoff occurs. Repeating in three axes would bound the entire probability outside the center-invariant sector by the union bound for commuting flips.
 
 **Resume here.** The error in (11) is absolute. These arguments give neither a lower bound on the fidelity in (14) nor a lower bound near one for \(\operatorname{Tr}\rho D\). Resolve one of those comparisons on the transverse grid. The invariant sector will still require a separate estimate.
+
+
+## 10. A charge test using only transverse links
+
+We now discard all longitudinal controls. Take direction 1 as before and use the two transverse directions on the spatial slice. At each vertex v let \(U_v(g)\) rotate just the incident transverse links by the site gauge g. Define the two measurements
+\[
+        Q_v=\int_{{\rm SU}(2)}U_v(g)\,dg,\qquad
+        C_v=U_v(-1).
+\]
+The first projects onto the singlet of the transverse star. The second records its center sign. Operators at adjacent vertices act by opposite-side multiplications on the shared link, so all these projections and involutions commute, including those at the same vertex. They commute with full site gauge transformations since the singlet projection and center sign are invariant under conjugation. Their joint spectral law is a classical probability on outcomes \(q_v\in\{0,1\}\) and \(c_v\in\{-1,1\}\), with \(q_v=1\) implying \(c_v=1\). No choice of a color frame enters the measurements.
+
+Use a window of n layers as in §8 with
+\[
+    L=\lceil\sqrt{t/\log t}\rceil,\qquad
+    N=\lfloor n/(L+4)\rfloor,\qquad
+    a=\sqrt{t\log t}.
+\]
+For each longitudinal column z let \(X_z\) flip just its edge entering layer 0. In block j write \(a_j\) for the first layer and \(b_j=a_j+L-1\) for the lower layer of the last longitudinal edge. Compute from the transverse outcomes
+\[
+  T_z=\sum_{j=1}^N
+          \left(\prod_{i=0}^{b_j}c_{(i,z)}\right)
+          \left(\prod_{i=a_j+1}^{b_j}q_{(i,z)}\right),
+   \qquad R_z=\operatorname{sgn}_+(T_z),\qquad R=\prod_z R_z .     \tag{15}
+\]
+All these variables commute with all longitudinal link flips. Under the joint law including those flips we have
+\[
+ \boxed{\displaystyle
+     \mathbb P_\rho\{\exists z:\ R_z\ne X_z\}
+         \le C m^2\exp\{-cN\exp(-C\sqrt{t\log t})\}=:\delta_n .}    \tag{16}
+\]
+In probability expressions \(X_z\) denotes the observed sign of that involution. These are electric observables. A sign is not a function of the classical Wilson link at the cut.
+
+This recovers an entire plane of individual parities and in particular \(\mathcal Z\). Equation (16) is useful even for \(n=\lceil\exp(t^\alpha)\rceil\), \(1/2<\alpha<1\). It also holds for \(n\ge\exp(K\sqrt{t\log t})\) with a sufficiently large constant K, since \(\log m=O(t)\). The cost is that this measurement may use every transverse star throughout the window. Section 8 used a sparse transverse grid and a few longitudinal lines.
+
+### 10.1. A different block average
+
+Fix one column z. On its L longitudinal edges of a block choose independent Haar gauges at the \(L-1\) internal vertices. Set both endpoint gauges to 1. Use just the longitudinal part of these site transformations and flip the last longitudinal edge. For every choice of gauges this defines a unitary pullback W by a product of fixed orthogonal maps on individual quaternions. The average \(A_j=\int W\,dg\) is the last-edge flip times the product of the internal longitudinal pair singlet projections. The operators \(A_j\) on this column are commuting self-adjoint contractions.
+
+All these averages commute with full gauge rotations. On the physical space the longitudinal pair singlet equals the transverse star singlet at the same vertex. Indeed one partial site action equals the inverse of the complementary partial action on invariant vectors, and averaging gives two gauge-preserving projections. Likewise the product of the incoming and outgoing longitudinal signs at any vertex equals the transverse sign there. Multiplying along the column,
+\[
+       \left.\sum_j A_j\right|_{\rm phys}
+                           =\left.X_z T_z\right|_{\rm phys}.
+\]
+This time all the factors separately preserve physical space. Thus it suffices to bound the probability of \(\sum A_j\le0\) for one column, then take a union bound. No independence between columns is used.
+
+### 10.2. Moderate ratios after averaging
+
+For fixed gauges g in block j write \(F_g\) for the transformation, and let \(r_j(g)\) be the outgoing ratio of §3. Now put \(\overline r_j=\int r_j(g)\,dg\). Formula (6) holds with the new \(A_j,\overline r_j\) by integrating over independent choices between blocks. Let \(G_j\) require the sum of prices on the outgoing faces in this block to be at most \(C_0' L\). Equation (7) holds with \(k=L\).
+
+At every x there is a set of g's of measure at least \(\exp(-C L\log t)\) on which
+\[
+             t\sum_e|F_g(x)_e-x_e|^2\le C(t/L+L).
+\]
+For the centers of the Haar balls use \(g_i=P_i^{-1}\exp(\pi i h/L)P_i\) at the internal vertices, where \(P_i\) runs along the column from the first vertex. The endpoint correction is the last flip. In this frame each edge moves at most \(\pi/L\). At each internal vertex allow a ball of radius \(t^{-1/2}\), of probability at least \(c t^{-3/2}\) by the volume of a three-sphere cap, adding at most \(2t^{-1/2}\) to the edge displacement. These balls may depend on x because the average is taken over the whole group. It follows by the same face comparison as in §3.1 that
+\[
+                         \overline r_j\ge e^{-C_1 a}
+                               \quad\hbox{on }G_j.                 \tag{17}
+\]
+
+### 10.3. Large ratios for arbitrary gauges
+
+For each longitudinal edge in the column choose its incident spatial face extending in positive direction 2. These faces are distinct and each contains just one changed edge. Let E be the sum of their \(t c_f\) in a block. At fixed gauges
+\[
+    t\sum_e|F_g(x)_e-x_e|^2
+                              \le 4[E(x)+E(F_g x)].              \tag{18}
+\]
+Indeed the difference of the two face quaternions has exactly the size of the edge difference. This is the reason that the proof no longer requires an external axis.
+
+Take \(B_0=D_0 a\). For any fixed gauges in each block and subset I we claim
+\[
+     \mathbb E\prod_{j\in I}
+            [r_j(g_j)1_{\{r_j(g_j)>e^{B_0}\}}]\le e^{-K a|I|}     \tag{19}
+\]
+for any specified K when \(D_0\) is sufficiently large. Split the blocks in I according to \(E(x)>\xi B_0\), \(E(F_{g_j}x)>\xi B_0\) when the first fails, or neither. If at least one third fall in the first class use the slice Cauchy estimate of §3.2. If at least one third fall in the second class, use Cauchy at the other endpoint. Explicitly for the simultaneous map F and a slice indicator D on those blocks the integral is
+\[
+         \operatorname{Tr}(\rho U_F M_D)
+                          \le\mathbb P_x(D)^{1/2}.
+\]
+The indicator in the path integral is \(D(Fx)\) and the probability on the right uses the ordinary slice law. Both tests cost at most \(\exp[(C L-c\xi B_0)|I|]\) after adjusting constants, by (5). Otherwise at least one third satisfy the two small-price tests. Apply the normalized \(2O-I\) extrapolation of §3.2 on precisely those blocks. By (18) the Taylor loss is at most \(C\xi B_0\) per such block and the log norm is at most \(CL\). The other blocks still have unitary pullbacks. Choose \(\xi\) small before \(D_0\) large, absorbing \(3^{|I|}\) possible splits. This proves (19).
+
+For any positive function r on a probability space,
+\[
+       \bar r\,1_{\{\bar r>2e^{B_0}\}}
+               \le 2\int r\,1_{\{r>e^{B_0}\}} .
+\]
+Use this separately in the factors and integrate (19). This proves (8) with cutoff \(2e^{B_0}\) and any fixed K after adjusting constants. The proof in §4 now applies verbatim with the log cutoff increased by \(\log 2\), \(k=L\) and the scales in §10. Equations (17) and (19) supply its two moment inputs. It gives \(\operatorname{Tr}\rho\,1_{\{\sum A_j\le0\}}\le C\exp[-cN\exp(-Ca)]\), completing (16).
+
+### 10.4. A scalar quantity involving only the two transverse measurements
+
+Let \(q_\pm(y)\) denote the joint probabilities of the transverse record y in the two normalized center sectors, including all multiplicities. With only the ordinary thermal law on the slice we now have
+\[
+ \boxed{\displaystyle
+       |w_- - \mathbb P_\rho\{R=-1\}|\le\delta_n,\qquad
+       w_+ w_-\left(\sum_y\sqrt{q_+(y)q_-(y)}\right)^2\le\delta_n .} \tag{20}
+\]
+The first statement follows by coupling the commuting measurements. For the second, split the sum according to R and apply Cauchy as in (14), using the total error probability in (16). In particular a lower bound on this classical overlap suffices. The test still uses the true law of the transverse electric measurements. Replacing that law by independent stars has no justification here.
+
+There is also a constraint on arbitrary operators that preserve the transverse record, including all operators acting on all longitudinal links alone. If \(\|B\|\le1\) and B commutes with R but anticommutes with \(\mathcal Z\), (13) gives
+\(\|\sqrt\rho B\sqrt\rho\|_1\le2\sqrt{\delta_n}\)
+since \(\|(R-\mathcal Z)\sqrt\rho\|_2\le2\sqrt{\delta_n}\).
+
+**Resume here.** In each column the entire sequence of parities follows from one reference sign and the measured transverse signs. The singlet observations in (15) fix the reference sign with small thermal error. The product of those signs over columns requires the joint law, including correlations between columns. Determine whether that product can be bounded directly from the Wilson weight. There is no conclusion about neutral multiplicity from this charge test.
