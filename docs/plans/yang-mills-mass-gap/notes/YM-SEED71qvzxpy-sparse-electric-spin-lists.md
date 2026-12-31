@@ -313,3 +313,125 @@ Thus (9) holds with error \(e^{-b_0 V}\) for sufficiently large fixed \(C_*\). S
 The number of retained residues on K is at most \(2^k q^r\le e^{CV}\). The sum of the nonnegative quotient integers is \(O(V\sqrt t/q)=O(V)\), giving at most \(e^{CV}\) lists on K. The \(V-1\) tree links have sum \(O(V\sqrt t)\) and give at most \(e^{CV}t^{(V-1)/2}\) further choices. The invariant-tensor bound in §6 now gives \(e^{CV}t^{3V/2}\). This proves (10).
 
 **Resume here.** The same finite transfer is used at every step, with no known bound below the desired threshold on its normalized excitation count. The remaining large factors in this representation come from the tree dimensions and the invariant tensors, as well as the exponential constant in the chord list count. Even a further reduction of rank would require a separate bound on the low eigenvalues relative to the top.
+
+
+## 8. A product of local filters on complete spin networks
+
+Here is a different result. It uses the ordinary face comparison and §1, independently of the frequency selection of §§2–7. It keeps the choice of local invariant tensors as part of the compression. The error in (1) is \(m^{-a}\) for every prescribed fixed a. The total rank bound is now \(e^{C_a V}\). The filter is a product of local nonnegative weights and the block ranks are at most \(m^{C_a}\). The weights may exceed one. The proof gives finite-dimensional existence and a sampling law conditional on local trace data. It does not give a complexity bound for finding those weights or contracting the global transfer. The earlier OS result uses a different basis. This construction works in a spin-network basis with the original site constraints.
+
+### 8.1. Blocks and factors
+
+Partition each spatial period into intervals of lengths from \(\ell=\lceil t^{1/3}\rceil\) to \(2\ell\). Assign each positive link to the block of its tail, including links between blocks. A block b has \(v_b\asymp t\) sites and \(3v_b\) assigned links. A site is interior to b if all its incident links are assigned to b. The other endpoints incident to assigned links will be called boundary sites of b. There are \(O(v_b^{2/3})\) of them.
+
+Use \(D_{\rm raw}\) for the product electric convolution without projection. At each block use the partial projection \(\Pi_b\) onto invariance at its interior sites. Write \(D_b\) for the product of its electric convolutions with just this projection. Write \(M_b\) for the magnetic half weight from faces with all four links assigned to b, and
+\[
+               T_b=M_b D_b M_b,\qquad L_b=\operatorname{Tr}T_b .
+\]
+Identity temporal rungs at boundary sites implement this partial projection. In particular \(M_b\) is invariant at the interior sites. The link Hilbert space for b factors into the two representation ends of each assigned edge after fixing all link dimensions. At interior sites choose orthonormal bases of invariant tensors. For each dimension list and each choice of these interior basis vectors let \(P_i\) project onto their product, leaving all boundary end factors at those dimensions free. Thus \(\sum_i P_i=\Pi_b\), and every \(P_i\) commutes with every site rotation, including rotations at boundary sites. It also commutes with individual link flips.
+
+We will use
+\[
+                    L_b\le e^{Cv_b}\|T_b\|,\qquad
+                    \|T_b\|\ge e^{-Cv_b}(1+t)^{-9v_b/2}.           \tag{18}
+\]
+For the lower bound temporarily omit \(\Pi_b\). The strictly positive continuous kernel has a simple positive top eigenfunction invariant at interior sites by uniqueness and commutation. Indeed positivity of the kernel makes taking the absolute value strictly improve a sign-changing real top eigenfunction, and two independent top eigenfunctions would give a sign-changing linear combination. The norm is therefore unchanged by projection. Use the normalized indicator of all \(3v_b\) links lying within \(t^{-1/2}\) of identity in the raw Rayleigh quotient. Its squared normalization cancels one of the two ball volumes. All prices together are \(O(v_b)\), giving the lower bound.
+
+For the upper bound on \(L_b\), the diagonal electric kernel integrates the interior temporal rungs. Keep only the electric factors along a spanning tree on the interior sites, which form a rectangular product. Integrating off the leaves costs \(J(t)\) per edge, uniformly in x. The remaining spatial integral of \(M_b^2\) is at most
+\(J(t)^{\,2v_b-O(v_b^{2/3})}\).
+Indeed use the axial tree of §2 in the open box, fixing tree links to identity by site rotations in this magnetic integral. Every internal chord uses one distinct pivot square of its strip. The squares along the first axis give successive differences, and on the first face the squares along the second axis do the same for direction 3. Integrating in reverse order costs \(J(t)\) per chord. All unused factors are at most one and all unused links have probability Haar measure. Thus
+\[
+               L_b\le J(t)^{\,3v_b-O(v_b^{2/3})}.
+\]
+Since \(J(t)\le C(1+t)^{-3/2}\) and \(v_b^{2/3}\log(2+t)=o(v_b)\), (18) follows.
+
+### 8.2. Boundary functions to be included in the local approximation
+
+For a spatial square f whose links lie in different blocks, expand its magnetic half weight into a sum of products of one-link functions of modulus at most one. The sum of absolute coefficients is at most \(C(1+t)^3\). One explicit expansion uses
+\[
+             e^{-t/2}\sum_{j\ge0}\frac{(t/2)^j}{j!}
+                         \left(\frac{\operatorname{Tr}_2 U_f}{2}\right)^j .
+\]
+For a fixed j the power is a convex combination of normalized characters of dimensions \(n\le j+1\), by tensoring the defining representation and counting dimensions. Write a normalized character as the trace of the four representation matrices divided by n. There are \(n^4\) products with coefficients \(1/n\), also for reversed edges by using adjoint matrices. The Poisson third moment gives the stated bound. The total coefficient weight with \(j>t^2/100\) is at most \(e^{-c t^2\log t}\) for large t by the factorial bound \(j!\ge(j/e)^j\). Use the displayed terms separately, without collecting equal terms. Their absolute coefficient sum is at least one by evaluation at identity.
+
+For any fixed positive power p at most one, the sum of the absolute coefficients raised to p is polynomial in t. Indeed, after collecting the multiplicities of each dimension for each j, there are at most \( (j+1)^5 \) terms of that j, each bounded by its Poisson weight. For \(j>4t\) the factorial bound gives a geometric tail even after raising to p, and for \(j>t^2/100\) the tail still costs \(e^{-c_p t^2\log t}\). The sum is at least one since the original absolute sum is at least one and each coefficient is at most one.
+
+Normalize the fourth roots of the absolute coefficients to a probability distribution independently at each crossing face. A block b sees only \(O(v_b^{2/3})\) such faces. Denote the resulting product of the functions on its assigned links by \(u_\alpha\), and its probability law by \(\pi_b\). The index \(\alpha\) includes all the needed summation labels. Thus \(\|u_\alpha\|_\infty\le1\). For the left side of the sandwich one can conjugate these functions, since the whole magnetic factor is real.
+
+### 8.3. Choosing few local projections
+
+Suppress b for a paragraph, and put
+\[
+       Y_{i,\alpha}=P_i u_\alpha M_b D_b^{1/2},\qquad
+       s_i=\mathbb E_\alpha\|Y_{i,\alpha}\|_2^2,\qquad
+       \sum_i s_i\le L_b .
+\]
+These norms are Hilbert–Schmidt. Regard \(G_i=(Y_{i,\alpha}^*Y_{i,\beta})_{\alpha,\beta}\) as a vector in the Hilbert space of Hilbert–Schmidt operators with squared norm averaged over two independent drawings from \(\pi_b\). Then
+\[
+                        \|G_i\|\le s_i                            \tag{19}
+\]
+by the product bound and independence. This single vector covers all pairs of boundary monomials in their squared mean. It does not presume that boundary data at adjacent blocks are independent.
+
+Omit indices with any \(n_e> t^2\). The sum of \(s_i\) omitted is at most \(e^{-c t^2}\) for large t. Here are details to justify a cutoff independent of the outside.
+
+* For \(M_b D_b^{1/2}\) on the output side, inspect a single link e. Its squared Hilbert–Schmidt mass at \(n_e>t^2/2\) is at most \(C e^{-t^2/2+Ct}\). One may use the Gaussian factor of §1 with interior projection in place of \(D_b^{1/2}\), since the two squared norms after every output projection have the same trace. The proof of §5 with imaginary radius one on just e costs \(e^{Ct}\), by bounded incidence and the electric diagonal comparison. The averaged exponential weight is at least \(e^{n_e-1}/4\).
+* If all incident crossing terms have \(j\le t^2/100\), multiplication by \(u_\alpha\) raises an edge dimension by at most \(4t^2/100\), by angular momentum addition. Thus projection onto any too-large list after multiplication costs at most the preceding large-spin tail summed over links, since \(u_\alpha\) is a contraction. For any larger j use its preceding probability bound and \(L_b\le1\). This proves the omission bound.
+
+Let \(s=\sum_{\rm kept}s_i\). For \(s>0\), sample indices independently with probabilities \(s_i/s\) over positive kept weights. Use \(J_b\) drawings and the multiplier
+\[
+          F_b=\frac{1}{J_b}\sum_{\rm draws}\frac{s}{s_i}\,P_i .
+\]
+If \(s=0\), use the zero operator. The analogous average of the vectors \(G_i\) is unbiased for their kept sum. Each weighted vector has norm at most s by (19), so the expected squared error is at most \(L_b^2/J_b\). Choose \(J_b=\lceil e^{C_K v_b}\rceil\) with \(C_K\) large. By (18), (19) and the omission bound, some choice satisfies
+\[
+  \left(\mathbb E_{\alpha,\beta}
+     \|D_b^{1/2} M_b \bar u_\alpha(F_b-\Pi_b)
+                    u_\beta M_b D_b^{1/2}\|_2^2\right)^{1/2}
+                         \le e^{-K v_b}\|T_b\| .                 \tag{20}
+\]
+Here K can be any fixed positive number. The local rank is at most
+\(J_b(t^2)^{C v_b^{2/3}}\le e^{C_K' v_b}\)
+since only end factors at the boundary remain free in each selected index. In particular the filter does not fix a gauge orientation on a boundary.
+
+### 8.4. Reassembling the true transfer
+
+Let \(F=\prod_b F_b\) on the raw space. To compare spectra work with the two electric-side operators
+\[
+        D^{1/2}M F M D^{1/2},\qquad D^{1/2}M^2 D^{1/2},
+\]
+where D includes the full site projection. They have the same respective nonzero spectra as \(F^{1/2}T F^{1/2}\) and T by product reversal, preserving center sectors. Expand the difference in nonempty marked sets I of blocks using \(F_b=\Pi_b+(F_b-\Pi_b)\). The all-unmarked term is exact. For a term indexed by I the unmarked projections may be omitted, since \(M D^{1/2}\) has invariant range and these projections commute with the marked factors. Keep \(\Pi_b\) in the marked differences. This is important once boundary monomials replace the invariant magnetic factors.
+
+On the two outer ends drop the site projections only at the boundary vertices of the marked blocks. This upper bounds each Schatten norm because they are orthogonal projections commuting with the electric convolution. The enlarged electric operator then factors into the \(D_b\) for \(b\in I\) and one electric operator \(D_0\) on the remaining edges. Indeed each remaining site projection uses links of just one factor. Factor the magnetic half into the \(M_b\), the \(M_0\) of faces entirely on the remaining links, and the crossing faces touching at least one marked block. There are at most \(C\sum_{b\in I}v_b^{2/3}\) such faces.
+
+Use the two independent boundary expansions of §8.2 for the last faces. For each term the unmarked operator has Schatten p norm at most
+\(\|M_0D_0M_0\|_p\)
+by Hölder on \(D_0^{1/2} M_0\), the bounded multiplication in the middle and \(M_0D_0^{1/2}\). For each marked factor the p norm is at most the Hilbert–Schmidt norm for \(p\ge2\).
+
+To sum the terms, use (20) pointwise at cost \((\pi_b(\alpha)\pi_b(\beta))^{-1/2}\) for block b. A single face label can occur in several neighboring blocks, including three at a corner. Even using the upper bound four, for either magnetic expansion the total loss per face is at most
+\[
+            \sum_\nu |c_\nu|\pi(\nu)^{-2}
+                =\left(\sum_\nu|c_\nu|^{1/4}\right)^2
+                   \sum_\nu |c_\nu|^{1/2}
+                \le C(1+t)^C,
+\]
+where \(\nu\) ranges over nonzero terms of that face. This explains the fourth roots in §8.2. Thus each nonempty I contributes in Schatten p norm at most
+\[
+   \exp\left[-K\sum_{b\in I}v_b+
+              C\log(2+t)\sum_{b\in I} v_b^{2/3}\right]\,
+            \|M_0D_0 M_0\|_p\prod_{b\in I}\|T_b\|_p               \tag{21}
+\]
+using \(\|T_b\|\le\|T_b\|_p\).
+
+It remains to compare the last product to the original \(\|T\|_p\). Its p-th power is an ordinary integral with the listed crossing magnetic faces removed in all p layers, and temporal rungs at the dropped boundary sites fixed to identity in all p steps. Relax the pins by restricting each such rung to a chord ball of radius \(1/t\) about identity. The log integrand varies by at most a constant per relaxed rung, by bounded incidence and the Lipschitz bound for each unscaled face price. Haar volume costs at most a factor \(C t^3\) per rung. Therefore the pinned integral is at most the unpinned one times \(\exp[Cp\log(2+t)\sum_{b\in I}v_b^{2/3}]\). PU (3) on the resulting ordinary p-ring removes the remaining comparison at the same order of cost. Taking the p-th root, this only enlarges C in (21) when replacing the product of norms by \(\|T\|_p\).
+
+For all sufficiently large t the relative bound in (21) is now at most \(\prod_{b\in I} e^{-K v_b/2}\). Summing over the nonempty sets gives at most
+\[
+              \prod_b(1+e^{-K v_b/2})-1 .
+\]
+Since \(v_b\ge t\), \(\log m\le C_0t\) and the number of blocks is at most V, this is at most \(m^{-a-2}\) for sufficiently large fixed K. The estimates are uniform in even \(p\ge6\), hence also at infinity by passage to the limit. The power telescope in §6 proves (1). The product rank is at most \(e^{C_a\sum_b v_b}=e^{C_a V}\). The filter has a diagonal description on the full physical spin network by restricting its action to invariant tensors at the remaining boundary sites. Those invariant tensors were never selected or frozen in the local choices.
+
+### 8.5. Finite selection by successive conditional averages
+
+For completeness the selection need not sample from the infinite boundary expansions. In the proof of (20) restrict all the face terms while selecting to \(j\le t^2\) and retain their original fourth-root probabilities as subprobabilities. The conditional mean argument for these finite vectors uses exactly the same bounds. The squared norm error target can be enforced deterministically by successively choosing the next index that minimizes the remaining conditional mean squared error of the finite average. Such a choice exists by averaging over the finite distribution. This uses real local Gram data. It gives no bit-cost guarantee.
+
+There is a small issue in extending those selections to the infinite tail. For very small \(s_i\) the weights could be very large. Before the deterministic choice discard every kept index with finite-vector \(s_i<e^{-C'v_b\log t}\). There are at most \(e^{C v_b\log t}\) original indices under the dimension cutoff, by counting all link matrix coefficients. Choose \(C'\) sufficiently large in terms of this bound, (18) and K. By (19) this additional omission costs at most a fixed small fraction of the target in (20). The resulting norm of \(F_b\) is at most \(e^{C'v_b\log t}\), since \(s\le L_b\le1\). For any boundary pair the norm in (20) before squaring is at most \(L_b(1+\|F_b\|)\) by the Hilbert–Schmidt product estimate. Under the full probability the omitted boundary pairs have mass at most \(e^{-c t^2\log t}\) by §8.2, absorbing this factor and giving the required conclusion with slack by starting at K increased by one. The local operator \(T_b\) and its magnetic multipliers are still the exact continuous ones.
+
+**Resume here.** The filters in §8 select complete interior spin-network indices using local data. The estimate controls the full thermal multiplicity through repeated use of that filter. Determining the actual normalized trace of the interacting block transfer, including the boundary tensors, is the next separate problem. No smallness of that trace follows from the rank bound.
