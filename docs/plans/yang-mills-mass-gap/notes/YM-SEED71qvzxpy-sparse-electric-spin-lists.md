@@ -542,3 +542,139 @@ This bound is uniform over the chosen contractions. With the ordinary partition 
 For §9 apply these arguments first to the starred factors. For (24) add the trace-norm comparison of §9.1. For the inserted traces put \(\delta=e^{CV\eta}-1\) as in §9.1. Before filtering, the self-adjoint difference has kernel bounded in modulus by \(\delta T(x,y)\) on the raw space with the site averages included. Since m is even, its m-th Schatten power is its cyclic trace of length m. Taking absolute values in this integral yields \(\|T_*-T\|_m\le\delta\|T\|_m\). A second telescope, with operator norm at most one for each insertion, costs at most \([(1+\delta)^m-1]Z_m\). Both comparisons retain the prescribed inverse-power accuracy. No estimate here charges a large filter norm against a kernel truncation error.
 
 **Resume here.** With the cut left open the approximation controls cyclic correlations of bounded insertions, including projections with arbitrary multiplicities. An inserted operator may itself be expensive to represent. The missing estimate for the physical count is a bound on the trace outside the leading eigenstate after the interacting blocks are joined.
+
+## 11. Filtering at separated time slices
+
+The suggestion to use a short cylinder on each side of a selected cut came from the second Codex review. In this section t is rational and we use the finite polynomial factors of §9. The only new analytical input is an upper bound on ordinary **periodic** short traces. We specify two options in §11.5. Their conclusions here are conditional on the corresponding paper estimates.
+
+Let h be even, \(6\le h\ll m\), and let the spatial blocks have side lengths in \([\ell,2\ell]\), volume \(v_b\) and surface order \(d_b=v_b^{2/3}\). Take h and \(\ell\) at most polynomial in t, with
+\[
+       h\ell^2\log(2+t)=o(t),\qquad
+       z_b^{\rm per}(h)=
+       \log\operatorname{Tr}
+          (T_b^{\rm per}/\|T_b^{\rm per}\|)^h=O(t)                 \tag{25}
+\]
+uniformly, where \(T_b^{\rm per}\) uses the **original** Wilson weights and the three periodic lengths of block b. Assume \(\ell\to\infty\). No divisibility of m by h is needed.
+
+Given a fixed accuracy exponent a, there is a product of nonnegative local weights F on the same complete spin-network labels as in §8 for which
+\[
+ \begin{split}
+       k&=\lfloor m/h\rfloor,\qquad r=m-kh,\qquad
+       L=T_*^{h/2}F T_*^{h/2},\\
+       W&=T_*^{r/2} L^k T_*^{r/2},\\
+       \|W-T^m\|_1&\le m^{-a} Z_m,\qquad
+       \left|\log\frac{\operatorname{Tr}W/\|W\|}{1+S_m(T)}\right|
+                     \le m^{-a}.                                 \tag{26}
+ \end{split}
+\]
+Local ranks and the local construction cost are polynomial in m, with polynomial dependence on the input length of t for the cost. More precisely, if \(U_b\ge z_b^{\rm per}(h)\) are prescribed upper bounds of order t, the product rank can be taken to satisfy
+\[
+           \log\operatorname{rank} W
+               \le \sum_b\left(2U_b+C_a t+o(t)\right).             \tag{27}
+\]
+For the construction use simple computable upper bounds as specified below. Constants in \(C_a\) may use the scaling bounds on m. They are independent of constant multiples used to enlarge \(\ell\) in (25). All comparisons include the full sector multiplicities.
+
+### 11.1. Estimating the block price
+
+Write \(H_b=M_{b,*}D_{b,*}M_{b,*}\) for the finite block operator with only the interior site projection. We claim that
+\[
+       \log\frac{\operatorname{Tr}H_b^h}{\|H_b\|^h}
+           \le z_b^{\rm per}(h)
+                 +O\big(h d_b\log(2+t)+h v_b\eta\big),             \tag{28}
+\]
+with the Taylor error \(\eta\) of §9.1.
+
+Identify the assigned links with the links of the periodic box by relabeling the far endpoints of the outward positive bonds. All internal faces stay the same. The additional periodic faces wrap across the boundary. At an interior vertex no relabeling affects the incident links. Thus \(H_b\) has the periodic spatial wrap faces omitted and temporal rungs at the remaining boundary sites fixed to identity. For its h-ring trace, relax these fixed rungs by the radius \(1/t\) argument in §8.4. Use the uniform polynomial comparison on this block, then PU (3) on the ordinary periodic box for the deleted faces. This bounds the log numerator of (28) by the periodic log numerator plus the indicated error. There are \(O(hd_b)\) relaxed rungs and deleted faces in the ring.
+
+For the norm first insert the missing periodic site averages in the electric factor. They commute with all the electric convolutions and the existing interior averages, so this decreases the quadratic form. The resulting operator has nonnegative kernel. Inserting the missing spatial half weights, each between zero and one, can only decrease its norm by the positive-kernel Rayleigh principle. The last operator is the periodic polynomial transfer. Its norm is at least \(e^{-Cv_b\eta}\|T_b^{\rm per}\|\) by the uniform kernel comparison. This proves (28). In particular its error is \(o(t)\).
+
+### 11.2. One marked block
+
+Let \(q=h/2\). Expand the crossing spatial half weights at both ends of each of the q steps on one side of the selected cut. Use the finite boundary expansions of §9.2 and denote the monomial multipliers on b by \(u_{\alpha,j},v_{\alpha,j}\), one on either end of step j. The block factor is
+\[
+       C_\alpha=\prod_{j=1}^{q}(u_{\alpha,j} H_b v_{\alpha,j}).
+\]
+The order runs from the selected cut to the outer end in the written matrix product. On the other side use the adjoint expansion. All multipliers are contractions. Hölder with exponent h for each \(H_b\) gives
+\[
+        \|C_\alpha\|_2^2\le\operatorname{Tr}H_b^h .
+\]
+Use the product label law over the \(O(h d_b)\) incident half faces. Set \(Y_{i,\alpha}=P_i C_\alpha\) and define \(G_i,s_i,\tau\) by §§8.3 and 9.2. Now \(\tau\le\operatorname{Tr}H_b^h\). The output at the selected cut has degree \(O(t^2)\) on each edge because the final electric convolution already imposes the finite cutoff and only the adjacent magnetic half and its crossing multipliers follow it. All projections in the sum are therefore covered by the dimension cutoff of §9.2.
+
+For any fixed K choose J a power of two with
+\[
+                   \log J=2U_b+2(K+1)t+O(1).
+\]
+By (28), the same selection rule (22) yields
+\[
+  \left(\mathbb E_{\alpha,\beta}
+     \| C_\alpha^*(F_b-\Pi_b) C_\beta \|_2^2\right)^{1/2}
+                \le 2\tau/\sqrt J
+                \le e^{-Kt}\|H_b\|^h .                            \tag{29}
+\]
+Boundary dimensions cost \(\exp[O(d_b\log(2+t))]\) per selected label. This gives the local contribution to (27). Rounding an upper bound on \(\log J\) upward to an integer number of binary digits changes the fixed slack by at most a constant.
+
+### 11.3. Returning to the actual ring
+
+Put \(p=m/h\). For a nonempty marked set I in the expansion of \(F-\prod_b\Pi_b\), relax the boundary site projections of its marked blocks. To justify this over q steps, let \(\widehat T\) use only the remaining site projections and P be the product of all dropped ones. The gauge invariance of the **unexpanded** full magnetic factor gives
+\(T_*^q=P\widehat T^q=\widehat T^q P\).
+Hence in the sandwich the two copies of P can be moved to the outside and dropped for an upper norm bound. The unmarked \(\Pi_b\)'s were already omitted as in §8.4. Keep the marked \(\Pi_b\)'s inside \(F_b-\Pi_b\).
+
+After expanding the crossing faces, the factor on the remaining links on either side has \(2p\)-norm at most \(\|H_0\|_{hp}^{q}\) by Hölder. Here \(H_0\) is the remaining one-step operator with only the retained projections and its internal faces. For each marked block bound the p-norm by the Hilbert–Schmidt norm, since \(p\ge2\). Use (29) pointwise with inverse square roots of the label probabilities. The counting of §8.4 pays the same polynomial cost per half face, including at corners. Thus the norm of this term is at most
+\[
+      \exp\!\left[C h\log(2+t)\sum_{b\in I}d_b-Kt|I|\right]
+            \|H_0\|_{hp}^h \prod_{b\in I}\|H_b\|_{hp}^h .         \tag{30}
+\]
+The product of norms raised to p is an ordinary integral at length \(hp=m\), with just the described spatial deletions and boundary pins. Perform the comparison of §8.4 and §9.2. The p-th root costs another factor
+\(\exp[C h\log(2+t)\sum_{b\in I} d_b+C h V\eta]\)
+relative to \(\|T_*^h\|_p\). This explains why p itself need not be an integer. Since \(h V\eta=o(1)\), (25) and summation over marked sets give
+\[
+           \|L-T_*^h\|_p\le\epsilon\|T_*^h\|_p,\qquad
+                   \epsilon\le m^{-a-3}
+\]
+for K large enough. The construction is independent of p. Repeating the norm comparison at \(p'=j/h\) for even integers \(j\to\infty\) gives the same inequality at infinity.
+
+Telescope \(L^k-(T_*^h)^k\) between the two remaining powers in W. Use exponent p on the k factors and \(2m/r\) on the outer two when \(r>0\). Their reciprocal exponents sum to one. This yields
+\[
+ \|W-T_*^m\|_1\le [(1+\epsilon)^k-1]\operatorname{Tr}T_*^m .
+\]
+The identical telescope in operator norm has \(\|T_*\|^m\) on the right in place of the trace. This latter comparison matters even if the thermal count is large. Apply §9.1 to obtain (26) with the stated slack. The trace-norm comparison holds on the original space, and the sum of absolute sorted eigenvalue errors over sectors follows as in §6.
+
+### 11.4. Local computation
+
+For a prefix projection \(P_I\) the summed vector now has components \(C_\alpha^*P_I C_\beta\). Use the two direct trace formulas
+\[
+ \sum_{i\in I}s_i=\mathbb E_\alpha\operatorname{Tr}(C_\alpha^*P_I C_\alpha),\qquad
+ \left\langle\sum_{i\in I}G_i,\sum_{j\in J'}G_j\right\rangle
+  =\mathbb E_{\alpha,\beta}\operatorname{Tr}
+       (C_\beta^*P_I C_\alpha C_\alpha^*P_{J'} C_\beta).
+\]
+The local arithmetic of §9.4 still applies. The number of temporal layers is now \(O(h)\). Sweeping a spatial coordinate cuts \(O(hd_b)\) indices of polynomial dimension in t. Enumerating the boundary terms also takes at most \(\exp[O(h d_b\log(2+t))]\) choices. Both costs are \(e^{o(t)}\). The bit lengths are polynomial in the input length and t per contraction, since \(hv_b\) is polynomial in t. With \(J=e^{O(t)}\) the successive selections still cost polynomially in m.
+
+To represent the nonzero spectrum, let \(X_s=F^{1/2}T_*^s F^{1/2}\) on the selected product space. Write \(D_0=F^{1/2}T_*^{h/2}\) temporarily, so \(L=D_0^*D_0\). Cycling the end factors of W gives the nonzero eigenvalues of \(X_h^{k-1}X_{h+r}\), counting multiplicities. Indeed the middle product is \((D_0D_0^*)^{k-1}\) and \(D_0T_*^rD_0^*=X_{h+r}\). On the support of F a simultaneous similarity replaces \(X_s\) by \(FT_*^s\) restricted to that support. The two required elementary tensors have temporal depth less than \(2h\) and obey the same width estimate. This representation also proves (27). None of these constructions diagonalizes their global product.
+
+### 11.5. Two quantitative choices
+
+The inputs used separately below can be located at these pins. Both are ancestors of the present worktree.
+
+~~~sh
+N=docs/plans/yang-mills-mass-gap/notes
+git show f19b5105d:"$N"/YM-SEED71qvzxol-short-thermal-asymptotic.md | sed -n '1,32p'
+git show 35ddf9a72:"$N"/YM-SEED71qvzxoh-all-polynomial-widths.md | sed -n '1,36p;173,181p'
+~~~
+
+* **OL (2).** Fix rational \(0<\beta<1/26\), take even \(h\sim t^\beta\) and \(\ell=\lceil C t^{1/3}h\rceil\) for a fixed large integer C. Use any fixed OL exponent between \(\beta\) and \(1/26\). Then \(h\ell^2\log(2+t)=o(t)\) and \(z_b^{\rm per}(h)=(\pi^2/15+o(1))v_b/h^3\) uniformly. For any fixed \(\xi>0\) take \(U_b=u v_b/h^3\) with rational \(\pi^2/15<u<\pi^2/15+\xi/4\). Since \(\sum_b t\le V/(C^3 h^3)\), first fixing K and then choosing C large gives
+\[
+              \log\operatorname{rank} W
+                    \le (2\pi^2/15+\xi)V/h^3.                     \tag{31}
+\]
+The polynomial cost depends on \(\xi\). To get \(2\pi^2/15+o(1)\) by letting C grow would require revisiting that cost.
+* **OH, preliminary width .10.** Use only its bound (1) at the first width, as stated at the end of OH §5. Set \(h=2\lceil3\lfloor t^{1/10}\rfloor/4\rceil\) and \(\ell\asymp t^{1/3}h/(\log t)^{1/3}\). Then \(h\ell^2\log(2+t)=O(t^{29/30}(\log t)^{1/3})=o(t)\). The bound \(z_b^{\rm per}(h)\le C v_b\log(t)/h^3\) gives \(U_b=C't\) for a sufficiently large fixed integer \(C'\). This yields
+\[
+               \log\operatorname{rank} W
+                       \le C_a V\, \frac{\log t}{t^{3/10}} .       \tag{32}
+\]
+Only an asymptotic upper bound is claimed. One can use the binary length of \(\lceil t\rceil\) for the logarithm in the choice of spatial length. In both options the number of binary digits specifying J can be rounded up with fixed slack using rational constants. These choices need no computation of a block vacuum.
+
+The gain in (31) and (32) is that the logarithm of the product rank is \(o(V)\) with a **local spin-network construction**. Global spectral truncation bounds such as OH §6 have a different scope and can give smaller total ranks.
+
+**Resume here.** To pass the physical test using (26), it would suffice to bound \(\log(\operatorname{Tr}W/\|W\|)\) by \(\log(1.030)-m^{-a}\). The local rank estimates still permit an unbounded number of thermally significant excitations. They supply no such inequality.
