@@ -209,3 +209,107 @@ Finally each fixed representation list contributes a tensor product over sites o
 This proves the stated rank estimate.
 
 **Resume here.** Equation (9) exploits separation under rotations on the chords after fixing the tree. The tree dimensions and the local coupling multiplicities still carry the leading powers in the count of available basis vectors. A further reduction would have to address those variables or bound their contribution to the normalized thermal trace. The present estimate does not identify how many states remain thermally important.
+
+
+## 7. All chords with an exponential rather than a logarithmically growing cost per site
+
+A different construction gives the following stronger version. There is a spanning tree with \(k=2V+1\) complementary edges and a nonnegative multiplier F for which
+\[
+\begin{array}{rl}
+ \#\text{dimension lists on those k links}&\le e^{CV},\\
+ \#\text{dimension lists on all links}&\le e^{CV}t^{(V-1)/2},\\
+ \operatorname{rank}T_F&\le e^{CV}t^{2V}.
+\end{array}                                                       \tag{10}
+\]
+Moreover both errors in (1), the first as a fraction of \(\operatorname{Tr}T^m\), are bounded by \(e^{-aV}\) for any fixed \(a>0\) with C chosen accordingly. The selection in this section is by a finite probabilistic existence argument. The earlier proof used specific binary checks on smaller groups. The present proof uses no claim that the retained spin lists have small total multiplicity beyond (10).
+
+### 7.1. A scale for each nonwrapping chord
+
+Use the open spatial cube of side \(2m\) and enclose it in the corner of a dyadic cube of side less than \(4m\). Clip the nested dyadic boxes to the open cube, discarding empty children. Recursively join each parent's child trees with actual nearest-neighbor edges along a spanning tree of the child adjacency graph. This graph is connected because the clipped parent is a rectangular product and so are the subdivisions. Start with individual vertices and leave out all periodic wrapping edges. The final tree restricts to a connected tree on each of the clipped boxes.
+
+K now denotes the set of **all** edges outside this tree. For a nonwrapping chord e, let \(r_e\) be the dyadic side of the smallest box containing its endpoints. At most \(C V/r\) edges are assigned scale r, since such an edge crosses a child dividing plane inside a parent. There are \(O((m/r)^3)\) possible parents up to absolute constants, each with \(O(r^2)\) crossing edges. Hence
+\[
+                    \sum_{e\ {\rm nonwrap}}\log(2r_e)\le CV .
+\]
+There are \(O(m^2)\) wrapping edges, and we impose no rotational penalty on those.
+
+Take arbitrary real shifts on K. The tree gauge is common to x and its shifted array x'. For a chord at scale r the fundamental loop has length at most \(C r^3\) and fills by at most \(C r^6\) squares with repetitions in its box. To see this, sort its directed unit steps by coordinate, exchanging adjacent steps in different axes. At any exchange the fourth corner of the exchange square is still in the box. The relative order within each axis is fixed. The final single-axis closed runs cancel. The resulting product triangle bound applies separately to both configurations and is unaffected by parallel transports. In tree gauge the loop chord itself is the fundamental loop product or its inverse. Even charging every filling occurrence by the largest square chord in the box gives
+\[
+      \theta_e^2\le C r^{12}\sum_{f\ {\rm in\ box}}
+                                      [c_f(x)+c_f(x')].
+\]
+Here \(|\theta_e|\le\pi\) is the absolute rotation angle. There are at most \(C r^3\) edges per box. Multiplying by \(r^{-18}\), then summing the disjoint boxes at each scale and the convergent dyadic series \(\sum_r r^{-3}\), gives
+\[
+        \sum_{e\in K}\omega_e\theta_e^2\le
+              C\sum_f[c_f(x)+c_f(x')],\qquad
+        \omega_e=\begin{cases}r_e^{-18}&\text{nonwrap},\\
+                              0&\text{wrap}.\end{cases}           \tag{11}
+\]
+This bound charges the full action, avoiding any restriction on the transports used in the two fillings.
+
+### 7.2. A weighted version of the analytic estimate
+
+Let \(M_{1/2}\) be the magnetic multiplier with every spatial coupling halved. For real central angles \(\theta\) on K and zero angles elsewhere, take complex z on **all** links with \(|\operatorname{Re}z_e-\theta_e|\le t^{-1/2}\) and \(|\operatorname{Im}z_e|\le2t^{-1/2}\). There is a uniform estimate
+\[
+       M(x)|M(\exp(z h)x)|
+       \le M_{1/2}(x)M_{1/2}(\exp((\operatorname{Re}z)h)x)
+             \exp\left[CV-ct\sum_{e\in K}\omega_e\theta_e^2\right].
+                                                                    \tag{12}
+\]
+To justify the real perturbation, first use (11) at exactly \(\theta\), so no tree edge moves. A real perturbation of size \(1/\sqrt t\) per edge changes any plaquette chord by at most \(4/\sqrt t\). Thus the old sum of prices is bounded by twice the perturbed sum plus \(CV/t\) in unscaled units. Apply (11) to the half of the two magnetic weights left over after extracting \(M_{1/2}\). The imaginary parts cost \(CV\) as in §3.
+
+For integer \(p\ge6\) even, repeat the two-factor estimate for (4), using the comparison in PU (3) at half strength for all spatial faces. Its loss is at most \(2^{9V/2}\) after the p-th root, since \(J(t/2)/J(t)\le 2^{3/2}\) and the number of spatial faces per slice is \(3V\). The electric comparison in §3 for the imaginary shifts costs \(e^{CV}\). Use the same factorization with the real unitary outside the imaginary row. We get
+\[
+              \|A^* U_z A\|_p\le
+                   e^{CV-ct\sum\omega_e\theta_e^2}\|B\|_p .       \tag{13}
+\]
+Average axes and differentiate the product with one sine per edge on radius \(1/\sqrt t\) about \(\theta_e\) or \(\theta_e\pm i/\sqrt t\). On each circle \(\sqrt t|\sin z_e|\le C(1+\sqrt t|\theta_e|)\). Let
+\[
+         L_\theta=\prod_{e\in K}\cos(\theta_e N_e),\qquad
+         H_*=\prod_{e\ {\rm all}}\cosh(N_e/\sqrt t).
+\]
+Then for either \(H=I\) or \(H=H_*\),
+\[
+     \|A^* H L_\theta A\|_p
+            \le e^{CV}\|B\|_p
+                   \prod_{e\in K}
+                   (1+\sqrt t|\theta_e|)\,e^{-ct\omega_e\theta_e^2}.
+                                                                    \tag{14}
+\]
+Here the product includes both factors for each e. For \(H_*\), average over the two imaginary centers independently at every edge, using the identity for the half-sum of the two complex cosines. To justify the unbounded multipliers, first use the finite-component identities of §3. In the full sandwich their analytic series converge locally absolutely in trace norm. In fact the argument of §5 applies at any fixed positive imaginary radius on a fixed finite lattice, giving \(\sum_n e^{s\sum n_e}\|P_n A\|_2^2<\infty\) for every fixed \(s>0\), where \(P_n\) is the projection to a dimension list. The constant for this finiteness claim may depend on the lattice and s. Thus the real cosine sandwich continues to the stated complex centers. All uniform constants in (14) come from (12)–(13) and Cauchy's formula.
+
+### 7.3. Summing the frequencies and choosing the subspace
+
+Take q a prime comparable to \(\sqrt t\), using [Bertrand's postulate](https://mathworld.wolfram.com/BertrandsPostulate.html). For \(u\in\mathbb F_q^k\) again use the central representatives of \(2\pi u_e/q\) and write \(b(u)\) for the product on the right in (14) without \(e^{CV}\|B\|_p\). Then
+\[
+                             \sum_u b(u)\le e^{C'V}.              \tag{15}
+\]
+For each nonwrapping edge the one-coordinate sum is bounded by
+\[
+          C\sum_{j\ge0}(1+j)\exp(-c j^2/r_e^{18})
+                         \le C' r_e^{18},
+\]
+by comparison with a Gaussian integral. The logarithms sum to \(O(V)\) by §7.1. Each wrapping edge contributes at most \(Ct\), so all wrapping terms cost \(O(m^2\log t)=O(V)\) in the logarithm.
+
+For any fixed \(b_0>0\), choose \(r=\lceil C_{b_0} V/\log q\rceil\) independent uniform linear tests over \(\mathbb F_q\). A nonzero frequency belongs to their common kernel \(\mathcal R\) with probability \(q^{-r}\). Choosing the constant large enough ensures that for some such kernel,
+\[
+              e^{CV}\sum_{0\ne u\in\mathcal R}b(u)
+                       \le e^{-(b_0+2)V}.                         \tag{16}
+\]
+Indeed the expected left side is at most \(e^{(C+C')V}q^{-r}\), which can be made smaller than half the right side. The constant C is that of (14). This single comparison works for all the powers p and both choices of H. The annihilator size is at most \(q^r\le e^{C_{b_0}' V}\). Take \(F_0\) from (6) with this K and \(\mathcal R\). For \(H=I\) we have the estimate (7) with error \(e^{-(b_0+2)V}\). For \(H=H_*\) the zero term is bounded by \(e^{CV}\|B\|_p\), and all others together cost at most \(e^{-(b_0+2)V}\|B\|_p\). In particular
+\[
+                         \|A^* H_* F_0 A\|_p\le 2e^{CV}\|B\|_p.   \tag{17}
+\]
+
+### 7.4. Cutting down the lists and comparing
+
+On \(\sum_e n_e>C_* V\sqrt t\) we have \(H_*\ge2^{-3V}e^{C_*V}\). Both \(F_0\) and \(H_*\) are nonnegative in the same spin decomposition. Set \(F=F_0\,1_{\{\sum_e n_e\le C_*V\sqrt t\}}\). Positive operator ordering and min–max applied to (17) give
+\[
+                 \|A^*(F_0-F)A\|_p
+                        \le 2^{3V+1}e^{(C-C_*)V}\|B\|_p .
+\]
+Thus (9) holds with error \(e^{-b_0 V}\) for sufficiently large fixed \(C_*\). Section 6 gives both errors in (1) at most \(e^{-aV}\) by taking \(b_0>a+1\). This uses \(\log m=o(V)\), and the constants in (10) can depend on a.
+
+The number of retained residues on K is at most \(2^k q^r\le e^{CV}\). The sum of the nonnegative quotient integers is \(O(V\sqrt t/q)=O(V)\), giving at most \(e^{CV}\) lists on K. The \(V-1\) tree links have sum \(O(V\sqrt t)\) and give at most \(e^{CV}t^{(V-1)/2}\) further choices. The invariant-tensor bound in §6 now gives \(e^{CV}t^{3V/2}\). This proves (10).
+
+**Resume here.** The same finite transfer is used at every step, with no known bound below the desired threshold on its normalized excitation count. The remaining large factors in this representation come from the tree dimensions and the invariant tensors, as well as the exponential constant in the chord list count. Even a further reduction of rank would require a separate bound on the low eigenvalues relative to the top.
