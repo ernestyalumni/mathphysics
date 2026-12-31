@@ -538,3 +538,121 @@ On the range of \(Q(I)\) all longitudinal signs in I agree, because each interna
 For the last step separate \(l=1\), retain a summable geometric factor for the rest, then use \(l\log t+t/l\ge2\sqrt{t\log t}\) with changed constants. This proves (25).
 
 **Resume here.** The optimal scale of a one-column test is an estimate on the information in that record. The parity across the whole plane is the unknown quantity in the charged sector. Its prediction from a long enough record is accurate even if the sector has substantial weight. The distinct question is the probability that this prediction is negative. The total excited weight also includes the invariant sector.
+
+
+## 13. What a reference system learns from measuring all the signs
+
+Assume (21). Use \(\mathcal C\) and h from §11. Write \(P_x\) for the projection onto the electric sign array \(x\in\mathcal C\), \(P_h\) for the projection onto its global sector and \(N_h=|\mathcal C|/8\). The following trace-norm estimate includes the eigenvalues below any fixed visibility cutoff,
+\[
+    \boxed{\displaystyle
+       \sum_{x\in\mathcal C}
+        \left\|\sqrt\rho\left(P_x-\frac{P_{h(x)}}{N_h}\right)
+                              \sqrt\rho\right\|_1\le e^{-ct}.}      \tag{28}
+\]
+In the canonical purification these are the differences of the unnormalized reference states, up to transposition. Thus an observer with the whole reference can be given the exact global bits and then a uniformly sampled electric cycle with those bits, at this aggregate error. The observer can choose a different reference measurement at every reported x.
+
+Indeed insert \(Z_A\) at both of the opposite cuts of the ring. The first cut and second cut are each fixed by the time reflection exchanging the halves. The two prism lists in §11 are disjoint for \(m\ge6\). Their losses multiply. After deletion the two kernels in the Cauchy estimate are now \(K(x,y)\) and \(K(Z_A x,Z_A y)\). Hence by the same proof
+\[
+     \|\rho^{1/4}Z_A\rho^{1/4}\|_2^2
+       =\operatorname{Tr}(\sqrt\rho Z_A\sqrt\rho Z_A)
+        \le\exp[-(38t/17-C\log(2+t))|dA|].
+\]
+Summing over gradient classes with \(dA\ne0\) gives \(e^{-ct}\) by §11.2. The Hilbert-space Parseval identity for
+\(D_x=\rho^{1/4}(P_x-P_{h(x)}/N_h)\rho^{1/4}\)
+reads
+\[
+       |\mathcal C|\sum_x\|D_x\|_2^2
+           =\sum_{[A]:dA\ne0}\|\rho^{1/4}Z_A\rho^{1/4}\|_2^2 .
+\]
+Use \(\|\rho^{1/4}D_x\rho^{1/4}\|_1\le\|D_x\|_2\) and then scalar Cauchy, changing c. This proves (28). The same Fourier bound gives, for every \(|f|\le1\), with \(\bar f\) its average on each uniform fiber,
+\[
+        \|\rho^{1/4}(f(X)-\bar f(h(X)))\rho^{1/4}\|_2\le e^{-ct}
+\]
+by Cauchy on the Fourier coefficients. This holds simultaneously for the entire electric sign algebra. It excludes no multiplicity inside a fiber.
+
+## 14. A smaller transfer for the actual thermal count
+
+This application keeps the *unconditional* spectrum. It uses only the magnetic part of the shift estimate at one time step and works even without (21). The remaining number of bits is small relative to the transverse area for \(\limsup(\log m)/t<4\).
+
+Work on the physical space. Set \(V=(2m)^3\), \(d=\dim\mathcal C=2V+1\) by the edge count and connectedness. Let \(\mathcal A\) be the vector space of shifts modulo gradients, dual to \(\mathcal C\). Let \(H=\ker(d:\mathcal A\to\text{face sets})\) be the three-dimensional plane subgroup from §11.2. The letter d in \(dA\) denotes the coboundary. For any \(0<\epsilon<1/2\) and all sufficiently large t, one can choose a linear subspace \(\mathcal R\subset\mathcal A\), of codimension
+\[
+      \boxed{\displaystyle
+          r\le C\big(1+\log(1/\epsilon)+V(1+t)^6e^{-4t}\big),
+            \qquad \mathcal R\cap H=0 .}                         \tag{29}
+\]
+For **every** character y of \(\mathcal R\), set
+\[
+     P_y=\frac1{|\mathcal R|}\sum_{A\in\mathcal R} y(A)Z_A,
+          \qquad T_y=|\mathcal R|P_y T P_y .
+\]
+This is a compression at every time step. It retains \(2^r\) possible cycle labels in place of \(2^{2V+1}\). Each of the eight global sectors retains \(2^{r-3}\) possible labels. For the trivial character, \(P_y\) is averaging over link sign translations with nonnegative coefficients. All the choices satisfy the same spectral bounds below.
+
+Let \(\lambda_i,\lambda_{i,y}\) be the decreasing positive eigenvalue lists, including multiplicities and padded by zeros if needed. Write \(Z_m=\sum_i\lambda_i^m\) and \(Z_{m,y}=\sum_i\lambda_{i,y}^m\). Then
+\[
+ \begin{split}
+        |\lambda_{1,y}/\lambda_1-1|&\le\epsilon,\\
+        \sum_i|\lambda_{i,y}^m-\lambda_i^m|
+                     &\le [(1+\epsilon)^m-1] Z_m,\\
+ \frac{1-\delta}{(1+\epsilon)^m}
+        \le\frac{1+S_{m,y}}{1+S_m}
+                     &\le\frac{1+\delta}{(1-\epsilon)^m},
+                   \qquad \delta=(1+\epsilon)^m-1 .              \tag{30}
+ \end{split}
+\]
+In the middle inequality one can also sort separately within each of the eight sectors and sum the eight errors with the same right hand side. Here \(1+S_{m,y}=Z_{m,y}/\lambda_{1,y}^m\). Thus at \(m\epsilon=o(1)\) the log of the count including the leading eigenvalue changes by \(O(m\epsilon)\). For example, for any fixed \(a>0\), taking \(\epsilon=m^{-a-1}\) at the leading scale \(\log m/t\to3\pi^2/11\) costs
+\[
+              r\le m^{\,3-44/(3\pi^2)+o(1)}=o(m^2)
+\]
+and gives \(O(m^{-a})\) error in that logarithm. This statement is conditional only on the specified scaling of the two numbers. It makes no assumption that the original \(S_m\) is bounded.
+
+### 14.1. A character subspace with a small sum
+
+Put \(u=e^{-t}/J(t)\le C(1+t)^{3/2}e^{-t}\), and use the weight \(u^{|dA|}\). The dual graph count in §11.2 gives
+\[
+       \sum_{[A]\in\mathcal A} u^{|dA|}
+                         \le 8\exp(C V u^4).
+\]
+Choose r independent uniform binary linear tests on \(\mathcal A\) and let \(\mathcal R\) be their common kernel. Each nonzero A enters with probability \(2^{-r}\). Thus one can choose the kernel with
+\[
+             \sum_{0\ne A\in\mathcal R}u^{|dA|}\le\epsilon.        \tag{31}
+\]
+Indeed round r up so that the expected sum is at most \(\epsilon/2\). This gives probability at least \(1/2\) of success, with failure probability at most \(2^{-b-1}\) if b extra tests are used. If the requested number reaches d, one may simply take the zero subspace. The actual codimension is at most the number of tests, and in (29)–(30) r denotes the actual codimension. Every nonzero member of H would contribute one, so (31) excludes it. The dimension assertions about labels follow by duality, since the characters of the direct sum \(\mathcal R\oplus H\) extend to \(\mathcal A\). All cycles occur in raw physical space, for example by decomposing them into edge-disjoint circuits and taking the product of their fundamental characters. The argument is an existence result with a randomized choice. No efficient procedure for verifying (31) at a given large size is used.
+
+### 14.2. Schatten estimate at a single step
+
+Write \(T=M D M\), where M multiplies by the magnetic half weight and D is the positive electric convolution on the gauge-invariant space, with any fixed common normalization. Set
+\[
+       T_0=D^{1/2}M^2D^{1/2},\qquad
+       B_y=D^{1/2}M\,|\mathcal R|P_y\,M D^{1/2}.
+\]
+These have the same nonzero spectra as T and \(T_y\), respectively, by reversing a product with its adjoint. These identifications preserve the global sectors since all factors commute with the full plane flips.
+
+For A let \(M_A\) omit just the magnetic faces in \(dA\). Then
+\[
+                M Z_A M=e^{-t|dA|} M_A Z_A M_A .
+\]
+This follows from the two opposite half prices as in §11.1. For any even integer \(p\ge6\), apply Schatten Hölder with factors \(D^{1/2}M_A\), \(Z_A\) and \(M_A D^{1/2}\) at indices \(2p,\infty,2p\). This gives
+\[
+ \begin{split}
+       \|D^{1/2}M Z_A M D^{1/2}\|_p
+        &\le e^{-t|dA|}\{\operatorname{Tr}(M_A D M_A)^p\}^{1/p}\\
+        &\le u^{|dA|}\|T_0\|_p .                                 \tag{32}
+ \end{split}
+\]
+The second inequality uses PU (3) on the ordinary p-ring with \(|dA|\) deleted spatial faces at each slice. No twisted comparison is assumed. The same u works for arbitrarily large p on this fixed spatial box. By the triangle inequality and (31)
+\[
+                 \|B_y-T_0\|_p\le\epsilon\|T_0\|_p .
+\]
+Taking \(p\to\infty\) proves the first line of (30). For \(p=m\), telescope the m-th powers and apply Schatten Hölder to each product of m factors. One obtains
+\[
+            \|B_y^m-T_0^m\|_1
+               \le \epsilon\sum_{j=0}^{m-1}(1+\epsilon)^j Z_m
+               =\delta Z_m .                                     \tag{33}
+\]
+The sum of absolute differences of the sorted eigenvalues of two positive trace-class operators is at most the trace norm of their difference. For a short proof in finite dimension, add the positive part of their difference to the second operator. This upper operator dominates both. Compare the two lists to its list by min–max and sum the two trace increases. Their sum is exactly the trace norm. The same proof works for positive trace-class operators by compact min–max and the trace formula. Applying it on each global sector and adding proves the middle line of (30), since (33) is block diagonal. The last line follows by dividing the trace bounds by the appropriate top powers.
+
+### 14.3. Scope
+
+The \(T_y\) with trivial character is a positive integral transfer with an additional sign average at each step. The retained labels describe only the signs. Integer and half-integer representation sizes consistent with those signs, their multiplicities, and the continuous link integrations remain. A count of \(2^r\) sign labels is not a bound on operator rank. The ratio in (30) gives room to transfer a strict physical threshold proved for \(T_y\). Nothing in (29)–(33) establishes such a threshold.
+
+**Resume here.** Determine whether the repeated compression of §14 can be combined with a bound on the remaining representation sizes or a sector comparison. It would suffice for the count target to give, for some choice satisfying (31), an upper bound for \(\log(1+S_{m,y})\) strictly below \(\log(1.030)\) by more than the explicit loss in (30).
