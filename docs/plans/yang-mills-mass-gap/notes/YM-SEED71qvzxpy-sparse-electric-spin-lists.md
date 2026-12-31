@@ -777,3 +777,95 @@ Finally in the OL choice of §11.5, first fix n and the rational u so that
 Choose the side multiplier C large enough to absorb the remaining multiple of t per block. This proves (33). The number of global states allowed by (33) is still exponentially large in \(V/h^3\).
 
 **Resume here.** The estimate (36) uses the ordinary short-cylinder trace and controls the sign and neutral subspaces together. A next question is whether the contraction of the selected labels over long time can be bounded relative to its leading eigenvalue with an error independent of volume. Equation (26) specifies the accuracy needed at the physical time.
+
+## 13. The cost of a plain spin cutoff and a map back to physical states
+
+For context, [Mihajlovic, §41](https://arxiv.org/html/2611.11534v1) discusses fidelity under a hard electric cutoff for a Hamiltonian with a vacuum plaquette estimate. Here we work directly with the isotropic Wilson **transfer**. We allow arbitrary sparse lists with no upper bound on the dimensions. The following proof uses (14), independently of that Hamiltonian argument, OL and OH.
+
+### 13.1. The number of typical dimension lists
+
+Measure the dimensions X on the nonwrapping chords of §7.1. Their number of coordinates is \(k'=2V+1-O(m^2)\). For a prescribed list x write \(P_x\) for its projection with every other label unrestricted. For all p in (14) and at infinity,
+\[
+    \|A^*P_x A\|_p\le \Theta\|B\|_p,\qquad
+             \Theta=\exp(CV)t^{-V}.                               \tag{37}
+\]
+Here A and B are the factors of §1. Indeed at each measured edge use the cosine orthogonality formula
+\[
+        1_{\{N_e=x_e\}}=\frac{2}{\pi}
+           \int_0^\pi \cos(x_e\theta)\cos(N_e\theta)\,d\theta .
+\]
+Dimensions are positive integers. For all other angles set \(\theta=0\). By (14) the one-coordinate factor after integration is at most
+\[
+      C\int_0^\pi(1+\sqrt t\,\theta)
+             e^{-ct r_e^{-18}\theta^2}\,d\theta
+                         \le C r_e^{18}/\sqrt t.
+\]
+The product costs at most \(\Theta\) by the summable logarithms in §7.1 and \(m^2\log t=O(V)\). Pass to infinity by the Schatten limits. In particular \(\|P_x T P_x\|\le\Theta\|T\|\).
+
+Write \(\lambda=\|T\|\), \(U=T/\lambda\), \(M_j=\operatorname{Tr}U^j\) and \(\rho=U^m/M_m\). Hölder on the cyclic product in the auxiliary space gives
+\[
+        \Pr_\rho(X=x)\le\Theta,\qquad
+        \mathbb E_\rho\exp\!\left[\sum_e N_e/\sqrt t\right]
+                                                        \le e^{CV}. \tag{38}
+\]
+For the second bound use (14) at zero with \(H_*\), and \(e^v\le2\cosh v\) on each edge. Both conclusions hold for the vacuum by taking arbitrarily large even time on the same spatial lattice. Equivalently for a unit top vector use \(AA^*\psi=\lambda\psi\) and the corresponding operator norms. The moment implies that except on a set of probability at most \(e^{-V}\), one of at most \(e^{CV} t^V\) lists suffices. Indeed sum the positive dimensions up to \(C'V\sqrt t\) and bound the number of lists by \(\binom{\lfloor C'V\sqrt t\rfloor}{k'}\). Thus the logarithm of the least number carrying half the probability is \(V\log t+O(V)\). The Shannon entropy has the same estimate. For its upper bound compare to the product over the measured edges of the distributions proportional to \(e^{-n/\sqrt t}\) on the positive integers and use Jensen in (38).
+
+### 13.2. An observer with the entire purifying system
+
+The probability of guessing X from a purification of the thermal state is at most \(\exp(C' V)t^{-V}\), even with an arbitrary quantum measurement. In the canonical purification, the reference state for outcome x including its probability is the transpose of \(\sqrt{\rho}P_x\sqrt{\rho}\). By (37), \(\|U^{1/2}P_x U^{1/2}\|\le\Theta\), so
+\[
+            \sqrt{\rho}P_x\sqrt{\rho}
+                     \le \frac{\Theta}{M_m}U^{m-1}.
+\]
+Sum its pairing with the transposed effects of any guessing measurement. Since the effects sum to the identity, success is at most \(\Theta M_{m-1}/M_m\). Every other purification gives the same bound by isometry on the reference. Log convexity of power sums and \(M_m\ge1\) give
+\[
+            M_{m-1}/M_m\le M_1^{1/(m-1)}\le e^{CtV/(m-1)} .
+\]
+For the last step \(\operatorname{Tr}T\le1\) by the diagonal kernel and \(\lambda\ge e^{-CtV}\) by the constant trial function. The typical list bound shows that even a guess independent of the reference achieves at least \(e^{-C V} t^{-V}\). These are estimates of the leading logarithm.
+
+### 13.3. Failure of the unweighted projection
+
+For any orthogonal projection P supported on D such lists, (37) implies
+\[
+       \|P T P\|\le D\Theta\lambda,\qquad
+       \operatorname{Tr}(\rho P)\le D\Theta,\qquad
+       \|P\,1_{\{U\ge u\}}\|^2\le D\Theta/u\quad (u>0).            \tag{39}
+\]
+Use the positive ordering by the sum of the list projections, then \(U\ge u\,1_{\{U\ge u\}}\) for the final inequality. Thus a plain projection retaining the labels of §7 or §§8–12 has exponentially small squared overlap with the vacuum and every unit superposition in a fixed upper band. In §§8–12 each selected index specifies the link dimensions and the number of possible tuples of indices is at most \(e^{CV}\). This statement concerns the selected product space prior to applying any outer factors.
+
+There is also a price for the weights. If a nonnegative bounded multiplier F supported on those D lists satisfies
+\(\|F^{1/2} T^h F^{1/2}\|\ge\lambda^h/2\)
+for any integer \(h\ge1\), then
+\[
+                     \|F\|\ge(2D\Theta)^{-1}.
+\]
+Indeed \(U^h\le U\) and (39) applies to the support. For §7 this matches the leading term \(V\log t\) in the log upper bound from \(q^{2V+1}\) in (6). The lower bound is for a multiplier compared directly to the true T. The finite construction uses \(T_*\) inside its large weights.
+
+The same lower bound applies to the actual finite weights of §11 with \(T_*\) and \(\lambda_*=\|T_*\|\). It is useful to check this directly, since an additive approximation error can be much larger than \(\Theta\). Repeat (12)–(14) for \(H=I\). The polynomial electric kernel \(p_t(x\cdot y)\) has a finite feature row by using the tensor powers of \((1,x)\) of degrees 0 through the Taylor cutoff with the positive coefficients split into square roots. Average the row over site rotations as in §1. For each of the complex arguments u in this proof, \(|u|\le C\) and \(\operatorname{Re}u\ge-1-C/t\) by bounded incidence and the imaginary radius \(O(t^{-1/2})\). The exponential of \(c(1+u)\) has modulus bounded below by a positive constant for \(c=t,t/2\). The absolute Taylor tail at degree \(\lceil t^2\rceil\) is at most \(e^{-c' t^2\log t}\), by the factorial bound. The relative comparison therefore holds before the gauge averages, even for the row kernel at two complex endpoints with conjugate shifts. In the upper estimates of §7.2 one can bound the absolute values by the real Wilson comparisons there with an extra factor \(e^{CV\eta'}\), \(\eta'=e^{-c't^2\log t}\), absorbed by adjusting C. The real norm and trace denominators compare by §9.1. This proves (37) and (39) on replacing T by \(T_*\). Now \(\|L\|\ge(1-\epsilon)\lambda_*^h\) by §11.3, and L and the weighted sandwich have the same norm. In particular the finite local construction requires \(\log\|F\|\ge V\log t-O(V)\) in aggregate. Large norms can be represented with finite bit lengths. This lower bound alone says nothing about the cost of a different algorithm.
+
+### 13.4. Recovering states by the two half cylinders
+
+Use §11 with a increased to leave slack. Define
+\[
+             R=F^{1/2}(T_*/\lambda_*)^{h/2},\qquad C=RR^* .
+\]
+The operator R takes values in the selected product space. For any prescribed fixed \(A_0>0\) the accuracy can be chosen to give
+\[
+                 \|R^*R-U^h\|\le m^{-A_0}=\delta .                \tag{40}
+\]
+Indeed §11.3 compares \(R^*R\) to \((T_*/\lambda_*)^h\) directly. The pointwise kernel comparison and positivity give \(\|T_*-T\|\le(e^{CV\eta}-1)\lambda\) by pairing against absolute values of the test vectors. Telescope the two normalized h-th powers, both contractions. This use of the true transfer comparison occurs outside the weights.
+
+Let \(P_E=1_{\{U\ge e^{-E/m}\}}\) for fixed \(E>0\). Then
+\[
+      \|(R^*R-I)P_E\|\le \delta+1-e^{-Eh/m}.
+\]
+Hence R preserves inner products on this entire energy interval to that accuracy and its adjoint recovers the vectors there to the same norm error. If an exact isometry on this subspace is desired, use the polar factor of \(RP_E\) restricted to its initial space. Its difference from \(RP_E\) on that space is bounded by the displayed right side for large m, by taking square roots of the compressed positive operator. This assertion does not require a spectral separation inside the interval.
+
+The elementary transfer also obeys for \(j\ge1\)
+\[
+         \|C^jR-R U^{hj}\|
+               \le \sqrt{1+\delta}\,[(1+\delta)^j-1].
+\]
+Use \(C^jR=R(R^*R)^j\) and telescope. In particular at \(j\le m/h\) this is small for \(A_0>1\). These estimates distinguish the recovery using R and its adjoint from direct projection, whose limitation is (39). The normalization by \(\lambda_*\) in this interpretation is analytical. It is unnecessary for constructing the local tensors. Neither the vacuum nor the number of low-energy labels is supplied as input to the selection.
+
+**Resume here.** On the physical energy interval, (40) gives the action of the compressed transfer on the encoded subspace. This does not determine its dimension or the total thermal weight above that interval. In particular the spin-list uncertainty of §13.1 is a property of the measurement in an individual state as well as in the thermal mixture. It cannot be counted as thermal entropy.
