@@ -203,3 +203,88 @@ Thus for the classical conditional test one may take \(w\le t^{1/7-\epsilon}\) a
 The charge of a state is not a lower bound on the overlap with charged operators in a prescribed subalgebra. For example, a state can have a very small matrix element with every charge-creating operator that passes through a thin segment. The estimate on these elements leaves open the possibility that charge is encoded across a large transverse area. The same argument does not act on even operators by a minus sign. Even exclusion of every charged excitation would leave an excited count in the invariant sector.
 
 **Resume here.** The sign test proves (1) by constructing an observable with a positive spectral sign on most of the thermal state. Its sign anticommutes with the designated operators. Investigate whether products with spatially translated tests can control a full plane twist, retaining the cost of the exterior frames shared by neighbors. A lower bound on the actual thermal expectation of a complete twist would have a direct sector interpretation.
+
+
+## 8. A measurement of the entire center charge on a sparse set of links
+
+There is a direct way to remove the narrow-passage restriction in exchange for omitting a grid of transverse links. The proof constructs a single charge estimate in the original thermal state. It includes all eigenvalues with their full multiplicities.
+
+Let \(\mathcal Z\) flip the entire longitudinal plane from layer \(-1\) to 0. Choose the n layers starting at 0, \(n\le 2m-2\), and partition the transverse plane into disjoint rectangular tiles D with both side lengths in \([w,2w]\). Such a partition follows by splitting each axis into intervals of length w and adding a remainder to one interval. Use §2 for each tile with the same L and block positions. In (4) the constants change by numerical factors only. In the path rules replace the right and top limits by their respective side lengths. All that enters the counts is the upper length \(2w\).
+
+Retain the following set E of links.
+
+* In every layer of the segment retain the bonds from each tile to its exterior. Call them connectors. Also retain the four outer sides used for the boundary paths in each block.
+* Retain one longitudinal root line per tile within each block, as in §1.
+
+This uses \(O(nm^2/w)\) transverse and \(O(nm^2/w^2)\) longitudinal links. No link of the plane being flipped is needed. Different tiles may use each other's links in their frames. We construct a self-adjoint contraction D on E satisfying
+\[
+ \boxed{\displaystyle
+    \|(D-\mathcal Z)\sqrt\rho\|_2
+      \le C (m/w)^2\exp[-cN\exp(-C\sqrt t\,w^{13/2})]=:\Delta .}   \tag{11}
+\]
+In this display and below D as an operator is distinguished from the tile D by context. The norm is Hilbert–Schmidt. The only links whose values the constituent transformations change are connectors. All longitudinal data used as controls enter through conjugation and hence only through their images in \({\rm SO}(3)\). D commutes with every individual link center translation. In particular
+\[
+ \left|\operatorname{Tr}\rho D-\operatorname{Tr}\rho\mathcal Z\right|
+                   \le\Delta.
+\]
+For \(w\le t^{1/13-\epsilon}\) and \(n\ge m^\eta\) the prefactor in (11) is absorbed with room to spare. One may even take \(n=\lceil\exp(t^\alpha)\rceil\) when \(w=O(t^\kappa)\) and \((1+13\kappa)/2<\alpha<1\).
+
+### 8.1. Moving a block rotation to the connectors
+
+Fix one tile. Write Z for its partial flip on the baseline plane and \(Z_j\) for its flip at the j-th cut. Use the first, exterior-controlled \(W_j\) in §2. In evaluating a physical function at the transformed configuration, undo the gauge rotations by a full site gauge transformation. On the tube this leaves \(Z_j\). The other changed links are exactly the connectors at the rotated boundary sites. Orient such a connector y inward, taking its inverse if necessary. The residual action on it is
+\[
+                     y\longmapsto y g_v .
+\]
+Here v denotes its endpoint in the tile, including the layer. For the chosen last edge of the path to v we have
+\(g_v=y^{-1}a'_v y\), where \(a'_v\) only uses the root line, exterior sides and prescribed rotation. This connector thus transforms to \(a'_v y\), leaving \(g_v\) unchanged. The other connectors to v are right translated by the same \(g_v\). This triangular map preserves Haar. Call its pullback \(V_j\). Its powers use the corresponding powers of \(g_v\). Inversion of a single link sign leaves every \(g_v\) unchanged, so \(V_j\) commutes with all individual center flips.
+
+Let \(J_j\) flip the connectors of this tile throughout the layers from 0 through the lower layer of the j-th cut, inclusive. Multiplying all tile sites in those layers by \(-1\) shows that \(Z_j\) is equivalent to \(ZJ_j\) on gauge-invariant functions. More precisely, for every physical function f and arbitrary integers \(q_j\),
+\[
+                  \prod_j W_j^{q_j} f
+                       =\prod_j (ZJ_jV_j)^{q_j} f.                \tag{12}
+\]
+Indeed carry out all block rotations first, then undo them all by full site transformations, then apply the required center site transformations. Each rotation on the left uses unchanged frame links, since the blocks for this tile are disjoint. On the right the \(V_j\)'s act in disjoint blocks, the center translations commute with them, and the power description just proved applies. The identity can first be read for continuous invariant functions and then by density. A separate equality for each j on physical functions alone would not suffice for (12).
+
+### 8.2. A sign for one tile
+
+Set
+\[
+       S_D=\sum_j \operatorname{Re}(J_jV_j),\qquad
+       R_D=\operatorname{sgn}_+(S_D),
+       \qquad \operatorname{sgn}_+(x)=
+          \begin{cases}1&x\ge0,\\-1&x<0.\end{cases}
+\]
+Here \(\operatorname{Re}U=(U+U^*)/2\). These operators act only on E. Identity (12) implies that H of §1 and \(Z S_D\) have the same spectral law under \(\rho\). First take moments, then use uniqueness of a probability measure on the bounded interval \([-N,N]\) from its moments. Since Z commutes with \(S_D\), disagreement of Z and \(R_D\) implies \(Z S_D\le0\) in their joint spectral resolution. By (2)
+\[
+             \|(R_D-Z)\sqrt\rho\|_2^2
+                     \le 4\operatorname{Tr}\rho\,1_{\{H\le0\}}
+                     \le C\exp[-cN\exp(-C\sqrt t\,w^{13/2})].
+\]
+The proof of (2) used no input operator B.
+
+### 8.3. All tiles
+
+Order the tiles arbitrarily. Form \(R=\prod_D R_D\) in that order, and use \(D=\operatorname{Re}R\) in (11). The baseline partial flips \(Z_D\) multiply to \(\mathcal Z\) and commute with every \(R_{D'}\). In the telescoping identity for \(R-\prod_D Z_D\), each difference has earlier R factors on its left and later Z factors on its right. Commute just the later Z factors to the left. The factors on the left are unitary, so the sum of the preceding Hilbert–Schmidt bounds applies. Reverse the order for \(R^*\). This proves (11) without requiring any commutation between different tiles' measurements.
+
+The conclusion is also an exclusion test on operators. If a contraction B commutes with the estimate D and \(\mathcal Z B\mathcal Z=-B\), then
+\[
+                  \|\sqrt\rho B\sqrt\rho\|_1\le\Delta .             \tag{13}
+\]
+In fact the commutator with \(\mathcal Z\) equals \(2\mathcal Z B\), while the sandwich of the commutator with \(\mathcal Z-D\) has trace norm at most \(2\Delta\). We used that \(\mathcal Z\) commutes with the homogeneous transfer, by invariance of spatial faces and simultaneous center translations of both ends of a crossing. This covers arbitrary quantum operators on the complement of E. It also covers arbitrary multipliers on all longitudinal links and all transverse links other than connectors, when odd. The controls are diagonal in these links. The same commutator argument holds with an auxiliary system, replacing D by its tensor product with identity and using any purification of the thermal state for the Hilbert–Schmidt estimate.
+
+## 9. A remaining question on the whole sector, including invisible weights
+
+Write \(P_\pm=(I\pm\mathcal Z)/2\), \(w_\pm=\operatorname{Tr}\rho P_\pm\), and let \(\sigma_\pm\) be the reductions to E of the normalized \(P_\pm\rho\) when both probabilities are nonzero. The twisted trace \(\operatorname{Tr}\rho\mathcal Z\) is nonnegative by the positive spatial kernel at the flipped endpoint, so \(w_+\ge1/2\). For root fidelity \(F=\|\sqrt{\sigma_+}\sqrt{\sigma_-}\|_1\) one has
+\[
+                       w_+ w_- F^2\le \Delta^2 .                 \tag{14}
+\]
+To see this, measure the sign of D. For each sector let \(e_\pm\) be its probability of the wrong sign. Equation (11) gives \(w_+e_++w_-e_-\le\Delta^2\) since the squared distance to the desired value is at least one on a wrong sign. Splitting the product in F with the two measurement projections and applying Hilbert–Schmidt Cauchy gives
+\[
+ F\le\sqrt{(1-e_+)e_-}+\sqrt{e_+(1-e_-)}
+    \le\sqrt{e_+}+\sqrt{e_-}.
+\]
+After multiplication by \(\sqrt{w_+w_-}\) use Cauchy again. This proves (14). Even the classical outcome fidelity of this binary measurement obeys the bound. The PI also suggested comparing purifications across a removed set using the projection of §1 with an arbitrary reference.
+
+There is a concrete sufficient follow-up at fixed power separation. If, for some E as above with \(n\ge m^\eta\), its sector fidelity is at least \(\exp(-m^{\eta-\delta})\) for fixed \(0<\delta<\eta\), then \(w_-\) tends to zero faster than every inverse power. No per-state visibility cutoff occurs. Repeating in three axes would bound the entire probability outside the center-invariant sector by the union bound for commuting flips.
+
+**Resume here.** The error in (11) is absolute. These arguments give neither a lower bound on the fidelity in (14) nor a lower bound near one for \(\operatorname{Tr}\rho D\). Resolve one of those comparisons on the transverse grid. The invariant sector will still require a separate estimate.
