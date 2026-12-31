@@ -1,5 +1,7 @@
 # YM-SEED71qvzxpx. A bound on quantum operators carrying center charge through a narrow passage
 
+**Reading guide.** Sections 1–7 treat charged operators in a narrow passage. Section 10 reconstructs the entering signs from transverse singlet and sign measurements, and §12 bounds the length of record that one column requires. Sections 11 and 13 estimate the joint law of all electric signs, including a reference system, under (21). The distribution of the three global charges stays an input. Section 14 gives an every-step parity compression with a spectral error bound. The companion note YM-SEED71qvzxpy, §§8–10, treats the remaining spin and invariant tensor labels by a separate construction.
+
 ## Result
 
 Take the homogeneous four-dimensional SU(2) Wilson law on a spatial torus of side \(2m\), with m even time steps and \(c_0t\le\log m\le C_0t\). Write \(\rho=T^m/\operatorname{Tr}T^m\). Across a segment of length n in direction 1, restrict the accessible links to a straight tube of square cross section of side w, allowing all links again beyond that segment. For every operator B of norm at most one on those accessible links carrying odd spatial center charge we obtain

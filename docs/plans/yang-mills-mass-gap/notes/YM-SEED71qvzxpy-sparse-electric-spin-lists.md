@@ -1,5 +1,7 @@
 # YM-SEED71qvzxpy. Shorter lists of electric spins in the full Wilson thermal count
 
+**Reading guide.** The opening result concerns dimension lists in §§1–6. Section 7 reduces the number of lists on the \(2V+1\) links outside a spanning tree to \(e^{CV}\). For the thermal count, §§8–10 give a separate approach that starts from §1. Section 8 selects complete interior spin-network labels with polynomial local rank and total rank at most \(e^{C_a V}\). Section 9 gives polynomial bit cost in m and the input length of rational t for constructing the local data of a finite approximation. Section 10 estimates the error in the original thermal density at one open cut. A bound on the normalized trace of the entire interacting transfer remains open.
+
 ## Result
 
 Consider the ordinary four-dimensional SU(2) Wilson transfer T on the site-invariant space at coupling t, on a spatial torus of volume \(V=(2m)^3\), with m even and \(c_0t\le\log m\le C_0 t\). Fix any \(a>0\). For all large t there is a nonnegative bounded multiplier F in the electric spin basis such that the transfer
@@ -29,7 +31,7 @@ git merge-base --is-ancestor b9e052a16 HEAD
 git merge-base --is-ancestor 711c3d1da HEAD
 nl -ba "$N"/YM-SEED71qvzxps*.md | sed -n '43,50p'
 nl -ba "$N"/YM-SEED71qvzxpu*.md | sed -n '44,61p'
-nl -ba "$N"/YM-SEED71qvzxpx*.md | sed -n '630,649p'
+git show 711c3d1da:"$N"/YM-SEED71qvzxpx-winding-operators.md | nl -ba | sed -n '630,649p'
 ~~~
 
 The estimates below are analytical. There was no numerical run.
@@ -211,7 +213,7 @@ This proves the stated rank estimate.
 **Resume here.** Equation (9) exploits separation under rotations on the chords after fixing the tree. The tree dimensions and the local coupling multiplicities still carry the leading powers in the count of available basis vectors. A further reduction would have to address those variables or bound their contribution to the normalized thermal trace. The present estimate does not identify how many states remain thermally important.
 
 
-## 7. All chords with an exponential rather than a logarithmically growing cost per site
+## 7. A bound exponential in volume for all chords
 
 A different construction gives the following stronger version. There is a spanning tree with \(k=2V+1\) complementary edges and a nonnegative multiplier F for which
 \[
