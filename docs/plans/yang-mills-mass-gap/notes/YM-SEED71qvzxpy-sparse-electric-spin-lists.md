@@ -2,6 +2,8 @@
 
 **Reading guide.** The opening result concerns dimension lists in §§1–6. Section 7 reduces the number of lists on the \(2V+1\) links outside a spanning tree to \(e^{CV}\). For the thermal count, §§8–10 give a separate approach that starts from §1. Section 8 selects complete interior spin-network labels with polynomial local rank and total rank at most \(e^{C_a V}\). Section 9 gives polynomial bit cost in m and the input length of rational t for constructing the local data of a finite approximation. Section 10 estimates the error in the original thermal density at one open cut. A bound on the normalized trace of the entire interacting transfer remains open.
 
+**Short cylinders.** Sections 11–12 keep the polynomial local cost and reduce the logarithm of the total rank to \(o(V)\) under either of the stated short-trace inputs. Equation (33) gives the leading upper bound from OL, while (32) uses the first OH width. Section 13 proves that an unweighted projection to the same sparse spin lists would lose the vacuum. The two half cylinders in (40) give a nearly isometric encoding of a fixed physical energy interval.
+
 ## Result
 
 Consider the ordinary four-dimensional SU(2) Wilson transfer T on the site-invariant space at coupling t, on a spatial torus of volume \(V=(2m)^3\), with m even and \(c_0t\le\log m\le C_0 t\). Fix any \(a>0\). For all large t there is a nonnegative bounded multiplier F in the electric spin basis such that the transfer
@@ -21,7 +23,7 @@ has the following properties.
 \]
 where \(1+S_m(T)=\operatorname{Tr}T^m/\|T\|^m\). In the sum one may instead sort within each of the eight global center sectors and add the eight errors. The construction applies the same F at every time step.
 
-**Labels.** Conjectured paper derivation pending independent review. Source-claims are the ordinary positive Wilson transfer and the ordinary face comparison in PU (3). We use the usual SU(2) Peter–Weyl decomposition, the character formula and the multiplicity-one angular momentum addition rule. The point of this version of the compression is the form of the retained states in the electric basis. It is a different objective from minimizing rank over general bases.
+**Labels.** Conjectured paper derivation pending independent review. Source-claims are the ordinary positive Wilson transfer and the ordinary face comparison in PU (3). We use the usual SU(2) Peter–Weyl decomposition, the character formula and the multiplicity-one angular momentum addition rule. The additional inputs to §§11–12 are given in §11.5. The point of this version of the compression is the form of the retained states in the electric basis. It is a different objective from minimizing rank over general bases.
 
 **Evidence.** From the repository root the following locate the inputs and the precursor. Both ancestry checks passed. The electric convention is in PS §1 and the comparison in PU §1, as used for the every-step parity estimate of PX §14.
 
