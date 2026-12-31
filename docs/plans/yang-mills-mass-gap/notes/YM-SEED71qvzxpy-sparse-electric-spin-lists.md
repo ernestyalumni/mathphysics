@@ -678,3 +678,102 @@ Only an asymptotic upper bound is claimed. One can use the binary length of \(\l
 The gain in (31) and (32) is that the logarithm of the product rank is \(o(V)\) with a **local spin-network construction**. Global spectral truncation bounds such as OH §6 have a different scope and can give smaller total ranks.
 
 **Resume here.** To pass the physical test using (26), it would suffice to bound \(\log(\operatorname{Tr}W/\|W\|)\) by \(\log(1.030)-m^{-a}\). The local rank estimates still permit an unbounded number of thermally significant excitations. They supply no such inequality.
+
+## 12. One short trace in the size bound
+
+We can replace \(2U_b\) in (27) by \((1+2/n)U_b\) for any fixed even integer \(n\ge4\). The constant on t can depend on n. This sharpens (31) to
+\[
+       \boxed{\displaystyle
+        \log\operatorname{rank} W\le(\pi^2/15+\xi)V/h^3}           \tag{33}
+\]
+for each fixed \(\xi>0\) under the same OL input. The selection is deterministic and still has polynomial local construction cost. No claim of a lower bound on rank is made.
+
+### 12.1. A finite matrix estimate
+
+For self-adjoint finite matrices E and Y we use
+\[
+   \operatorname{Tr}(E+Y)^n\le
+    \operatorname{Tr}E^n + n\operatorname{Tr}E^{n-1}Y
+      +c_n\left(\operatorname{Tr} E^{n-2}Y^2+
+                               \operatorname{Tr}Y^n\right).       \tag{34}
+\]
+One may take \(c_n=n^2 2^n\). Here is a proof accounting for noncommutation. For real x and y the Taylor remainder of \(x^n\) about y is at most
+\(n^2(x-y)^2(|y|^{n-2}+|x|^{n-2})\).
+Take x in an eigenbasis of \(E+Y\), y in one of E, weight each pair by the squared modulus of the overlap and sum. The linear term becomes the one in (34). Each factor \((x-y)^2\) times the squared overlap is the squared modulus of the corresponding matrix entry of Y between the two bases. Thus the remainder is bounded by
+\[
+       n^2\left(\operatorname{Tr} E^{n-2}Y^2
+                    +\|(E+Y)^dY\|_2^2\right),\qquad d=n/2-1.
+\]
+For \(0\le j\le d\) write \(b_j=\||E|^jY\|_{n/(j+1)}\). These numbers are log convex. For \(1\le j<d\), factor \(Y^*|E|^{2j}Y\) as
+\((|E|^{j-1}Y)^*(|E|^{j+1}Y)\)
+and use Hölder at exponent \(n/(2j+2)\) to get \(b_j^2\le b_{j-1}b_{j+1}\). Consequently \(b_j\le b_0^{1-j/d}b_d^{j/d}\), with zero cases by continuity. The same norms apply to \(E^jY\).
+
+Each word in \((E+Y)^dY\) factors into runs \(E^{j_i}Y\) with \(\sum_i(j_i+1)=n/2\). Its Hilbert–Schmidt norm is bounded by \(\prod_i b_{j_i}\). Put \(\theta=\sum_i j_i/d\in[0,1]\). The product is at most
+\[
+                   (b_0^{n/2})^{1-\theta} b_d^\theta .
+\]
+There are \(2^d\) words, \(b_0^n=\operatorname{Tr}Y^n\) and \(b_d^2=\operatorname{Tr} E^{n-2}Y^2\). This proves (34) with the indicated integer constant.
+
+### 12.2. Combining the boundary data into positive matrices
+
+In the finite setting of §11.2 view the array \(G_i\) as a matrix on a direct sum of input spaces by including its probability factors,
+\[
+      (G_i)_{\alpha\beta}
+       =\sqrt{\pi_b(\alpha)\pi_b(\beta)}\, C_\alpha^*P_i C_\beta .
+\]
+Here and below the label set contains only positive probabilities. All these operators are supported in a common finite-dimensional space by the link degree cutoffs. Each matrix is positive semidefinite and has trace \(s_i\). Let
+\[
+   G=\sum_i G_i,\qquad \tau=\operatorname{Tr}G,\qquad
+   \Lambda_b=\|H_b\|^h,\qquad R=\max(1,\tau/\Lambda_b).
+\]
+Then \(\|G\|\le\Lambda_b\). Indeed the map from the direct sum sending \((f_\alpha)\) to \(\sum_\alpha\sqrt{\pi_b(\alpha)} C_\alpha f_\alpha\) has norm at most \(\max_\alpha\|C_\alpha\|\le\|H_b\|^{h/2}\), and G inserts \(\Pi_b\) between this map and its adjoint. By (28), \(\log R\le U_b+o(t)\).
+
+For \(\tau>0\) let \(X_i=\tau G_i/s_i\) on positive labels. Start at \(E=0\). At each step choose an i with \(s_i>0\) for which
+\[
+  \operatorname{Tr}\big[
+       (n E^{n-1}+2c_n\tau E^{n-2})(\tau G_i-s_i G)
+                    \big]\le0,\qquad E\ \leftarrow\ E+X_i-G .      \tag{35}
+\]
+The test is real. Its left sides sum to zero and vanish at zero labels. The zero case \(\tau=0\) needs no draws.
+
+For \(Y=X_i-G\), positivity and the trace bounds yield
+\(Y^2\le 2\tau(X_i+G)\)
+in quadratic forms and \(\operatorname{Tr}Y^n\le(2\tau)^n\) by the trace norm. Use (35) to replace \(X_i\) by G in the linear term and the term with \(E^{n-2}X_i\) **together** in the upper bound (34). Thus
+\[
+ \operatorname{Tr}(E+Y)^n
+       \le\operatorname{Tr} E^n+
+             4c_n\tau\operatorname{Tr} E^{n-2}G+c_n(2\tau)^n .
+\]
+The trace in the middle is at most
+\((\operatorname{Tr} E^n)^{1-2/n}
+  (\operatorname{Tr}G^{n/2})^{2/n}\)
+by Hölder, and \(\operatorname{Tr}G^{n/2}\le\tau\Lambda_b^{n/2-1}\). With \(f_j=\operatorname{Tr}(E_j/\Lambda_b)^n\) after j choices,
+\[
+           f_{j+1}\le f_j+
+             C_n(R^{1+2/n} f_j^{1-2/n}+R^n).
+\]
+Sum up to a maximizing index among \(0,\ldots,J\) and call the maximum f. Either \(f\le2 C_n J R^n\) or \(f^{2/n}\le2 C_n J R^{1+2/n}\). In particular for \(J\ge R\),
+\[
+ \frac{\|E_J\|_n}{J\Lambda_b}
+      \le C_n'\left(\frac{R}{J^{1-1/n}}+
+                   \frac{R^{1/2+1/n}}{\sqrt J}\right)
+      \le 2C_n'\frac{R^{1/2+1/n}}{\sqrt J}.                        \tag{36}
+\]
+
+### 12.3. Cost and assembly
+
+Take
+\[
+              \log J=(1+2/n)U_b+2(K+1)t+O(1)
+\]
+and the same weights as in §11.2. By (36), \(\|E_J/J\|_n\le e^{-Kt}\Lambda_b\) for large t. Its \((\alpha,\beta)\) block is exactly
+\(\sqrt{\pi_b(\alpha)\pi_b(\beta)}\,C_\alpha^*(F_b-\Pi_b)C_\beta\).
+Every block is obtained by left and right contractions. Thus for \(p\ge n\) the p-norm of the unweighted block has the upper bound used in (30), with the same two inverse square root factors. The remainder of §11.3 is unchanged since \(m/h\to\infty\). This step uses the individual blocks of the matrix and requires no coupling assumption on the labels of adjacent blocks.
+
+Choice (35) uses only traces linear in the candidate \(G_i,s_i\), so prefix sums work exactly as in §9.3. On expanding E, the trace consists of products of at most n matrices arising from prefix projections, previous selections or the full set. There are at most \((J+1)^{O(n)}\) terms per prefix. In each cyclic trace every label contributes its two square roots as a single rational probability. Each monomial on that label occurs with its conjugate. The same rational computation as in §11.4 now uses \(O(nh)\) layers. The index width is \(O(nhd_b)\), and the denominator products for the finitely many previous weights may be raised to power n. For fixed n these are polynomial local bit costs in m and the input length of t. No spectral norm, vacuum vector or eigenbasis is required in the selection rule.
+
+Finally in the OL choice of §11.5, first fix n and the rational u so that
+\((1+2/n)u<\pi^2/15+\xi/2\).
+Choose the side multiplier C large enough to absorb the remaining multiple of t per block. This proves (33). The number of global states allowed by (33) is still exponentially large in \(V/h^3\).
+
+**Resume here.** The estimate (36) uses the ordinary short-cylinder trace and controls the sign and neutral subspaces together. A next question is whether the contraction of the selected labels over long time can be bounded relative to its leading eigenvalue with an error independent of volume. Equation (26) specifies the accuracy needed at the physical time.
