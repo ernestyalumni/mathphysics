@@ -9,7 +9,7 @@ SU(2) Wilson theory.
 
 This is a complementary audit to the broader OAIMATH inventory in
 `YM-OAIMATH-0364b3e-reuse-audit.md` at mathphysics commit
-`2f4c2b6e52041c60ceb1c4189beea8e751af6bdd`. It does not repeat that inventory's all-family screen
+`eba93a493c379eeb83374ea0573266d415221d78`. It does not repeat that inventory's all-family screen
 or general Lean-lemma catalogue. It independently checks family 215, the cited Creutz review, and a
 small set of nearby methods against the actual Wilson hypotheses.
 

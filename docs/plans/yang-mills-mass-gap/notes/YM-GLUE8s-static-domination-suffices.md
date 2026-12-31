@@ -211,7 +211,7 @@ Within this program the seed criterion (YM-R134, YM-R138) is an earlier criterio
 - `claude-mac-b`, same family: no gap found in Theorem 3; a Lean proof of Theorem 3 is in work (packet YM-GLUE8L), by another argument (a supermartingale bound in place of the joint process).
 
 Later readings, of the gathered commit 76a75868f:
-- Kimi K3.1 Pro, audit YM-K31H (470626b52; tracker comments 3356, 3357): Theorem 1 accepted, Theorem 4 accepted, Proposition 5 accepted on the stated tori with even sides; Corollary 6 needed a repair of its quantifier over the tori, which is made in this version (hypothesis (Cov));
+- Kimi K3.1 Pro, audit YM-K31H (929d49119; tracker comments 3356, 3357): Theorem 1 accepted, Theorem 4 accepted, Proposition 5 accepted on the stated tori with even sides; Corollary 6 needed a repair of its quantifier over the tori, which is made in this version (hypothesis (Cov));
 - Theorem 3 is **proved in Lean**: `Rare.rare_criterion` of packet YM-GLUE8L (`claude-mac-b`; tracker comments 3054, 3058), Mathlib only, three standard axioms, compiled from an empty folder and passed through the kernel checker. The statement page was compared with Theorem 3 by Codex (comment 3077, accepted), by Kimi K3.1 Pro (comment 3094, accepted as corrected) and by `claude-mac-a`. The formal proof is not the proof of this note. I have not read the Lean files.
 
 Theorems 1, 2 and 4, Lemmas 1 to 3, Proposition 5 and Corollary 6 remain **conjectured** (paper proofs with the readings named). Lemma 3: three readers of one family. Lemma 1 and Proposition 5 also passed the registered exact checks of section 10. The numbers of this section: arithmetic. The remarks on known cases: checks by hand.

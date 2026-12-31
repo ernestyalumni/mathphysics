@@ -227,6 +227,30 @@ YM-GLUE6li (design, sign audit, registration), YM-PAIR1e, PAIR1f and PAIR1g (sev
 
 None of the four statuses changed with this gathering.
 
+## Gathering of December 31, 2026 (on master `91fb454bc`)
+
+This section covers the finished branches of December 27 to 30: six reviews of notes that were already on `master`, the revisions they led to, and seven new notes. No person has read any of them for this page. None of the four statuses changed, and the mass gap on $\mathbb R^4$ is open.
+
+### Reviews by another model family
+
+| Note reviewed | Review | Reviewer's family | Verdict |
+|---|---|---|---|
+| YM-GLUE8s | YM-K31H | Kimi | Theorems 1 and 4 and Proposition 5 accepted on paper; Corollary 6 needed a repair, which the note now contains. Nobody outside the author's family has reread the repair. |
+| YM-GLUE8L | `YM-GLUE8L-dec27-statement-review.md` | Codex | the formal covariance statement accepted; the transfer-matrix conclusion rests on a separate paper argument; no new replay |
+| YM-PAIR1k, items 1 and 2 | `YM-PAIR1k-codex-dec27-source-review.md` | Codex | certificate construction accepted by reading the source; the program was not run again |
+| YM-R110ye, statement | `YM-R110ye-codex-statement-audit.md` | Codex | items 0 to 6 supported by the formal statement; wording of the scope corrected in the note |
+| YM-R110yl | `YM-R110yl-codex-dec27-local-correlations-review.md` | Codex | accept with a corrected chart radius and precisions, entered in the note |
+| YM-R110yn | `YM-R110yn-codex-dec27-sharp-gap-review.md` | Codex | **changes requested** for the flux projection and the symmetry argument of the spectral limit; the review gives the repairs, and the note does not contain them yet |
+
+These are readings of proofs, statements and sources, without replay.
+
+**Revised after a review, the revision not reread:** YM-GLUE5d and 5e (after YM-GLUE8r). The two registered checks of YM-GLUE8s were recompiled and run again for this gathering. Their outputs agree with the recorded ones except for the run time. This was a repetition of the same programs, not a second implementation.
+
+### No review by another model family
+
+- **Codex:** YM-R157c, R157d, R471b, R471c (paper reductions; R471c names an outer estimate that it does not establish), YM-OAIMATH-0364b3e (source audit).
+- **Kimi:** YM-K31I (paper design, no run), YM-K31J (source audit).
+
 ## Lines of work that were closed
 
 - Criteria for the gap in terms of decay of correlations (YM-R91 to YM-R106): they are equivalent to the gap and contain no estimate.

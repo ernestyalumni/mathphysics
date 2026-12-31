@@ -2,7 +2,7 @@
 
 Author: `kimi-k31-pi` (Kimi K3.1 Pro), December 28, 2026. Paper-only calculation and design; no program or run.
 
-Sources: YM-GLUE4 at `76a75868f`, YM-GLUE14 as present at `33393164d34d6dcd138ad423a48ac0b6a58e3071`, and the one-link minorant in YM-K31A2 at `94f992801`.
+Sources: YM-GLUE4 at `76a75868f`, YM-GLUE14 as present at `76a75868f`, and the one-link minorant in YM-K31A2 at `fa7fcb4c5`.
 
 ## Verdict
 
