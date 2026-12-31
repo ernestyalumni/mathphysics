@@ -6,9 +6,11 @@ For the ordinary SU(2) Wilson transfer, the loss \(1-\sqrt{Z_{2m}/Z_m^2}\) is a 
 
 Section 7 treats neighboring pins by a separate argument. Fixing prescribed products along a partition of every straight spatial row into lengths of order \(t\log m\) changes the weighted spectral list by at most any fixed inverse power of m relative to the full trace, for a sufficiently large length constant. The bound holds even for identity products on every time layer. Averaging over symmetry images permits simultaneous momentum and center-sector comparisons.
 
+Section 8 gives a sufficient test using the conditional laws of the six staples of a link. Section 9 uses the spacetime graph estimate of PU to control a missing link surrounded by observed links. In a fixed order based on a sparse grid, all but \(O(V/b^3)\) of the non-tree steps have individual cost \(O(b^{152}R^{-4}(1+\log t)^2)\), with \(R=\lfloor t^\beta\rfloor\) for sufficiently small fixed \(\beta>0\) and \(b=\lfloor R^{1/300}\rfloor\). This is a local result. At the physical volume the sum of these upper bounds is too large to test the threshold.
+
 ## Labels
 
-**Conjectured** paper derivation pending independent review. The algebra of §§1–3 uses only the ordinary positive transfer. The local rate uses the **Source-claims** of PU §§12–16 for boxes in the fully coupled ordinary law, with the changes in §§4–5 below. Section 7 uses R98 §1 and the feature map of PY §1. The second Codex session had suggested a different sequential decomposition of an affinity with the product of the two single-cut marginals. Here the quantity decomposed is the square root of the actual purity.
+**Conjectured** paper derivation pending independent review. The algebra of §§1–3 uses only the ordinary positive transfer. The local rate uses the **Source-claims** of PU §§12–16 for boxes in the fully coupled ordinary law, with the changes in §§4–5 below. Section 7 uses R98 §1 and the feature map of PY §1. Section 9 uses the retained comparison in PU §§16–17 on prescribed spacetime graphs, in addition to the ordinary face estimates. The second Codex session had suggested a different sequential decomposition of an affinity with the product of the two single-cut marginals. Here the quantity decomposed is the square root of the actual purity.
 
 ## Evidence
 
@@ -17,14 +19,14 @@ From the repository root these commands locate the pin, the original reflection 
 ~~~sh
 N=docs/plans/yang-mills-mass-gap/notes
 git merge-base --is-ancestor b86f7c3f7 HEAD
-git show b86f7c3f7:"$N"/YM-SEED71qvzxpu-weak-seam-window.md | nl -ba | sed -n '44,61p;192,219p;574,586p;661,681p;776,835p;892,921p;996,1014p'
+git show b86f7c3f7:"$N"/YM-SEED71qvzxpu-weak-seam-window.md | nl -ba | sed -n '44,61p;192,219p;574,586p;661,681p;776,835p;892,921p;935,1017p'
 ~~~
 
 The arguments are analytical. No field measurement or simulation was made.
 
 ## Not done / not checked
 
-**GAP:** Adjacent later measurements can lack the empty box. The separated estimates also lose a factor equal to the number of measurements. Neither the full physical sum nor the continuum gap is controlled.
+**GAP:** The remaining coarse readings and the accumulation over the measured slice require further bounds. Both the absolute physical threshold and the continuum gap remain open.
 
 ## 1. An exact identity with the Wilson normalization
 
@@ -349,10 +351,333 @@ uniformly in g by (15). This is Hölder with the two outer factors in exponent \
 
 The uniform mixing calculation has a matching length requirement for one straight segment. Put every off-segment link and rung at identity in the ordinary integral. Each free link then has central density proportional to \(e^{6t\operatorname{Re}x}\), independently of the others. The expectation of the normalized fundamental character of the l-link product is \(r^l\), with \(r=\mathbb E\operatorname{Re}x\ge1-C/t\). For this bound take \(u=1-\operatorname{Re}x\) and use the Haar density proportional to \(\sqrt{u(2-u)}\) on \([0,2]\). The numerator for \(\mathbb E u\) is at most \(C t^{-5/2}\) by scaling and the denominator at least \(c t^{-3/2}\) from the interval \([0,1/t]\). Thus the expectation is at least \(e^{-C'l/t}\) for large t, whereas the Haar expectation is zero. Since the test is bounded by one, a uniform density error at most \(m^{-a}\) requires \(l\ge c_a t\log m\). The conditional means are continuous in the raw pins, so taking essential suprema does not remove the example. This limits the **uniform conditional** argument. It gives no lower bound on the typical fluctuation in (2).
 
-## 8. Scope of the remaining sum
+## 8. A single-link estimate with earlier neighboring pins
 
-Even after the comparisons above, many of the \(O(V)\) spatial refinements can be adjacent to a previous pin. A small total for separated observations does not bound their contribution. In the electric versions a large number of outcomes may cost very little while a final refinement carries the full remaining deficit. The trace over all states is present throughout.
+The second Codex reviewer suggested comparing the staple laws at fixed v. We give a version with no lower bound on the staple length and with an averaged tail estimate. The next measurement is one raw link s. Take earlier observations v that ignore this link and determine at least one spatial staple \(a=a(v)\) of s. A staple here is the unit quaternion made of the other three edges of an incident face, oriented so the face price is \(|s-a|^2/2\). In particular v can already specify all the other links of the slice.
+
+### 8.1. A test on the hidden sum of staples
+
+Condition on \(v,y,z\) in the first path of §3. The link density \(p_s(y,z)\) is a mixture over the law of the six-staple sum b of
+\[
+       k_b(s)=\exp(t b\cdot s-\psi(t b)),\qquad
+       \psi(\theta)=\log\int_{S^3} e^{\theta\cdot s}\,ds .
+\]
+Here the mixing distribution is the actual marginal of b, including the integration of s. Let \(\lambda_{v,y,z}\) be this distribution and \(\bar\lambda_v\) its average under \(Q_v\). Use any measurable coupling of \(\lambda_{v,y,z}\) to \(\bar\lambda_v\) at each \(v,y,z\), writing b and \(b'\) for the two outputs. Let \(\mathbb E_*\) integrate these couplings against \(a_v\,dv\,Q_v(dy\,dz)\), of mass at most one. For \(u=t|b'|\) and \(w=t(b-b')\), set
+\[
+     X^2=\frac{|w_\perp|^2}{1+u}
+                   +\frac{|w_\parallel|^2}{(1+u)^2},\qquad
+     \eta=\mathbb E_*1_{\{X>1/10\}},
+\]
+with components relative to \(b'\), using any axis at zero. Then
+\[
+   \boxed{\displaystyle
+       D_j\le C\mathbb E_*[X^2 1_{\{X\le1/10\}}]
+             +C\sqrt{\eta}\,[\log(2/\eta)]^{3/4}.}                \tag{16}
+\]
+The second term is zero at \(\eta=0\). If all four spatial staples are fixed by v, the change in b is entirely due to the two temporal staples. The estimate supplies no coupling with a small right side.
+
+For a reference probability density \(\nu_v>0\) the square root inequality \(2\sqrt r\le r/\nu_v+\nu_v\) applied at each s in (2) gives
+\[
+          D_j\le \tfrac12\int a_v\,dv\,
+                          \mathbb E_{Q_v}\chi^2(p\|\nu_v),         \tag{17}
+\]
+where \(\chi^2(p\|\nu)=\int (p-\nu)^2/\nu\). In fact the minimum over reference densities of the mean chi-square divergence at v is
+\((\int\sqrt{\mathbb E_{Q_v}p_s^2}\,ds)^2-1\)
+by Cauchy–Schwarz, attained by the normalized square root. Given the above coupling, use \(\nu_v=\int k_{b'}\,d\bar\lambda_v\). On draws with \(X>1/10\), replace \(k_b\) by \(k_{b'}\) in the first mixture. For this modified probability the mean chi-square cost is bounded by the coupled mean of the component costs on the remaining draws, by Cauchy–Schwarz with denominator \(k_{b'}\). The exact identity is
+\[
+        1+\chi^2(k_b\| k_{b'})
+          =\exp\big(\psi(t b'+2w)-2\psi(t b'+w)+\psi(t b')\big).
+\]
+
+At a vector of length R the Hessian of \(\psi\) is the covariance of the tilted sphere variable. Its transverse eigenvalue is at most \(C/(1+R)\), the longitudinal one at most \(C/(1+R)^2\). For \(R\ge1\) this follows by the same cap integrals as in §7.7 with the first two powers of \(1-\operatorname{Re}s\), after rotation to the pole. For \(R\le1\) use the unit bound. If \(X\le1/10\) and \(u\ge1\), the length of \(tb'+r w\) for \(0\le r\le2\) is at least \(3u/5\). The component of w transverse to this moving vector has size \(u|w_\perp|/|tb'+r w|\) by the area identity. Its longitudinal component is at most \(|w|\). Thus the second difference is at most \(C X^2\) by two integrations. For \(u<1\) the unit bound suffices. Exponentiating gives the first cost in (16).
+
+### 8.2. The exceptional draws
+
+Let \(d_s(y,z)\) be the subdensity of \(k_b\) from the discarded draws. The original mixture is pointwise at most the modified one plus \(d_s\). By the \(L^2(Q_v)\) triangle inequality we need only bound
+\[
+                 \int a_v\,dv\int \|d_s\|_{2,v}\,ds .
+\]
+In particular a second discarded subdensity for \(b'\) is unnecessary. We have \(0\le d_s\le p_s\le C t^{3/2}\) for large t. Within \(|s-a(v)|\le L/\sqrt t\), the Haar volume is at most \(C L^3 t^{-3/2}\). Cauchy–Schwarz in s and then in v bounds the contribution there by \(C L^{3/2}\sqrt{\eta}\). Outside the ball use shells of radii \(l/\sqrt t\) to \(2l/\sqrt t\), \(l=2^jL\), \(j\ge0\). The mass of \(d_s\) there under the joint measure is at most
+\[
+     \mathcal M\{\sqrt t\,|s-a(v)|\ge l\}\le C e^{-c l^2}.
+\]
+This is (5) on the known staple face and PU (4), since \(a(v)\) is its actual three-edge product. The contribution is at most \(C l^{3/2}e^{-c' l^2}\) per shell. Taking \(L=C_0\sqrt{\log(2/\eta)}\) for a sufficiently large absolute constant proves (16). The volume estimate remains an upper bound when the ball fills the sphere. No volume factor or power of t is needed for this tail.
+
+### 8.3. An order supplying the known staple
+
+Read the open axial tree of PY §2 over the spatial cube, rooted at the origin. Use every nonwrapping edge in direction 1, those in direction 2 on the plane \(x_1=0\), and those in direction 3 on \(x_1=x_2=0\). Next read the three fundamental coordinate loops through the root. Their closing edges are then known. This initial group costs \(O(e^{-4m/(1+6t)})\) by (11) and (2). To justify this after the tree reading, fix \(y,z\) in the raw path at the two outer ends. The middle slice law with density proportional to \(A(y,x)A(x,z)\) is site invariant. Rotations at all vertices except the root act transitively on the tree assignments and preserve the three loop products. Thus the tree assignments are independent of those products, with product Haar law, for every fixed \(y,z\). The ordinary reference has the same independence. Apply (11) to the three edge-disjoint loops before imposing the tree values.
+
+On \(x_1=0\), generate the missing nonwrapping direction-3 links by stepping in direction 2 using one square per link. Then extend both transverse nonwrapping directions by stepping in direction 1. All nonwrapping links are now known. For each direction in turn extend its one known wrapping edge to all transverse positions by nonwrapping steps in the other directions. Each step uses the previous wrapping edge and two already known nonwrapping edges. This gives (16) for every remaining raw link in this order. If one instead chooses a different order, (16) still applies at any step with its known spatial staple and a reading map that ignores s.
+
+## 9. A missing link surrounded by earlier observations
+
+Here is a second case of (6), this time with a densely observed neighborhood. It uses the retained density comparison of PU §16 and its extension to connected graphs in spacetime at the start of PU §17. This argument is separate from the coupling test of §8.
+
+Fix the next spatial edge e. At the central time suppose **every other spatial edge** in a cube of radius \(4R\) around e is known, with any further spatial readings that ignore e as functions of the raw links. Here \(R=\lfloor t^\beta\rfloor\) for some sufficiently small fixed positive \(\beta\). One may, for example, take
+\[
+                0<\beta<\min(\kappa/5,1/100)
+\]
+where \(\kappa\) is an admissible graph exponent in PU §16 at a fixed choice such as \(\gamma=1/2\). Use the pure link reference ds at this step. We obtain
+\[
+               \boxed{\displaystyle
+                  D_j\le C R^{-4}(1+\log t)^2 .}                  \tag{18}
+\]
+The constant is independent of the number of other readings in the prefix. The location is fixed in advance. In particular this estimate applies to each of a fixed list of holes with disjoint neighborhoods left for the end, in any prescribed order. The argument below only addresses these steps. It does not price the preceding dense observations.
+
+We use a variation of the two temporal interiors that changes just e on the measured slice. To identify its residual, all linear tests will be on the unit infinite lattice before restriction. For the application it suffices to fit boxes of radius \(4R\) within the ordinary lattice.
+
+### 9.1. A linear variation on a half-space
+
+Work first in one real component. Let \(d_s\) denote spatial difference on cochains, with the degree clear from its argument. Here \(d_s\) is unrelated to the subdensity of §8.2. We use unit counting inner products. Write E for the real edge field equal to one on e and zero elsewhere. Use time coordinates \(j=0,1,\ldots\) increasing away from the measured slice on each half. For spatial Fourier variable p put
+\[
+ \rho_p^2=\sum_{i=1}^3 |e^{ip_i}-1|^2,\quad
+ \cosh\omega=1+\rho_p^2/2,\quad q=e^{-\omega},\quad
+ P=I-d_s d_s^*/\rho_p^2
+\]
+on spatial edge fields. At the null frequency assign arbitrary values to the bounded multipliers below. The spatial part and the outward temporal part of our variation W at j, and the spatial two-form J, are given in Fourier notation by
+\[
+   W_s(j)=q^j E,\qquad
+   W_0(j)=(q-1)q^j\,d_s^*E/\rho_p^2,\qquad
+   J=(\sinh\omega/\rho_p^2)d_s E .                               \tag{19}
+\]
+These are real in position space. Let \(d\) be the full curl, with temporal component \(A_s(j+1)-A_s(j)-d_s A_0(j)\), and use weight one half only on spatial faces at \(j=0\) in the inner product \(\langle\ ,\ \rangle_+\). For every finitely supported field A,
+\[
+             \langle dW,dA\rangle_+
+                        =\langle J,d_s A_s(0)\rangle .            \tag{20}
+\]
+In fact the temporal curl is \((q-1)q^j P E\), orthogonal to gradients. The spatial curl is \(q^j d_s E\). At \(j\ge1\) the coefficient of \(A_s(j)\) vanishes by \(q+q^{-1}=2+\rho_p^2\) and \(d_s^* d_s=\rho_p^2 P\) on edge fields. The remaining coefficient is \((\rho_p^2/2+1-q)P E=(\sinh\omega)P E\), proving (20).
+
+We give details of truncation. With the origin at the tail of e, the components satisfy
+\[
+       |W(x,j)|\le C(1+|x|+j)^{-3},\quad
+       |dW(x,j)|\le C(1+|x|+j)^{-4},\quad
+       |J(x)|\le C(1+|x|)^{-3}.                                   \tag{21}
+\]
+To see this take a smooth dyadic partition near \(p=0\). On a shell of radius u the symbols of W and J apart from \(q^j\) have derivatives of fixed order k bounded by \(C_k u^{-k}\). Those of \(dW\) have an extra factor u. This follows by differentiating the finite difference symbols and \(\omega=2\operatorname{arsinh}(\rho_p/2)\). Derivatives of \(q^j\) cost \(C_k u^{-k}e^{-cju}\), absorbing the polynomial in ju into the exponential. Integration by parts in a largest spatial coordinate therefore gives \(C u^3(1+u|x|)^{-6}e^{-cju}\) for W on that shell, with the same bound at \(j=0\) for J, and one extra u for \(dW\). The smooth remainder away from zero satisfies the corresponding unit-scale bounds. Summing gives (21).
+
+Multiply W by a scalar cutoff equal to one within radius R in the half-space, vanishing past \(2R\), with adjacent differences \(O(1/R)\). Do the same for J in space, giving \(W_R,J_R\). The cutoffs are identically one on the fixed incident cells for large R. From (21),
+\[
+      \|d(W_R-W)\|_2\le C R^{-2},\qquad
+      \|J_R-J\|_2\le C R^{-3/2}.
+\]
+For the first estimate the annulus has \(O(R^4)\) cells and the cutoff derivative costs \(O(R^{-4})\) there. Write \(f_R\) for the ordinary unweighted two-form implementing the test
+\[
+       \langle f_R,dA\rangle=
+       \langle dW_R,dA\rangle_+ -\langle J_R,d_s A_s(0)\rangle .
+\]
+It is extended by zero on the unused half. The central spatial weight one half is included in \(f_R\) on its first term. There is a gain of half a power in testing the boundary error. Write \(K=J_R-J\). By the proof of (21) with an extra difference symbol and the cutoff bound,
+\[
+    \|\nabla_s K\|_2\le C R^{-5/2},\qquad
+    \int \rho_p|\widehat K|^2\,\frac{d^3p}{(2\pi)^3}
+                \le\|K\|_2\|\nabla_s K\|_2\le C R^{-4}.
+\]
+Here \(\nabla_s\) collects all three forward spatial differences. The minimum half-energy for a prescribed compact spatial boundary value Y is
+\[
+       \int(\sinh\omega)|P\widehat Y|^2\,\frac{d^3p}{(2\pi)^3}.
+\]
+Indeed use (19) with Y in place of E by linearity. Identity (20) makes this extension orthogonal in curl energy to variations with zero spatial boundary value, and gives the stated energy by testing against its own truncations and taking the limit. This also proves the minimum against compact competitors, which is all we need. With \(Y=A_s(0)\), Cauchy–Schwarz, \(|\widehat{d_s Y}|=\rho_p|P\widehat Y|\) and \(\sinh\omega\ge\rho_p\) now give
+\[
+           |\langle K,d_s Y\rangle|\le C R^{-2}\|dA\|_+.
+\]
+Together with (20) and the curl estimate this gives
+\[
+        |\langle f_R,dA\rangle|\le C R^{-2}\|dA\|_2             \tag{22}
+\]
+for every compactly supported A on the full lattice. In particular the same projection bound holds on any larger finite cube for variations vanishing on tangential boundary links. Extend them by zero. No outside face then has a nonzero curl from the extension. Finally,
+\[
+ c_e=\langle J_R,d_s E\rangle=\langle J,d_s E\rangle
+          =\int(\sinh\omega)\,|P\widehat E|^2\frac{d^3p}{(2\pi)^3}>0,
+ \qquad \big|\|dW_R\|_+^2-c_e\big|\le C R^{-2}.                   \tag{23}
+\]
+Positivity follows since \(\widehat E\) is a coordinate vector with nonzero transverse projection on an open set. For the last bound test (20) on \(W_R\) and use the curl truncation error and \((W_R)_s(0)=E\).
+
+### 9.2. A residual estimate in the actual two paths
+
+Take the first path of §3. In **each** time half take the graph of all links in the spatial cube of radius \(3R\) about the root (the tail of e) times the outward interval \([0,3R]\). These graphs include the whole support of the face tests in (22). On the central spatial cube choose a tree rooted at the root, avoiding e and containing a three-edge detour for e on an incident plaquette. Extend to each half by all the outward vertical columns. Fix each tree to identity using the site rotations \(g_i\) with value one at the root. In this convention a link \(x_l\) from i to k becomes \(g_i x_l g_k^{-1}\), and for a parent-to-child tree edge \(g_k=g_i x_l\). Let
+\[
+              X_l=\sqrt t\log(g_i x_l g_k^{-1})
+\]
+use principal quaternion logarithms. This field vanishes on the tree. The two halves have identical central frames. All central coordinates in the graph except \(u=X_e\) are known from v. The log of the detour loop, up to orientation, is the log used for u.
+
+For any prescribed F choose \(L=C_F\sqrt{1+\log t}\), and put \(M=R^{13}\). On a good event G we have
+\[
+    |u|\le L,\qquad \max_l |X_l|\le M,\qquad
+          |\langle f_R,dX\rangle|\le C_F R^{-2}\sqrt{1+\log t}
+               \quad\text{in each half},\qquad
+    \mathcal M(G^c)\le C_F t^{-F}.                               \tag{24}
+\]
+The last inner product in a half takes values in three real components. Use outward orientations also on the backward half, inverting temporal links. The action and Haar measures are unchanged.
+
+Here are the inputs to (24). Work first in the ordinary n-ring. The first bound follows from the face estimate PU (4). Each graph has \(p=O(R^4)\le t^\kappa\) edges, in the central region of the larger comparison box of PU. The radius R here is much smaller than the box radius used there. Use PU §§16.1–16.3 and the first paragraph of PU §17, separately for the two graphs. We need the retained density comparison in that proof, **before** taking the entropy estimate. The bad pins and discarded part have arbitrarily small inverse-power mass. On the retained part the scaled logs of the rooted fundamental loops, in the tree just specified, are controlled on the ball of radius \(C_F p^3(1+\log t)\) by a constant times the centered Gaussian of PU §16.1. Indeed the relative error in PU (66) after averaging and the tilt \(P_3/\sqrt t\) are uniformly small by PU (67), and the Gaussian ball has mass tending to one. A common rotation of all colors at the root has no effect on the tests in (24). The ball radius is at most M for sufficiently large t.
+
+In the linear Gaussian model generate the loop vector by applying the circulation map of PU §16.1 to a standard Gaussian on the relative curl space in the comparison box, independently for each color. Setting the tree coordinates to zero and the chords to these circulations reproduces that Gaussian curl on **every graph face**. In fact a potential exists for the relative curl. Subtracting a gradient to zero its tree edges gives exactly the fundamental loop coordinates, and does not change the curl. Thus the variance of each tested component is at most \(C R^{-4}\) by (22). A Gaussian tail and the retained comparison give the ordinary estimates with any required confidence exponent. Finally apply (5) to each half separately and take the union, starting with sufficiently high ordinary confidence. There was no conditioning of the ordinary graph comparison on the earlier observed links.
+
+### 9.3. Comparing two central values by Haar translations
+
+Write \(\mathscr S\) for the Wilson action of the path, including coefficient t. For a fixed imaginary quaternion h of norm at most \(3L\), make the following substitution on the supported links of both halves. Use the **old** frames throughout,
+\[
+                 x_l'=g_i^{-1}\exp(W_R(l) h/\sqrt t)\,g_i x_l.
+                                                                    \tag{25}
+\]
+On the central plane change e just once. This is consistent because the central spatial variation in each half is exactly E. The substitution fixes the outer endpoints and all the other central links. It preserves product Haar. In fact the central tree is unchanged, and each outward tree edge is left translated using only its old ancestors. In increasing tree order one can recover the original variables. With those recovered, each remaining change is an ordinary Haar translation. In particular at fixed v and fixed outer endpoints this is a Haar bijection on the other integrated links between the fibers at two corresponding values of e. The central frame does not use e.
+
+For \(|u|,|u'|\le L\) choose the fixed translation parameter on that fiber to be
+\[
+      h=\sqrt t\log\!\big(\exp(u'/\sqrt t)\exp(-u/\sqrt t)\big)
+         =u'-u+O(L^2/\sqrt t).
+\]
+The new link has framed coordinate \(u'\). Only the fiber variables other than e are integrated in this change of variables. Densities of e will always be taken against Haar, so there is no logarithmic coordinate Jacobian to insert.
+
+Define \(X_s^0\) to be the central spatial X with e set to zero. Put
+\[
+     b(v)=\langle J_R,d_s X_s^0\rangle,\qquad
+     B_v(u)=c_e|u|^2+2 b(v)\cdot u,\qquad
+     \eta_R=R^{-2}(1+\log t).
+\]
+If the original path belongs to G, then uniformly for the target in the ball,
+\[
+          \mathscr S(x')-\mathscr S(x)
+           = B_v(u')-B_v(u)+O_F(\eta_R).                          \tag{26}
+\]
+To check this, compute both actions in the old frame. A link in the new configuration is represented by the ordered product of the exponential in (25) and \(\exp(X_l/\sqrt t)\). The scaled first-order face vector is therefore \(dX+(dW_R)h\). The price t times one minus the real part is half the squared norm of this vector with error \(O(M^3/\sqrt t)\), by Taylor expansion of the bounded number of unit quaternions at a face. The corresponding old expression uses \(dX\). The total error on the \(O(R^4)\) affected faces is \(O(R^{43}/\sqrt t)=o(R^{-2})\) by the choice of \(\beta\). The linear coefficient in each half is
+\[
+       \langle dW_R,dX\rangle_+
+         =c_e u+b(v)+\langle f_R,dX\rangle .
+\]
+The central spatial terms have weight one half in each of these two calculations. By (23) the combined quadratic contribution is \((c_e+O(R^{-2}))|h|^2\). Use (24) and replace h by \(u'-u\), costing \(o(R^{-2})\) for the replacement since \(|b(v)|\le C R^3 M\) on G by the support and boundedness of \(J_R\). This proves (26) without putting any typicality requirement on the translated path.
+
+### 9.4. The comparison after integration
+
+For each v let \(\nu_v\) be proportional to
+\[
+             1_{\{|u|\le L\}}\,\exp[-B_v(u)]
+\]
+against Haar on the raw link s, where \(u=X_e\) uses the known detour. It is a probability density after normalization and depends on neither outer endpoint. At the null cut locus one may fix any measurable log convention. At fixed \(v,y,z\) let p be the density of s, \(p_G\) its subdensity from paths in G and \(\epsilon=1-\int p_G\,ds\). On the ball the fiber change of variables and (26) give
+\[
+      p(s')\ \ge\ e^{-C_F\eta_R}
+              \frac{\nu_v(s')}{\nu_v(s)}p_G(s).
+\]
+Indeed the numerator defining \(p(s')\) includes the image of the good paths over s, and the normalizing integral is common. Integrate first in \(s'\) for the upper bound on \(p_G\), and separately against \(\nu_v(s)\,ds\) for the lower bound on p. Since \(p_G\) vanishes outside the ball, the resulting bounds hold everywhere,
+\[
+      p_G\le e^{C_F\eta_R}\nu_v,\qquad
+      p\ge e^{-C_F\eta_R}(1-\epsilon)\nu_v .                       \tag{27}
+\]
+On fibers with \(\epsilon\le\eta_R\) put \(g=\min(p,e^{C_F\eta_R}\nu_v)\). Then \(p_G\le g\le p\), and dividing g by its mass gives a density within relative \(O_F(\eta_R)\) of \(\nu_v\) on its support. On all other fibers set \(g=0\). The mean discarded mass in (6) is at most \((1+\eta_R^{-1})\mathcal M(G^c)\) by Markov's inequality. It remains smaller than any fixed inverse power upon increasing F.
+
+This is (6) with the common density allowed to depend on v and \(\delta=C_F\eta_R\). The proof of §5 is pointwise in v before integration and uses just the one-link bound \(p\le Ct^{3/2}\) here. Thus (2) costs \(O_F(\eta_R^2)\) plus an arbitrarily small inverse power of t, proving (18). The averaging over the prefix measure is essential. We did not prove the estimate for every fixed set of observed values.
+
+### 9.5. Many nearby holes with known detours
+
+In fact (18) holds at each of a positive fraction of the final steps in a suitable order. In the spatial cube of radius \(3R\) take a fixed set U of unobserved links including e. Assume all other links of that cube are known. All earlier readings must ignore U. For every \(i\in U\) require an incident square \(F_i\) in the cube whose other three links are known. The \(F_i\) are necessarily distinct. The known graph is connected, since any appearance of an unknown edge in a path can be replaced by its detour. Use a tree of that graph containing the detour of e. In particular the frame of every central link depends only on observed data.
+
+We give the details of an extension of (19) that approximately removes the dependence on the other holes. On infinite spatial edges put
+\[
+             D=(\sinh\omega)P .
+\]
+This bounded positive operator has kernel \(|D(i,l)|\le C(1+|i-l|)^{-4}\), by the dyadic argument for (21) with one power of frequency. Moreover \(\sinh\omega=\rho_p\sqrt{1+\rho_p^2/4}\ge\rho_p^2/2\). Thus for a field z supported in U, extended by zero,
+\[
+       \langle z,Dz\rangle\ge\tfrac12\|d_s z\|_2^2
+            \ge\tfrac12\sum_{i\in U}|(d_s z)_{F_i}|^2
+            =\tfrac12\|z\|_2^2.                                 \tag{28}
+\]
+Take \(U_0\) to consist of the holes with tail within R of the root and \(D_0=D_{U_0 U_0}\). With E as in §9.1 put
+\[
+       a=D_0^{-1} E/\langle E,D_0^{-1}E\rangle,\qquad
+       c=1/\langle E,D_0^{-1}E\rangle .
+\]
+Extend a by zero. Then \(a_e=1\), \(c\asymp1\), and \((Da)|_{U_0}=cE\).
+
+We need two uniform bounds, independent of the arrangement of U,
+\[
+       \|a\|_1\le C,\qquad
+       \|1_{\{|i|>r\}}a\|_2\le C r^{-5/2}\quad(r\ge1).             \tag{29}
+\]
+Here \(|i|\) is distance of the tail from the root. To prove them choose a fixed \(\Lambda>\|D\|\) and let \(B=I-D_0/\Lambda\), with \(\|B\|\le\theta<1\) by (28). Choose \(\sigma<1\) sufficiently near one that \(\theta\sigma^{-5/2}<1\). Write \(T(r)=\|1_{\{|i|>r\}}a\|_2\). From \(a=Ba+cE/\Lambda\), splitting the input to B at radius \(\sigma r\), we get
+\[
+             T(r)\le\theta T(\sigma r)+ C_\sigma r^{-5/2}\|a\|_1 .
+\]
+Indeed each column from the inner part to the outer region has second norm at most \(C_\sigma r^{-5/2}\) by summing the squared kernel. Iteration down to unit scale gives \(T(r)\le C r^{-5/2}\|a\|_1\). For any fixed large A, Cauchy–Schwarz inside A and on dyadic shells outside A then gives
+\[
+       \|a\|_1\le C A^{3/2}\|a\|_2+C A^{-1}\|a\|_1.
+\]
+The sum is finite before absorption, and \(\|a\|_2\le C\). This proves (29). Splitting a at \(R/2\) and using the same kernel estimate on its inner part gives
+\[
+                    \|(Da)|_{U\setminus U_0}\|_2\le C R^{-5/2}.   \tag{30}
+\]
+
+Superpose (19) for the sources i with coefficients \(a_i\). Denote the full fields by \(W(a),J(a)\) and the fields cut off separately about each source at scale \(\lfloor R/2\rfloor\) by \(\widetilde W,\widetilde J\). These last fields and their face tests fit in the graphs of §9.2. The central spatial value of \(\widetilde W\) is a. By (29) the first-norm sum of coefficients is bounded, so the truncation errors of §9.1 and (22) hold with the same powers of R. The field \(\widetilde W\) is uniformly bounded. By testing the uncut identity (20) against \(\widetilde W\),
+\[
+ \|d\widetilde W\|_+^2
+        =\langle Da,a\rangle+O(R^{-2})=c+O(R^{-2}).
+\]
+Indeed \(d_s^*J(a)=Da\). Consequently, with \(l=d_s^*\widetilde J\),
+\[
+                 \|l|_U-cE\|_2\le C R^{-5/2}                    \tag{31}
+\]
+by (30), the first-difference truncation estimate on J.
+
+One must account for the fact that the other unknown chord coordinates can be long loop readings. For each \(i\in U\) write
+\[
+             X_i=k_i(v)+\epsilon_i(d_s X_s)_{F_i},
+             \qquad \epsilon_i\in\{1,-1\}.
+\]
+This is an identity of the **linear** curl of X. Here \(k_i\) is the signed sum of the three known X coordinates and \(k_e=0\). Hence
+\[
+      \langle\widetilde J,d_s X_s\rangle
+         =c u+\widetilde b(v)
+              +\sum_{i\in U}(l_i-c E_i)\epsilon_i(d_s X_s)_{F_i},
+\quad
+      \widetilde b(v)=\sum_{i\notin U} l_i X_i+\sum_{i\in U} l_i k_i(v).
+\]
+The final curl test has second norm at most \(C R^{-2}\) by distinctness and (31). Its variance in the linear Gaussian model is at most \(C R^{-4}\) because the relative curl projection is a contraction. It therefore adds at most another \(C_F R^{-2}\sqrt{1+\log t}\) to the high-confidence error in (24), by exactly the separate half-graph comparison. Also \(|\widetilde b(v)|\le C R^3 M\) there.
+
+Use (25) with \(\widetilde W\), changing the central links in its support just once. The rotations of the other holes are Haar translations given the known tree. They preserve all earlier readings. The change of variables between fibers at e therefore still applies, now also integrating these other holes. With \(c,\widetilde b\) in place of \(c_e,b\), the proof of (26)–(27) and then (18) follows unchanged.
+
+For example leave all longitudinal links in direction 1 with even second coordinate for the end of the reading order. There are \(V/2\) such links among \(3V\) on the even torus, \(V=(2m)^3\). For each remaining hole the direction-2 detour to an odd second coordinate can be chosen inward at the cube boundary. Its three links have already been measured. The argument is uniform at every such step in a predetermined order, without a simultaneous typicality assertion on the entire volume.
+
+### 9.6. A sparse initial set and longer detours
+
+Here is a quantitative version in which the number of initial **non-tree** readings is \(o(V)\). Its purpose is to separate the number of steps covered by a local estimate from the much harder question of summability.
+
+Put \(b=\lfloor R^{1/300}\rfloor\). Partition each periodic coordinate into intervals of lengths in \([b,2b]\), with vertices assigned to half-open intervals. In each of the \(N_b=O(V/b^3)\) resulting cells take a monotone tree going to its lower corner by decrementing the first nonminimal coordinate. Each tree includes the three positive axes of its corner until the last vertex in the cell. Add the last edge on each such axis to reach the next cell's lower corner. This connected known graph has \(V+2 N_b\) links. Read a spanning tree of it first, at cost zero by central site invariance at fixed endpoints, then its other \(2N_b+1\) links. Leave all the \(2V-2N_b\) remaining links for the end, in any fixed order.
+
+For **each** of these last steps,
+\[
+                 D_j\le C b^{152} R^{-4}(1+\log t)^2 .            \tag{32}
+\]
+The spatial scale b grows slowly. The proof only needs polynomial constants in the detour length. We spell them out to show that the resulting bound tends to zero. The exponent in (32) is deliberately loose.
+
+Every remaining edge has a simple known path joining its endpoints of length \(O(b)\). One can go up its cell tree, cross one completed axis if necessary, and descend, deleting any backtracks or loops. A path plus the missing edge bounds a signed face chain \(H_i\) of first norm \(O(b^2)\) within distance \(C b\) of i. For this assertion lift the local loop and sort its \(O(b)\) signed steps into coordinate order by interchanging adjacent steps, each interchange in different axes costing one square. The sorted path cancels. Use the orientation giving coefficient one to i in the boundary.
+
+In the two half-graphs include all cells meeting the spatial cube of radius \(3R\), with their internal trees and all added axis edges between these cells. Include the spatial links between their vertices and the vertical columns throughout. The cells form a product box in a local lift, contained in radius \(4R\) for large t. The known graph there is connected. Choose a central tree of known links containing the detour of e. All required fillings for edges within \(2R+O(1)\) lie in this enlarged graph. This is still an \(O(R^4)\)-edge graph. In particular (24) still controls the maximum M. For u use the enlarged cutoff \(L_b=C_F b^2\sqrt{1+\log t}\). Indeed reordering a word as above changes its group value by a conjugated square at each interchange, up to the accumulated factors. Bi-invariance of chord distance and the ordinary face tails in the support, followed by (5), give this cutoff. Use \(|h|\le3L_b\) accordingly.
+
+For fields z supported on the holes \(U_0\) inside radius R we now have \(z_i=\langle H_i,d_s z\rangle\). At most \(C b^3\) of the fillings contain any given face and each has second norm at most \(C b^2\). Consequently
+\[
+       \sum_i |\langle H_i,Y\rangle|^2\le C b^7\|Y\|_2^2 ,
+                                                                    \tag{33}
+\]
+also when including the other needed holes within \(2R+O(1)\). This yields \(D_0\succeq c' b^{-7}I\). Use the normalized a of §9.5 again. Now \(c' b^{-7}\le c\le C\), \(\|a\|_2\le C b^7\).
+
+In the proof of (29) take \(\theta=1-c_1 b^{-7}\) and \(\sigma=1-c_2 b^{-7}\) with \(c_2>0\) sufficiently small. Then \(\theta\sigma^{-5/2}\le1-c_3 b^{-7}\), and \(C_\sigma\le C b^{18}\) by the same column sum with distance \((1-\sigma)r\). For that distance below one the bound still holds by the full column norm. Iteration gives \(T(r)\le C b^{25} r^{-5/2}\|a\|_1\). Absorb at \(A=C_0 b^{25}\) in the shell calculation to get
+\[
+              \|a\|_1\le C b^{45},\qquad
+              T(r)\le C b^{70}r^{-5/2}.
+\]
+Thus (30) costs at most \(C b^{70}R^{-5/2}\). The errors from cutting off W and J are at most \(C b^{45} R^{-2}\) and \(C b^{45}R^{-3/2}\), respectively. The error of the half-energy compared with c is at most \(C b^{90} R^{-4}\), since the difference has zero spatial boundary value and the minimizing extension is orthogonal to that difference. The first-difference error on J is at most \(C b^{45}R^{-5/2}\). The analogue of (31) on the needed holes is bounded by \(C b^{70}R^{-5/2}\).
+
+Replace the single-face recovery of \(X_i\) by the known linear path sum plus \(\langle H_i,d_s X_s\rangle\). The path sum for e is zero in this frame. The adjoint of (33) bounds the second norm of the remaining curl test by \(C b^{74} R^{-2}\). Thus its typical size and that of the two temporal residuals together are at most \(C_F b^{74} R^{-2}\sqrt{1+\log t}\) by the graph argument. The known linear coefficient is bounded by \(C R^3 b^{46} M\) on the typical event by counting terms, using the first norm bound of a and the lengths of the known paths.
+
+In (25)–(26) the largest individual scaled translation is \(O(b^{45} L_b)=o(M)\). Thus the same total Taylor error applies. Replacing h by \(u'-u\) costs \(O_F((R^3 b^{46} M+L_b)L_b^2/\sqrt t)=o(R^{-2})\). The quadratic coefficient error costs \(O_F(b^{94}R^{-4}(1+\log t))\), bounded by \(O_F(b^{76}R^{-2}(1+\log t))\) since \(b^{18}\le R^2\). The latter bound also pays the linear residual times \(3L_b\). It tends to zero. Hence (27) and the rest of §9.4 apply with this enlarged tolerance. Squaring gives (32).
+
+## 10. Scope of the remaining sum
+
+The estimates above distinguish the cost of one step from the total cost. For example (32) bounds the sum over an arbitrary predetermined subset of k of the final steps by \(C k b^{152} R^{-4}(1+\log t)^2\). This tends to zero for \(k=o(R^4 b^{-152}/(1+\log t)^2)\). The number of final steps in the full order is exponentially larger. The initial \(2N_b+1\) non-tree terms are also uncontrolled.
+
+Here are two checks on inferences one might try to draw from local estimates. They are abstract positive transfers, without the Wilson structure.
+
+* **Reordering.** The second reviewer pointed out the following example. On two bits take a half-kernel proportional to \(\operatorname{diag}(1,\epsilon,\epsilon,1)+\epsilon^2 {\bf1}{\bf1}^*\), with unit Hilbert–Schmidt norm. Use \(\rho=A^2\). As \(\epsilon\downarrow0\), either individual bit first costs \(1-1/\sqrt2+o(1)\). After the other bit it costs \(o(1)\). This follows from (1) at the limit where the two surviving columns are orthogonal and each bit distinguishes them. A final-step bound cannot simply be applied with fewer earlier pins.
+* **Accumulation.** Take \(N\) independent two-state transfers with normalized one-factor density matrix having eigenvalues \(1/(1+x),x/(1+x)\), in the symmetric and antisymmetric basis, with \(x=c/N\) for a fixed \(c>0\) and N sufficiently large. The positive square root has strictly positive entries. Reading one coordinate at a time, the sum of Hilbert–Schmidt norms after j readings is \(h^{N-j}\), where \(h=\sqrt{1+x^2}/(1+x)\). Each read factor contributes summed norm one, and each unread factor contributes h. Thus every term is \(O(1/N)\) but the total tends to \(1-e^{-c}\), while the excited weight tends to \(e^c-1\). Even uniform control at scale \(1/N\) needs a numerical coefficient.
 
 ## Resume here
 
-A concrete next target in (2) is to control the conditional density fluctuation for shorter subdivisions after revealing the long products of §7. One may allow the common density in (6) to depend on v, since the variance in (2) conditions on v. A useful estimate would have to be summable over the slice. For example, with a number of blocks proportional to V the mean cost must be of order \(1/V\) with a sufficiently small coefficient for (3). The local polynomial suppression (7) is far larger at the matched scales. There is no inferred value of the physical excited weight.
+A concrete target is an estimate on the **sum** of the variations in (2) after a coarse spatial graph has been fixed. The cutoff in (22) compares the local score with a function of the observed links. The proof pays for the entire residual at the edge of each comparison box. The actual increments depend only on the part that changes with the remote endpoints at fixed v. Control of this projected part, together with a bound for the coarse graph itself, could improve the volume loss. The signed difference between the endpoint-conditioned and averaged staple mixtures in §8 is another way to isolate that part. None of the estimates here establishes (3) at matched physical length or bounds the continuum gap.
